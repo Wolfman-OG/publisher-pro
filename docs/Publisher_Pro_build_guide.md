@@ -4,6 +4,17 @@ Dec 14, 2026 · @O'niel Cole
 
 The app is built in 16 stages. Stages 1–4 give a working model, and stage 13 is the first sellable release. File names below are planned and may change as code is written.
 
+**One guide per system.** This guide is the plan for the whole app: its stages, features and progress. How each
+system's version is built, packaged, tested and released is in its own guide:
+
+| System | Guide | Status |
+| --- | --- | --- |
+| Linux Mint | `docs/build_guide_linux.md` | Built (since 0.1.0) |
+| Windows | `docs/build_guide_windows.md` | Built (0.24.0); to be tried on a real Windows PC |
+| macOS | `docs/build_guide_macos.md` | Planned, not built: needs a Mac and an Apple Developer account to test |
+
+All three share one GitHub workflow at `.github/workflows/release.yml`.
+
 ## How to build
 
 The installer is built on Windows, either on your PC or on a GitHub Actions Windows runner. You need Git, Python 3.12 or newer, Inno Setup and PowerShell. These tools are only for building; customers need none of them.
