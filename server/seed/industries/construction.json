@@ -1,0 +1,163 @@
+{
+ "code": "construction",
+ "name": "Construction and contractors",
+ "order": 50,
+ "description": "Contract revenue, change orders, retentions, progress billing and job costs for materials, labour and subcontractors.",
+ "accounts": [
+  {
+   "code": "4010",
+   "name": "Contract Revenue",
+   "type": "income",
+   "subtype": "income"
+  },
+  {
+   "code": "4020",
+   "name": "Change Order Revenue",
+   "type": "income",
+   "subtype": "income"
+  },
+  {
+   "code": "4030",
+   "name": "Equipment Rental Income",
+   "type": "income",
+   "subtype": "income"
+  },
+  {
+   "code": "1120",
+   "name": "Retentions Receivable",
+   "type": "asset",
+   "subtype": "current_asset",
+   "description": "Amounts clients hold back until the job is finished"
+  },
+  {
+   "code": "1130",
+   "name": "Costs in Excess of Billings",
+   "type": "asset",
+   "subtype": "current_asset"
+  },
+  {
+   "code": "2050",
+   "name": "Retentions Payable",
+   "type": "liability",
+   "subtype": "current_liability"
+  },
+  {
+   "code": "2060",
+   "name": "Billings in Excess of Costs",
+   "type": "liability",
+   "subtype": "current_liability"
+  },
+  {
+   "code": "2070",
+   "name": "Customer Deposits",
+   "type": "liability",
+   "subtype": "current_liability"
+  },
+  {
+   "code": "5010",
+   "name": "Job Materials",
+   "type": "expense",
+   "subtype": "cost_of_sales"
+  },
+  {
+   "code": "5020",
+   "name": "Subcontractors",
+   "type": "expense",
+   "subtype": "cost_of_sales"
+  },
+  {
+   "code": "5030",
+   "name": "Equipment Hire",
+   "type": "expense",
+   "subtype": "cost_of_sales"
+  },
+  {
+   "code": "5040",
+   "name": "Site Labour",
+   "type": "expense",
+   "subtype": "cost_of_sales"
+  },
+  {
+   "code": "6050",
+   "name": "Permits and Approvals",
+   "type": "expense",
+   "subtype": "expense"
+  },
+  {
+   "code": "6060",
+   "name": "Small Tools",
+   "type": "expense",
+   "subtype": "expense"
+  },
+  {
+   "code": "6070",
+   "name": "Fuel and Equipment Running Costs",
+   "type": "expense",
+   "subtype": "expense"
+  },
+  {
+   "code": "6080",
+   "name": "Safety Equipment",
+   "type": "expense",
+   "subtype": "expense"
+  }
+ ],
+ "items": [
+  {
+   "code": "LABOUR-HR",
+   "name": "Labour",
+   "kind": "service",
+   "unit": "hour",
+   "income_account": "4010",
+   "tax_code": "S"
+  },
+  {
+   "code": "EQUIP-DAY",
+   "name": "Equipment hire",
+   "kind": "service",
+   "unit": "day",
+   "income_account": "4030",
+   "tax_code": "S"
+  },
+  {
+   "code": "MATERIALS",
+   "name": "Materials (charged as used)",
+   "kind": "product",
+   "unit": "each",
+   "income_account": "4010",
+   "tax_code": "S",
+   "track_stock": false,
+   "expense_account": "5010"
+  },
+  {
+   "code": "CHANGE",
+   "name": "Change order",
+   "kind": "service",
+   "unit": "each",
+   "income_account": "4020",
+   "tax_code": "S"
+  }
+ ],
+ "custom_fields": [
+  {
+   "applies_to": "customer",
+   "name": "Site address",
+   "kind": "text"
+  },
+  {
+   "applies_to": "vendor",
+   "name": "Tax compliance certificate expires",
+   "kind": "date"
+  },
+  {
+   "applies_to": "vendor",
+   "name": "Trade",
+   "kind": "text"
+  }
+ ],
+ "tips": [
+  "Bill in stages against the contract with progress billing (Planning).",
+  "Follow each job's costs against its estimate with Job Costing.",
+  "Record trips to site with Mileage."
+ ]
+}

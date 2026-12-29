@@ -1,0 +1,392 @@
+{
+ "_comment": "Default chart of accounts and GCT codes for a Jamaican small business. Loaded once when the ledger tables are created; users can rename, add and deactivate accounts. system_key marks accounts the app posts to automatically.",
+ "accounts": [
+  {
+   "code": "1000",
+   "name": "Cash on Hand",
+   "type": "asset",
+   "subtype": "cash",
+   "system_key": "cash"
+  },
+  {
+   "code": "1010",
+   "name": "Bank - Chequing Account",
+   "type": "asset",
+   "subtype": "bank",
+   "system_key": "bank"
+  },
+  {
+   "code": "1020",
+   "name": "Bank - Savings Account",
+   "type": "asset",
+   "subtype": "bank"
+  },
+  {
+   "code": "1100",
+   "name": "Accounts Receivable",
+   "type": "asset",
+   "subtype": "accounts_receivable",
+   "system_key": "accounts_receivable"
+  },
+  {
+   "code": "1200",
+   "name": "Inventory",
+   "type": "asset",
+   "subtype": "inventory",
+   "system_key": "inventory"
+  },
+  {
+   "code": "1300",
+   "name": "GCT Recoverable (Input Tax)",
+   "type": "asset",
+   "subtype": "current_asset",
+   "system_key": "gct_recoverable"
+  },
+  {
+   "code": "1350",
+   "name": "Prepaid Expenses",
+   "type": "asset",
+   "subtype": "current_asset"
+  },
+  {
+   "code": "1450",
+   "name": "Intercompany Balances",
+   "type": "asset",
+   "subtype": "current_asset",
+   "system_key": "intercompany"
+  },
+  {
+   "code": "1500",
+   "name": "Furniture and Equipment",
+   "type": "asset",
+   "subtype": "fixed_asset"
+  },
+  {
+   "code": "1510",
+   "name": "Motor Vehicles",
+   "type": "asset",
+   "subtype": "fixed_asset"
+  },
+  {
+   "code": "1590",
+   "name": "Accumulated Depreciation",
+   "type": "asset",
+   "subtype": "fixed_asset"
+  },
+  {
+   "code": "2000",
+   "name": "Accounts Payable",
+   "type": "liability",
+   "subtype": "accounts_payable",
+   "system_key": "accounts_payable"
+  },
+  {
+   "code": "2100",
+   "name": "GCT Payable (Output Tax)",
+   "type": "liability",
+   "subtype": "tax_payable",
+   "system_key": "gct_payable"
+  },
+  {
+   "code": "2200",
+   "name": "PAYE Income Tax Payable",
+   "type": "liability",
+   "subtype": "tax_payable"
+  },
+  {
+   "code": "2210",
+   "name": "NIS Payable",
+   "type": "liability",
+   "subtype": "tax_payable"
+  },
+  {
+   "code": "2220",
+   "name": "NHT Payable",
+   "type": "liability",
+   "subtype": "tax_payable"
+  },
+  {
+   "code": "2230",
+   "name": "Education Tax Payable",
+   "type": "liability",
+   "subtype": "tax_payable"
+  },
+  {
+   "code": "2240",
+   "name": "HEART/NSTA Trust Payable",
+   "type": "liability",
+   "subtype": "tax_payable"
+  },
+  {
+   "code": "2250",
+   "name": "Net Wages Payable",
+   "type": "liability",
+   "subtype": "current_liability"
+  },
+  {
+   "code": "2260",
+   "name": "Pension Contributions Payable",
+   "type": "liability",
+   "subtype": "current_liability"
+  },
+  {
+   "code": "2270",
+   "name": "Other Payroll Deductions Payable",
+   "type": "liability",
+   "subtype": "current_liability"
+  },
+  {
+   "code": "2300",
+   "name": "Accrued Expenses",
+   "type": "liability",
+   "subtype": "current_liability"
+  },
+  {
+   "code": "2700",
+   "name": "Loans Payable",
+   "type": "liability",
+   "subtype": "long_term_liability"
+  },
+  {
+   "code": "3000",
+   "name": "Owner's Capital",
+   "type": "equity",
+   "subtype": "equity"
+  },
+  {
+   "code": "3100",
+   "name": "Owner's Drawings",
+   "type": "equity",
+   "subtype": "equity"
+  },
+  {
+   "code": "3900",
+   "name": "Retained Earnings",
+   "type": "equity",
+   "subtype": "retained_earnings",
+   "system_key": "retained_earnings"
+  },
+  {
+   "code": "4000",
+   "name": "Sales",
+   "type": "income",
+   "subtype": "income",
+   "system_key": "sales"
+  },
+  {
+   "code": "4100",
+   "name": "Service Income",
+   "type": "income",
+   "subtype": "income"
+  },
+  {
+   "code": "4900",
+   "name": "Other Income",
+   "type": "income",
+   "subtype": "other_income"
+  },
+  {
+   "code": "4950",
+   "name": "Gain or Loss on Disposal of Assets",
+   "type": "income",
+   "subtype": "other_income",
+   "system_key": "asset_disposal"
+  },
+  {
+   "code": "4960",
+   "name": "Foreign Exchange Gain or Loss",
+   "type": "income",
+   "subtype": "other_income",
+   "system_key": "exchange_gain_loss"
+  },
+  {
+   "code": "4970",
+   "name": "Unrealised Foreign Exchange Gain or Loss",
+   "type": "income",
+   "subtype": "other_income",
+   "system_key": "exchange_unrealised"
+  },
+  {
+   "code": "5000",
+   "name": "Cost of Goods Sold",
+   "type": "expense",
+   "subtype": "cost_of_sales",
+   "system_key": "cost_of_sales"
+  },
+  {
+   "code": "5100",
+   "name": "Inventory Adjustments",
+   "type": "expense",
+   "subtype": "cost_of_sales",
+   "system_key": "inventory_adjustment"
+  },
+  {
+   "code": "6000",
+   "name": "Salaries and Wages",
+   "type": "expense",
+   "subtype": "expense"
+  },
+  {
+   "code": "6010",
+   "name": "Employer Statutory Contributions",
+   "type": "expense",
+   "subtype": "expense"
+  },
+  {
+   "code": "6020",
+   "name": "Employer Pension Contributions",
+   "type": "expense",
+   "subtype": "expense"
+  },
+  {
+   "code": "6100",
+   "name": "Rent",
+   "type": "expense",
+   "subtype": "expense"
+  },
+  {
+   "code": "6110",
+   "name": "Electricity",
+   "type": "expense",
+   "subtype": "expense"
+  },
+  {
+   "code": "6120",
+   "name": "Water",
+   "type": "expense",
+   "subtype": "expense"
+  },
+  {
+   "code": "6130",
+   "name": "Telephone and Internet",
+   "type": "expense",
+   "subtype": "expense"
+  },
+  {
+   "code": "6200",
+   "name": "Advertising and Promotion",
+   "type": "expense",
+   "subtype": "expense"
+  },
+  {
+   "code": "6300",
+   "name": "Bank Charges",
+   "type": "expense",
+   "subtype": "expense"
+  },
+  {
+   "code": "6400",
+   "name": "Office Supplies",
+   "type": "expense",
+   "subtype": "expense"
+  },
+  {
+   "code": "6500",
+   "name": "Repairs and Maintenance",
+   "type": "expense",
+   "subtype": "expense"
+  },
+  {
+   "code": "6600",
+   "name": "Motor Vehicle Expenses",
+   "type": "expense",
+   "subtype": "expense"
+  },
+  {
+   "code": "6700",
+   "name": "Insurance",
+   "type": "expense",
+   "subtype": "expense"
+  },
+  {
+   "code": "6800",
+   "name": "Professional Fees",
+   "type": "expense",
+   "subtype": "expense"
+  },
+  {
+   "code": "6900",
+   "name": "Depreciation",
+   "type": "expense",
+   "subtype": "expense"
+  },
+  {
+   "code": "6950",
+   "name": "Interest Expense",
+   "type": "expense",
+   "subtype": "expense",
+   "system_key": "interest_expense"
+  },
+  {
+   "code": "6990",
+   "name": "Miscellaneous Expenses",
+   "type": "expense",
+   "subtype": "other_expense"
+  }
+ ],
+ "tax_codes": [
+  {
+   "code": "S",
+   "name": "GCT standard rate",
+   "kind": "taxable",
+   "rates": [
+    [
+     "2012-06-01",
+     "16.5"
+    ],
+    [
+     "2020-04-01",
+     "15"
+    ]
+   ]
+  },
+  {
+   "code": "T",
+   "name": "GCT telephone services and handsets",
+   "kind": "taxable",
+   "rates": [
+    [
+     "2000-01-01",
+     "25"
+    ]
+   ]
+  },
+  {
+   "code": "TR",
+   "name": "GCT tourism activities",
+   "kind": "taxable",
+   "rates": [
+    [
+     "2009-04-01",
+     "10"
+    ],
+    [
+     "2027-04-01",
+     "15"
+    ]
+   ]
+  },
+  {
+   "code": "Z",
+   "name": "Zero-rated",
+   "kind": "zero",
+   "rates": [
+    [
+     "2000-01-01",
+     "0"
+    ]
+   ]
+  },
+  {
+   "code": "E",
+   "name": "Exempt",
+   "kind": "exempt",
+   "rates": [
+    [
+     "2000-01-01",
+     "0"
+    ]
+   ]
+  }
+ ]
+}

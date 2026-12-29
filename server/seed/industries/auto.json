@@ -1,0 +1,114 @@
+{
+ "code": "auto",
+ "name": "Auto repair and parts",
+ "order": 130,
+ "description": "Repair labour, parts sales, towing, sublet work, shop supplies and diagnostic equipment.",
+ "accounts": [
+  {
+   "code": "4010",
+   "name": "Labour - Repairs",
+   "type": "income",
+   "subtype": "income"
+  },
+  {
+   "code": "4020",
+   "name": "Parts Sales",
+   "type": "income",
+   "subtype": "income"
+  },
+  {
+   "code": "4030",
+   "name": "Towing Income",
+   "type": "income",
+   "subtype": "income"
+  },
+  {
+   "code": "5010",
+   "name": "Parts Cost",
+   "type": "expense",
+   "subtype": "cost_of_sales"
+  },
+  {
+   "code": "5020",
+   "name": "Sublet Repairs",
+   "type": "expense",
+   "subtype": "cost_of_sales"
+  },
+  {
+   "code": "6050",
+   "name": "Shop Supplies",
+   "type": "expense",
+   "subtype": "expense"
+  },
+  {
+   "code": "6060",
+   "name": "Waste Oil and Tyre Disposal",
+   "type": "expense",
+   "subtype": "expense"
+  },
+  {
+   "code": "6070",
+   "name": "Tools and Diagnostic Equipment",
+   "type": "expense",
+   "subtype": "expense"
+  }
+ ],
+ "items": [
+  {
+   "code": "LABOUR-HR",
+   "name": "Repair labour",
+   "kind": "service",
+   "unit": "hour",
+   "income_account": "4010",
+   "tax_code": "S"
+  },
+  {
+   "code": "OIL-CHANGE",
+   "name": "Oil change service",
+   "kind": "service",
+   "unit": "each",
+   "income_account": "4010",
+   "tax_code": "S"
+  },
+  {
+   "code": "PART",
+   "name": "Part (rename for each part)",
+   "kind": "product",
+   "unit": "each",
+   "income_account": "4020",
+   "tax_code": "S",
+   "track_stock": true,
+   "expense_account": "5010",
+   "reorder_point": "2"
+  },
+  {
+   "code": "TOW",
+   "name": "Towing",
+   "kind": "service",
+   "unit": "trip",
+   "income_account": "4030",
+   "tax_code": "S"
+  }
+ ],
+ "custom_fields": [
+  {
+   "applies_to": "customer",
+   "name": "Vehicle registration",
+   "kind": "text"
+  },
+  {
+   "applies_to": "customer",
+   "name": "Vehicle make and model",
+   "kind": "text"
+  },
+  {
+   "applies_to": "item",
+   "name": "Part number",
+   "kind": "text"
+  }
+ ],
+ "tips": [
+  "Quote repairs with estimates and turn them into invoices when the work is done.",
+  "Record serial numbers for parts that carry a warranty (Advanced inventory)."
+ ]
+}

@@ -1,0 +1,79 @@
+<html><head><meta charset='utf-8'><title>Foreign currency</title><style>
+body { font-family: sans-serif; font-size: 10.5pt; color: #222; }
+h1 { color: #1f6f5c; font-size: 20pt; margin-bottom: 4px; }
+h2 { color: #1f6f5c; font-size: 14pt; margin-top: 18px; border-bottom: 1px solid #cfe3dd; }
+h3 { font-size: 11.5pt; margin-top: 12px; }
+p.caption { color: #5f6b68; font-size: 9pt; margin-top: 2px; }
+table.note { background-color: #fff6dc; }
+table.note td { padding: 6px; }
+code { background-color: #eef2f1; }
+</style></head><body><a name="foreign-currency"></a><h1>Foreign currency</h1>
+<p>Bill customers and pay suppliers in other currencies, and keep bank accounts in US dollars or any other currency. Everything still adds up in your home currency (Jamaican dollars), so your Profit and Loss, Balance Sheet and GCT reports work as usual.</p>
+<a name="turning-on-a-currency-and-saving-rates"></a><h2>Turning on a currency and saving rates</h2>
+<ol>
+<li>Choose <b>Lists &gt; Currencies and Exchange Rates…</b>.</li>
+<li>Tick each currency you use, for example <b>USD</b>.</li>
+<li>Select the currency, choose a date, type the rate and click <b>Save rate</b>. The rate is <b>how many Jamaican dollars one unit is worth</b>. For US$1 = J$157.45, type 157.45.</li>
+</ol>
+<p>Save a rate whenever it changes, or at least once a month. Each document uses the latest rate on or before its date, and you can change the rate on any document before you save it.</p>
+<p align="center"><img src="images/currencies.png" width="640"></p>
+<p class="caption" align="center">Currencies and exchange rates</p>
+<a name="customers-suppliers-and-bank-accounts-in-another-currency"></a><h2>Customers, suppliers and bank accounts in another currency</h2>
+<ul>
+<li><b>Customer or supplier</b>: open them (or click <b>New customer</b> / <b>New supplier</b>) and choose their <b>Currency</b>. Their invoices, bills and payments are then in that currency.</li>
+<li><b>Bank account</b>: in <b>Lists &gt; Chart of Accounts</b>, add a bank account (for example *1015 NCB US$ Account*) and choose its <b>Currency</b>. Only bank and cash accounts can be in a foreign currency.</li>
+</ul>
+<p>Once a customer, supplier or account has transactions, its currency can't be changed. Add a new one instead.</p>
+<p>The Customers and Suppliers lists show each balance in the customer's or supplier's own currency and in Jamaican dollars.</p>
+<p align="center"><img src="images/customer_currency.png" width="640"></p>
+<p class="caption" align="center">A customer billed in US dollars</p>
+<p align="center"><img src="images/customers_currency.png" width="640"></p>
+<p class="caption" align="center">The customer list with currencies</p>
+<a name="invoicing-in-another-currency"></a><h2>Invoicing in another currency</h2>
+<p>Create the invoice as usual. When you choose a foreign customer, an extra line appears under the notes: <b>Amounts in USD at [rate] JMD per 1 USD</b>, and the total in Jamaican dollars.</p>
+<ul>
+<li>Type the prices in the customer's currency.</li>
+<li>The rate is filled in from your saved rates for the invoice date. Change it if the rate you agreed was different.</li>
+<li>The printed invoice shows the currency, and the customer's statement is in their currency.</li>
+</ul>
+<p align="center"><img src="images/invoice_foreign.png" width="640"></p>
+<p class="caption" align="center">An invoice in US dollars</p>
+<a name="receiving-a-foreign-payment"></a><h2>Receiving a foreign payment</h2>
+<p>Use <b>Sales &gt; Receive Payment</b> as usual. Choose the customer and the app picks your bank account in their currency, if you have one. You can also deposit into your Jamaican-dollar account, which records the payment as converted.</p>
+<p>The rate is the one for the payment date. If the bank converted at a different rate, type the rate the bank used.</p>
+<p><b>Exchange gains and losses</b>: the invoice was booked at its own rate. If the rate is different when the customer pays, the difference is a <b>realised exchange gain or loss</b>. The app posts it to *4960 Foreign Exchange Gain or Loss* for you.</p>
+<p>Example: you invoice US$1,000 at 155 (J$155,000), and the customer pays when the rate is 157. You receive J$157,000, so J$2,000 is an exchange gain.</p>
+<p align="center"><img src="images/payment_foreign.png" width="640"></p>
+<p class="caption" align="center">Receiving a payment in US dollars</p>
+<a name="bills-paying-bills-and-expenses"></a><h2>Bills, paying bills and expenses</h2>
+<p>Bills from a foreign supplier are entered in their currency, the same way invoices are. You can pay them from a bank account in that currency or from a Jamaican-dollar account. Any difference from the bill's rate is an exchange gain or loss.</p>
+<p>An expense or cheque paid from a foreign bank account is in that account's currency.</p>
+<p align="center"><img src="images/bill_foreign.png" width="640"></p>
+<p class="caption" align="center">A bill in US dollars</p>
+<a name="moving-money-between-currencies"></a><h2>Moving money between currencies</h2>
+<p>Use <b>Banking &gt; Transfer Between Accounts…</b>. When the two accounts are in different currencies, enter the <b>amount sent</b> and the <b>amount that arrived</b>, as shown on your bank statement. Leave the amount that arrived at 0 to have it worked out at the day's rate. Any difference from the day's rate is an exchange gain or loss.</p>
+<p align="center"><img src="images/transfer_foreign.png" width="640"></p>
+<p class="caption" align="center">A transfer from the US$ account</p>
+<a name="month-end-revaluation"></a><h2>Month-end revaluation</h2>
+<p>What's owed to you, what you owe and money in foreign bank accounts change value in Jamaican dollars as rates move. At month end, show them at the month-end rate:</p>
+<ol>
+<li>Choose <b>Accounting &gt; Revalue Foreign Currency…</b>.</li>
+<li>Choose the date (usually the last day of the month) and check or type each currency's rate.</li>
+<li>Check the list: each balance, its value in the books, its value at the new rate and the gain or loss.</li>
+<li>Click <b>Post revaluation</b>.</li>
+</ol>
+<p>The <b>unrealised gain or loss</b> goes to *4970 Unrealised Foreign Exchange Gain or Loss*. It's dated that day and reversed automatically the next day, so later payments are still measured against each invoice's or bill's own rate. <b>Undo a revaluation…</b> removes one posted by mistake.</p>
+<p align="center"><img src="images/revaluation.png" width="640"></p>
+<p class="caption" align="center">Revaluing foreign balances at month end</p>
+<a name="reports"></a><h2>Reports</h2>
+<ul>
+<li><b>Reports &gt; Foreign Currency Balances</b>: every foreign balance on a date, its value in the books and at the latest rate.</li>
+<li><b>Reports &gt; Exchange Gains and Losses</b>: the realised and unrealised gains and losses in a period, each linked to its entry.</li>
+<li><b>Customer Balances by Age</b> and <b>Unpaid Bills</b> show foreign documents in Jamaican dollars at their own rate.</li>
+</ul>
+<p align="center"><img src="images/report_foreign_balances.png" width="640"></p>
+<p class="caption" align="center">Foreign currency balances</p>
+<p align="center"><img src="images/report_exchange_gains.png" width="640"></p>
+<p class="caption" align="center">Exchange gains and losses</p>
+<a name="not-yet-available-in-a-foreign-currency"></a><h2>Not yet available in a foreign currency</h2>
+<p>Credit notes, sales receipts, refunds, other deposits, bank reconciliation of a foreign account, and journal entries to a foreign bank account aren't available in a foreign currency yet. The app tells you if you try. Use an invoice, payment, bill, expense or transfer instead.</p></body></html>

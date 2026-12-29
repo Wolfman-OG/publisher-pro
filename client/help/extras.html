@@ -1,0 +1,94 @@
+<html><head><meta charset='utf-8'><title>Mileage, intercompany and the accountant&#x27;s copy</title><style>
+body { font-family: sans-serif; font-size: 10.5pt; color: #222; }
+h1 { color: #1f6f5c; font-size: 20pt; margin-bottom: 4px; }
+h2 { color: #1f6f5c; font-size: 14pt; margin-top: 18px; border-bottom: 1px solid #cfe3dd; }
+h3 { font-size: 11.5pt; margin-top: 12px; }
+p.caption { color: #5f6b68; font-size: 9pt; margin-top: 2px; }
+table.note { background-color: #fff6dc; }
+table.note td { padding: 6px; }
+code { background-color: #eef2f1; }
+</style></head><body><a name="mileage-intercompany-and-the-accountant-s-copy"></a><h1>Mileage, intercompany and the accountant's copy</h1>
+<a name="vehicle-mileage"></a><h2>Vehicle mileage</h2>
+<p>Keep a log of business trips for each vehicle. You can see what the driving costs, and bill customers for travel to their jobs.</p>
+<a name="vehicles-and-rates"></a><h3>Vehicles and rates</h3>
+<ol>
+<li>Add your vehicles under <b>Lists &gt; Vehicles</b> (name and licence plate).</li>
+<li>In <b>Accounting &gt; Mileage</b>, click <b>Rates…</b> and enter two rates per kilometre from a date:</li>
+</ol>
+<ul>
+<li>the <b>cost</b> rate: what a km costs you in fuel, wear and insurance (used in the reports);</li>
+<li>the <b>billing</b> rate: what you charge a customer for a billable km.</li>
+</ul>
+<p>When rates change, add a new line from that date. Each trip uses the rates in force on its own date.</p>
+<p align="center"><img src="images/mileage_rates.png" width="640"></p>
+<p class="caption" align="center">Mileage rates</p>
+<a name="recording-a-trip"></a><h3>Recording a trip</h3>
+<p>In <b>Accounting &gt; Mileage</b>, click <b>Record trip</b>:</p>
+<ol>
+<li>Choose the date and the vehicle, and type the driver.</li>
+<li>Enter the odometer at the start and end, and the distance is worked out. Or just type the distance. The start reading is filled in from the vehicle's last trip.</li>
+<li>Type the purpose (for example *Site visit, Rose Hall*).</li>
+<li>Choose the customer (and job) if the trip was for one. Tick <b>Bill this trip to the customer</b> to charge them for it.</li>
+</ol>
+<p align="center"><img src="images/mileage_trip.png" width="640"></p>
+<p class="caption" align="center">Recording a trip</p>
+<p align="center"><img src="images/mileage_list.png" width="640"></p>
+<p class="caption" align="center">The mileage log</p>
+<a name="billing-mileage"></a><h3>Billing mileage</h3>
+<p>Click <b>Invoice mileage…</b>, choose the customer, tick the trips to bill and click <b>Create invoice</b>. The invoice gets one line per trip (date, purpose, vehicle and km) at the billing rate, with the customer's usual GCT. Each billed trip shows its invoice number. If the invoice is voided, its trips can be billed again.</p>
+<p align="center"><img src="images/mileage_invoice.png" width="640"></p>
+<p class="caption" align="center">Invoicing billable mileage</p>
+<p><b>Reports &gt; Mileage by Vehicle</b> lists every trip by vehicle, with the km and the cost at your cost rate. <b>Mileage by Customer</b> shows trips for each customer and job: what's billable and which invoice billed it.</p>
+<p align="center"><img src="images/report_mileage_by_vehicle.png" width="640"></p>
+<p class="caption" align="center">Mileage by vehicle</p>
+<a name="intercompany-transactions"></a><h2>Intercompany transactions</h2>
+<p>If you keep more than one company in Publisher Pro (File &gt; New Company), you can record transactions between them once and have them posted in both companies' books at the same time. Examples:</p>
+<ul>
+<li>one company charges the other a management fee;</li>
+<li>one company lends the other money, or pays it back.</li>
+</ul>
+<p>Each company has an <b>Intercompany Balances</b> account (1450). A debit balance is what other companies owe it; a credit balance is what it owes them.</p>
+<ol>
+<li>Choose <b>Accounting &gt; Intercompany</b> and click <b>New intercompany transaction…</b>.</li>
+<li>Choose the <b>other company</b> and <b>what happened</b>:</li>
+</ol>
+<ul>
+<li>*We charge them*: we record income and they record an expense;</li>
+<li>*We send them money*: money leaves our bank and arrives in theirs;</li>
+<li>*They charge us* and *They send us money*: the same the other way round.</li>
+</ul>
+<ol>
+<li>Enter the date and amount, and check <b>our account</b> and <b>their account</b> (bank accounts for money sent).</li>
+<li>Click <b>Post in both companies</b>.</li>
+</ol>
+<p>You need a login with the <b>same username</b> in the other company, allowed to post journal entries.</p>
+<p align="center"><img src="images/intercompany_new.png" width="640"></p>
+<p class="caption" align="center">A new intercompany transaction</p>
+<p>The top of the Intercompany screen shows each balance in <b>our books</b> and in <b>their books</b>, and whether they <b>match</b>. Voiding a transaction from either company voids it in both. <b>Reports &gt; Intercompany Balances</b> shows what each company owes and is owed.</p>
+<p align="center"><img src="images/intercompany.png" width="640"></p>
+<p class="caption" align="center">Intercompany balances and transactions</p>
+<a name="the-accountant-s-copy"></a><h2>The accountant's copy</h2>
+<p>Send your accountant a copy of your books for them to review and adjust (for example at year end), while you keep working.</p>
+<a name="making-the-copy-the-business"></a><h3>Making the copy (the business)</h3>
+<ol>
+<li>Choose <b>Company &gt; Accountant's Copy…</b>.</li>
+<li>Choose the <b>dividing date</b>, usually the end of the period your accountant is reviewing.</li>
+<li>Click <b>Create accountant's copy…</b> and save the file (*.acopy*). Send it to your accountant by email or USB drive. It contains all your books, so keep it safe.</li>
+</ol>
+<p>Until your accountant's changes come back, <b>nothing dated on or before the dividing date can be posted, voided or changed</b>. Work dated after it carries on as normal. A note at the bottom of the window reminds everyone.</p>
+<p align="center"><img src="images/accountant_copy_new.png" width="640"></p>
+<p class="caption" align="center">Making an accountant's copy</p>
+<p align="center"><img src="images/accountant_copy_out.png" width="640"></p>
+<p class="caption" align="center">While the accountant has the copy</p>
+<a name="working-in-the-copy-the-accountant"></a><h3>Working in the copy (the accountant)</h3>
+<p>The accountant also uses Publisher Pro:</p>
+<ol>
+<li><b>Company &gt; Open a Client's Accountant's Copy…</b> and choose the *.acopy* file. It opens as a company of its own. Log into it with your usual username and password.</li>
+<li>Make your adjustments. In the copy you can make <b>journal entries</b> dated on or before the dividing date, <b>void journal entries</b>, and <b>add or change accounts</b>. Other transactions are entered by the business in its own books.</li>
+<li><b>Company &gt; Accountant's Copy…</b> lists your changes. Click <b>Export changes…</b> and send the *.achanges* file back.</li>
+</ol>
+<p align="center"><img src="images/accountant_copy_accountant.png" width="640"></p>
+<p class="caption" align="center">The accountant's changes</p>
+<a name="importing-the-changes-the-business"></a><h3>Importing the changes (the business)</h3>
+<p>Choose <b>Company &gt; Accountant's Copy… &gt; Import accountant's changes…</b> and pick the file. You'll see every change first: new and changed accounts, journal entries and voids. Confirm, and they're posted, marked *From your accountant*, and the restriction is lifted.</p>
+<p>If your accountant won't be sending changes, click <b>Remove restriction…</b>. Changes for that copy can't be imported afterwards.</p></body></html>

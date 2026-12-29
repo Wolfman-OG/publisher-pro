@@ -1,0 +1,131 @@
+{
+ "code": "hospitality",
+ "name": "Hotel, guest house or villa",
+ "order": 100,
+ "description": "Room revenue, food and beverage, tours, guest deposits, accommodation tax, linens and booking-site commissions.",
+ "accounts": [
+  {
+   "code": "4010",
+   "name": "Room Revenue",
+   "type": "income",
+   "subtype": "income"
+  },
+  {
+   "code": "4020",
+   "name": "Food and Beverage Revenue",
+   "type": "income",
+   "subtype": "income"
+  },
+  {
+   "code": "4030",
+   "name": "Tours and Activities Commission",
+   "type": "income",
+   "subtype": "income"
+  },
+  {
+   "code": "4040",
+   "name": "Guest Services Income",
+   "type": "income",
+   "subtype": "income"
+  },
+  {
+   "code": "2050",
+   "name": "Guest Deposits",
+   "type": "liability",
+   "subtype": "current_liability",
+   "description": "Deposits received for future stays"
+  },
+  {
+   "code": "2060",
+   "name": "Accommodation Tax Payable",
+   "type": "liability",
+   "subtype": "current_liability",
+   "description": "Room tax collected from guests"
+  },
+  {
+   "code": "5010",
+   "name": "Food and Beverage Cost",
+   "type": "expense",
+   "subtype": "cost_of_sales"
+  },
+  {
+   "code": "6050",
+   "name": "Housekeeping Supplies and Linens",
+   "type": "expense",
+   "subtype": "expense"
+  },
+  {
+   "code": "6060",
+   "name": "Guest Amenities",
+   "type": "expense",
+   "subtype": "expense"
+  },
+  {
+   "code": "6070",
+   "name": "Booking Site Commissions",
+   "type": "expense",
+   "subtype": "expense"
+  },
+  {
+   "code": "6080",
+   "name": "Pool and Grounds",
+   "type": "expense",
+   "subtype": "expense"
+  }
+ ],
+ "items": [
+  {
+   "code": "ROOM-NIGHT",
+   "name": "Room",
+   "kind": "service",
+   "unit": "night",
+   "income_account": "4010",
+   "tax_code": "S"
+  },
+  {
+   "code": "TOUR",
+   "name": "Tour booking",
+   "kind": "service",
+   "unit": "each",
+   "income_account": "4030",
+   "tax_code": "S"
+  },
+  {
+   "code": "AIRPORT",
+   "name": "Airport transfer",
+   "kind": "service",
+   "unit": "trip",
+   "income_account": "4040",
+   "tax_code": "S"
+  }
+ ],
+ "custom_fields": [
+  {
+   "applies_to": "customer",
+   "name": "Booking reference",
+   "kind": "text"
+  },
+  {
+   "applies_to": "customer",
+   "name": "Arrival date",
+   "kind": "date"
+  },
+  {
+   "applies_to": "customer",
+   "name": "Booked through",
+   "kind": "choice",
+   "choices": [
+    "Direct",
+    "Booking.com",
+    "Airbnb",
+    "Expedia",
+    "Travel agent"
+   ]
+  }
+ ],
+ "tips": [
+  "Invoice overseas guests in US dollars with Foreign currency.",
+  "Hotel rooms may have their own tax rate (for example Jamaica's tourism GCT or Barbados's hotel VAT): change the example room's tax code if so.",
+  "Take deposits as payments in advance and apply them when the guest checks out."
+ ]
+}

@@ -1,0 +1,30 @@
+[Unit]
+Description=Publisher Pro API server
+Documentation=file:///opt/publisher-pro/README.md
+After=network.target postgresql.service
+Wants=postgresql.service
+
+[Service]
+Type=simple
+User=publisher-pro
+Group=publisher-pro
+# "+" runs as root: rebuilds the Python environment if the system Python
+# changed (for example after a Mint release upgrade). Does nothing otherwise.
+ExecStartPre=+/opt/publisher-pro/bin/build-venv --if-needed
+ExecStart=/opt/publisher-pro/venv/bin/publisher-pro-server serve
+Restart=on-failure
+RestartSec=5
+TimeoutStartSec=300
+
+# Hardening
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+ReadWritePaths=/var/log/publisher-pro /var/lib/publisher-pro /var/backups/publisher-pro
+
+[Install]
+WantedBy=multi-user.target

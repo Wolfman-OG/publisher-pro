@@ -1,0 +1,31 @@
+{
+  "name": "Description-first estimate",
+  "description": "Lines without item codes: Description, Qty, Rate, Total.",
+  "detect": [
+    "(?i)\\bestimate\\b",
+    "(?i)\\bdescription\\b.*\\bqty\\b",
+    "(?i)\\brate\\b"
+  ],
+  "fields": {
+    "quote_number": "(?i)(?:estimate|quote)\\s*(?:no\\.?|number|#)\\s*:?\\s*([A-Z0-9][A-Z0-9\\-/]*)",
+    "date": "(?i)\\bdate\\s*:?\\s*([0-9]{1,2}[/-][0-9]{1,2}[/-][0-9]{2,4}|[0-9]{4}-[0-9]{2}-[0-9]{2}|[A-Za-z]+\\.? [0-9]{1,2},? [0-9]{4}|[0-9]{1,2} [A-Za-z]+\\.? [0-9]{4})",
+    "customer": "(?i)(?:customer|bill\\s*to|prepared\\s*for|client)\\s*:\\s*(.+)"
+  },
+  "date_formats": [
+    "%B %d, %Y",
+    "%B %d %Y",
+    "%b %d, %Y",
+    "%d %B %Y",
+    "%d %b %Y",
+    "%d/%m/%Y",
+    "%Y-%m-%d"
+  ],
+  "start_after": "(?i)description.*qty",
+  "stop_at": "(?i)^\\s*(sub\\s*-?\\s*total|total|grand\\s+total)\\b",
+  "line": "^(?P<description>.+?)\\s+(?P<quantity>[0-9][0-9,]*(?:\\.[0-9]+)?)\\s+(?:J?\\$)?(?P<unit_price>[0-9][0-9,]*\\.[0-9]{2})\\s+(?:J?\\$)?(?P<amount>[0-9][0-9,]*\\.[0-9]{2})$",
+  "totals": {
+    "subtotal": "(?i)^\\s*sub\\s*-?\\s*total\\s*:?\\s*(?:J?\\$)?\\s*([0-9][0-9,]*\\.[0-9]{2})",
+    "tax": "(?i)^\\s*(?:gct|tax|vat)\\b(?:[^0-9]|[0-9.]+\\s*%)*?\\s*(?:J?\\$)?\\s*([0-9][0-9,]*\\.[0-9]{2})\\s*$",
+    "total": "(?i)^\\s*(?:grand\\s+)?total\\s*(?:due)?\\s*:?\\s*(?:J?\\$)?\\s*([0-9][0-9,]*\\.[0-9]{2})"
+  }
+}

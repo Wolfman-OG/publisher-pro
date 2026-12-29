@@ -1,0 +1,110 @@
+{
+ "code": "nonprofit",
+ "name": "Church, charity or non-profit",
+ "order": 70,
+ "description": "Donations, restricted funds, grants, fundraising events, membership dues and programme spending.",
+ "accounts": [
+  {
+   "code": "4010",
+   "name": "Donations and Offerings",
+   "type": "income",
+   "subtype": "income"
+  },
+  {
+   "code": "4020",
+   "name": "Restricted Donations",
+   "type": "income",
+   "subtype": "income",
+   "description": "Given for a particular purpose"
+  },
+  {
+   "code": "4030",
+   "name": "Grants Received",
+   "type": "income",
+   "subtype": "income"
+  },
+  {
+   "code": "4040",
+   "name": "Fundraising Event Income",
+   "type": "income",
+   "subtype": "income"
+  },
+  {
+   "code": "4050",
+   "name": "Membership Dues",
+   "type": "income",
+   "subtype": "income"
+  },
+  {
+   "code": "3200",
+   "name": "Restricted Funds",
+   "type": "equity",
+   "subtype": "equity"
+  },
+  {
+   "code": "6050",
+   "name": "Programme Expenses",
+   "type": "expense",
+   "subtype": "expense"
+  },
+  {
+   "code": "6060",
+   "name": "Fundraising Expenses",
+   "type": "expense",
+   "subtype": "expense"
+  },
+  {
+   "code": "6070",
+   "name": "Outreach and Welfare",
+   "type": "expense",
+   "subtype": "expense"
+  },
+  {
+   "code": "6080",
+   "name": "Grants and Donations Given",
+   "type": "expense",
+   "subtype": "expense"
+  }
+ ],
+ "items": [
+  {
+   "code": "DONATION",
+   "name": "Donation",
+   "kind": "service",
+   "unit": "each",
+   "income_account": "4010",
+   "tax_code": "E"
+  },
+  {
+   "code": "DUES",
+   "name": "Membership dues",
+   "kind": "service",
+   "unit": "year",
+   "income_account": "4050",
+   "tax_code": "E"
+  }
+ ],
+ "custom_fields": [
+  {
+   "applies_to": "customer",
+   "name": "Member since",
+   "kind": "date"
+  },
+  {
+   "applies_to": "customer",
+   "name": "Donor type",
+   "kind": "choice",
+   "choices": [
+    "Individual",
+    "Business",
+    "Foundation",
+    "Government"
+   ]
+  }
+ ],
+ "tips": [
+  "Keep each fund or programme as a job, so its income and spending can be reported on its own.",
+  "Set a budget for the year and compare it with what was spent (Planning > Budgets).",
+  "Donors are customers: record gifts with sales receipts."
+ ]
+}

@@ -1,0 +1,18 @@
+{
+  "_comment": "Barbados payroll rates by the date they take effect. Amounts are BBD. NIS covers National Insurance, Non-Contributory, Unemployment, Employment Injury, Severance, the Training Levy and the Health Service Contribution, on insurable earnings up to the ceiling; the Resilience and Regeneration Fund is on all earnings. Sources are noted; an accountant should confirm them, and newer rates can be added in the app.",
+  "paye_allowance": [
+    {"from": "2020-01-01", "annual": "25000", "source": "Basic personal allowance BBD 25,000 (residents)"}
+  ],
+  "paye_rates": [
+    {"from": "2020-01-01", "basic": "12.5", "higher": "28.5", "higher_from_annual": "50000", "source": "Income Tax Act from 2020: 12.5% on the first BBD 50,000 of taxable income, 28.5% above"},
+    {"from": "2026-01-01", "basic": "11.5", "higher": "27.5", "higher_from_annual": "50000", "source": "BRA policy note, Budgetary Proposals 2026: 11.5% on income BBD 25,001 to 75,000, 27.5% above"}
+  ],
+  "nis": [
+    {"from": "2025-01-01", "employee": "11.00", "employer": "12.75", "ceiling_monthly": "5280", "ceiling_weekly": "1219", "source": "NISSS: 11.00% employee, 12.75% employer (private sector); 2025 ceiling BBD 5,280 a month, 1,219 a week"},
+    {"from": "2026-01-01", "employee": "11.00", "employer": "12.75", "ceiling_monthly": "5360", "ceiling_weekly": "1238", "source": "NISSS notice: 2026 ceiling BBD 5,360 a month, 1,238 a week; rates unchanged"},
+    {"from": "2027-01-01", "employee": "11.00", "employer": "12.75", "ceiling_monthly": "5450", "ceiling_weekly": "1258", "source": "NISSS: 2027 ceiling BBD 5,450 a month, 1,258 a week (confirm rates before 2027)"}
+  ],
+  "rrf": [
+    {"from": "2025-04-01", "employee": "0.25", "employer": "0.25", "source": "Resilience and Regeneration Fund from 1 April 2025, on gross earnings (no ceiling); replaced the 0.1% Catastrophe Fund"}
+  ]
+}

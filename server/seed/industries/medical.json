@@ -1,0 +1,125 @@
+{
+ "code": "medical",
+ "name": "Medical, dental or pharmacy practice",
+ "order": 60,
+ "description": "Consultation and procedure fees, insurance claims, lab tests, medical supplies and a dispensary.",
+ "accounts": [
+  {
+   "code": "4010",
+   "name": "Consultation Fees",
+   "type": "income",
+   "subtype": "income"
+  },
+  {
+   "code": "4020",
+   "name": "Procedure Fees",
+   "type": "income",
+   "subtype": "income"
+  },
+  {
+   "code": "4030",
+   "name": "Laboratory and Test Fees",
+   "type": "income",
+   "subtype": "income"
+  },
+  {
+   "code": "4040",
+   "name": "Pharmacy Sales",
+   "type": "income",
+   "subtype": "income"
+  },
+  {
+   "code": "1140",
+   "name": "Insurance Claims Receivable",
+   "type": "asset",
+   "subtype": "current_asset",
+   "description": "What insurers owe for claims sent"
+  },
+  {
+   "code": "5010",
+   "name": "Medical Supplies Used",
+   "type": "expense",
+   "subtype": "cost_of_sales"
+  },
+  {
+   "code": "5020",
+   "name": "Pharmacy Cost of Sales",
+   "type": "expense",
+   "subtype": "cost_of_sales"
+  },
+  {
+   "code": "6050",
+   "name": "Medical Waste Disposal",
+   "type": "expense",
+   "subtype": "expense"
+  },
+  {
+   "code": "6060",
+   "name": "Licences and Registration",
+   "type": "expense",
+   "subtype": "expense"
+  },
+  {
+   "code": "6070",
+   "name": "Malpractice Insurance",
+   "type": "expense",
+   "subtype": "expense"
+  },
+  {
+   "code": "6080",
+   "name": "Laboratory Fees Paid",
+   "type": "expense",
+   "subtype": "expense"
+  }
+ ],
+ "items": [
+  {
+   "code": "CONSULT",
+   "name": "Consultation",
+   "kind": "service",
+   "unit": "visit",
+   "income_account": "4010",
+   "tax_code": "E"
+  },
+  {
+   "code": "FOLLOWUP",
+   "name": "Follow-up visit",
+   "kind": "service",
+   "unit": "visit",
+   "income_account": "4010",
+   "tax_code": "E"
+  },
+  {
+   "code": "LAB",
+   "name": "Laboratory test",
+   "kind": "service",
+   "unit": "each",
+   "income_account": "4030",
+   "tax_code": "E"
+  }
+ ],
+ "custom_fields": [
+  {
+   "applies_to": "customer",
+   "name": "Insurance provider",
+   "kind": "choice",
+   "choices": [
+    "Sagicor",
+    "Guardian Life",
+    "Canopy",
+    "Other",
+    "None"
+   ]
+  },
+  {
+   "applies_to": "customer",
+   "name": "Policy or member number",
+   "kind": "text"
+  }
+ ],
+ "tips": [
+  "Many medical services are exempt from GCT or VAT: the example services use the Exempt code. Check with your accountant which of yours are.",
+  "Bill insurers as customers and keep the patient's share on the patient's account.",
+  "Keep dispensary stock with batch numbers and expiry dates using lots (Advanced inventory)."
+ ]
+}

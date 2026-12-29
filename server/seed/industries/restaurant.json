@@ -1,0 +1,141 @@
+{
+ "code": "restaurant",
+ "name": "Restaurant, bar or café",
+ "order": 30,
+ "description": "Food, beverage and bar sales, catering, food cost, gas, delivery-app commissions and service charge.",
+ "accounts": [
+  {
+   "code": "4010",
+   "name": "Food Sales",
+   "type": "income",
+   "subtype": "income"
+  },
+  {
+   "code": "4020",
+   "name": "Beverage Sales",
+   "type": "income",
+   "subtype": "income"
+  },
+  {
+   "code": "4030",
+   "name": "Bar Sales",
+   "type": "income",
+   "subtype": "income"
+  },
+  {
+   "code": "4040",
+   "name": "Catering Income",
+   "type": "income",
+   "subtype": "income"
+  },
+  {
+   "code": "2050",
+   "name": "Service Charge Payable to Staff",
+   "type": "liability",
+   "subtype": "current_liability",
+   "description": "Service charge collected for staff until it is paid out"
+  },
+  {
+   "code": "5010",
+   "name": "Food Cost",
+   "type": "expense",
+   "subtype": "cost_of_sales"
+  },
+  {
+   "code": "5020",
+   "name": "Beverage Cost",
+   "type": "expense",
+   "subtype": "cost_of_sales"
+  },
+  {
+   "code": "5030",
+   "name": "Bar Cost",
+   "type": "expense",
+   "subtype": "cost_of_sales"
+  },
+  {
+   "code": "6050",
+   "name": "Cooking Gas",
+   "type": "expense",
+   "subtype": "expense"
+  },
+  {
+   "code": "6060",
+   "name": "Kitchen Supplies and Smallwares",
+   "type": "expense",
+   "subtype": "expense"
+  },
+  {
+   "code": "6070",
+   "name": "Uniforms and Laundry",
+   "type": "expense",
+   "subtype": "expense"
+  },
+  {
+   "code": "6080",
+   "name": "Delivery App Commissions",
+   "type": "expense",
+   "subtype": "expense"
+  },
+  {
+   "code": "6090",
+   "name": "Licences and Permits",
+   "type": "expense",
+   "subtype": "expense"
+  }
+ ],
+ "items": [
+  {
+   "code": "MEAL",
+   "name": "Meals (daily takings)",
+   "kind": "service",
+   "unit": "each",
+   "income_account": "4010",
+   "tax_code": "S"
+  },
+  {
+   "code": "DRINKS",
+   "name": "Beverages (daily takings)",
+   "kind": "service",
+   "unit": "each",
+   "income_account": "4020",
+   "tax_code": "S"
+  },
+  {
+   "code": "CATER-PP",
+   "name": "Catering, per person",
+   "kind": "service",
+   "unit": "person",
+   "income_account": "4040",
+   "tax_code": "S"
+  },
+  {
+   "code": "WATER-500",
+   "name": "Bottled water 500 ml",
+   "kind": "product",
+   "unit": "bottle",
+   "income_account": "4020",
+   "tax_code": "S",
+   "track_stock": true,
+   "expense_account": "5020",
+   "reorder_point": "48"
+  }
+ ],
+ "custom_fields": [
+  {
+   "applies_to": "customer",
+   "name": "Event date",
+   "kind": "date"
+  },
+  {
+   "applies_to": "customer",
+   "name": "Number of guests",
+   "kind": "number"
+  }
+ ],
+ "tips": [
+  "Record each day's takings with Sales > Sales Receipts, split into food, beverages and bar.",
+  "Make menu items from ingredients with assemblies to follow food cost (Advanced inventory).",
+  "Follow each catering event's income and costs with jobs (Planning > Job Costing)."
+ ]
+}

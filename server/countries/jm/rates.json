@@ -1,0 +1,28 @@
+{
+  "_comment": "Jamaican payroll rates by the date they take effect. Each value applies from its 'from' date until the next row. Sources are noted; an accountant should confirm them, and newer rates can be added in the app (Payroll > Payroll Settings > Rates) without an update. Amounts are JMD per year unless noted.",
+  "paye_threshold": [
+    {"from": "2024-04-01", "annual": "1700088", "source": "Budget 2024/25"},
+    {"from": "2025-04-01", "annual": "1799376", "source": "TAJ technical advisory; Budget 2025/26"},
+    {"from": "2026-04-01", "annual": "1902360", "source": "TAJ notice, April 2026"},
+    {"from": "2027-04-01", "annual": "2003496", "source": "Announced in Budget 2025/26 (third step); confirm before April 2027"}
+  ],
+  "paye_rates": [
+    {"from": "2016-07-01", "basic": "25", "higher": "30", "higher_from_annual": "6000000", "source": "Income Tax Act; 30% on income over $6M a year"}
+  ],
+  "nis": [
+    {"from": "2022-04-01", "employee": "3", "employer": "3", "ceiling_annual": "5000000", "source": "NIS insurable wage ceiling $5M from 2022; 3% each since April 2020"}
+  ],
+  "nht": [
+    {"from": "2019-01-01", "employee": "2", "employer": "3", "source": "NHT Act: on gross emoluments"}
+  ],
+  "education_tax": [
+    {"from": "2019-01-01", "employee": "2.25", "employer": "3.5", "source": "On statutory income (gross less NIS and approved pension)"}
+  ],
+  "heart": [
+    {"from": "2019-01-01", "employer": "3", "source": "HEART/NSTA Trust levy on gross emoluments (employer only)"}
+  ],
+  "minimum_wage": [
+    {"from": "2025-06-01", "weekly": "16000", "source": "National Minimum Wage Order 2025 (40-hour week)"},
+    {"from": "2026-07-01", "weekly": "17000", "source": "National Minimum Wage (Amendment) Order 2026"}
+  ]
+}

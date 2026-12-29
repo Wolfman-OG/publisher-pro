@@ -1,0 +1,41 @@
+<html><head><meta charset='utf-8'><title>Banking</title><style>
+body { font-family: sans-serif; font-size: 10.5pt; color: #222; }
+h1 { color: #1f6f5c; font-size: 20pt; margin-bottom: 4px; }
+h2 { color: #1f6f5c; font-size: 14pt; margin-top: 18px; border-bottom: 1px solid #cfe3dd; }
+h3 { font-size: 11.5pt; margin-top: 12px; }
+p.caption { color: #5f6b68; font-size: 9pt; margin-top: 2px; }
+table.note { background-color: #fff6dc; }
+table.note td { padding: 6px; }
+code { background-color: #eef2f1; }
+</style></head><body><a name="banking"></a><h1>Banking</h1>
+<a name="the-bank-register"></a><h2>The bank register</h2>
+<p><b>Banking &gt; Bank Register</b> shows every transaction in a bank or cash account with the running balance, like a chequebook. Pick the account and dates at the top.</p>
+<p align="center"><img src="images/bank_register.png" width="640"></p>
+<p class="caption" align="center">The bank register</p>
+<a name="transfers-and-deposits"></a><h2>Transfers and deposits</h2>
+<ul>
+<li><b>Banking &gt; Transfer Between Accounts…</b> moves money between your accounts, for example from cash on hand to the bank.</li>
+<li><b>Banking &gt; Make Deposit…</b> groups payments you've received (such as several cheques) into one bank deposit, so they match your bank statement.</li>
+</ul>
+<p align="center"><img src="images/transfer.png" width="640"></p>
+<p class="caption" align="center">A transfer</p>
+<a name="importing-your-bank-statement"></a><h2>Importing your bank statement</h2>
+<p>Download your statement from online banking as a <b>CSV</b> or <b>OFX</b> file. Most Jamaican banks offer one of these.</p>
+<ol>
+<li><b>Banking &gt; Import Bank Statement…</b> and choose the file.</li>
+<li>The app matches each statement line to transactions already in your books (by amount, date and cheque number).</li>
+<li><b>Banking &gt; Match Bank Statement…</b> shows the results. For a line with no match, such as a bank charge, click <b>Record it…</b> to enter it, <b>Match…</b> to pick the transaction yourself, or <b>Ignore</b>. Tick <b>Show matched and ignored lines too</b> to see everything.</li>
+</ol>
+<p align="center"><img src="images/statement_matching.png" width="640"></p>
+<p class="caption" align="center">Matching statement lines</p>
+<a name="reconciling"></a><h2>Reconciling</h2>
+<p>Reconciling checks that your books agree with the bank.</p>
+<ol>
+<li><b>Banking &gt; Reconcile…</b></li>
+<li>Pick the account, type the <b>statement date</b> and <b>ending balance</b> from your bank statement.</li>
+<li>Tick each transaction that appears on the statement. Matched lines are ticked for you.</li>
+<li>When the <b>Difference</b> is 0.00, click <b>Finish</b>.</li>
+</ol>
+<p align="center"><img src="images/reconcile.png" width="640"></p>
+<p class="caption" align="center">Reconciling an account</p>
+<p>You can't void a transaction that is part of a finished reconciliation without undoing the reconciliation first. That protects your reconciled balances.</p></body></html>

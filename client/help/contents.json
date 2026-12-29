@@ -1,0 +1,267 @@
+[
+ {
+  "file": "index.html",
+  "title": "Publisher Pro User Guide",
+  "sections": [
+   "How to use this guide",
+   "Chapters"
+  ]
+ },
+ {
+  "file": "getting-started.html",
+  "title": "Getting started",
+  "sections": [
+   "Installing",
+   "Creating your company",
+   "Logging in",
+   "Forgot your password?",
+   "Changing your password"
+  ]
+ },
+ {
+  "file": "quickbooks.html",
+  "title": "Moving from QuickBooks",
+  "sections": [
+   "Step 1: Export the files from QuickBooks",
+   "Step 2: Start the import",
+   "Step 3: Add the files",
+   "Reading straight from QuickBooks",
+   "Step 4: Choose the accounts",
+   "Step 5: GCT codes and options",
+   "Step 6: Import",
+   "Step 7: Check against QuickBooks",
+   "The QuickBooks Archive",
+   "Good to know"
+  ]
+ },
+ {
+  "file": "basics.html",
+  "title": "Everyday basics",
+  "sections": [
+   "The main window",
+   "Working with lists",
+   "Forms",
+   "Keyboard shortcuts",
+   "Printing and PDFs"
+  ]
+ },
+ {
+  "file": "lists.html",
+  "title": "Customers, suppliers, items and accounts",
+  "sections": [
+   "Customers",
+   "Suppliers",
+   "Items",
+   "Jobs and price levels",
+   "Chart of accounts and GCT codes"
+  ]
+ },
+ {
+  "file": "sales.html",
+  "title": "Sales",
+  "sections": [
+   "The flow of a sale",
+   "Estimates",
+   "Sales orders",
+   "Invoices",
+   "Receiving payments",
+   "Sales receipts",
+   "Credit notes, credits and refunds",
+   "Statements"
+  ]
+ },
+ {
+  "file": "purchases.html",
+  "title": "Purchases",
+  "sections": [
+   "Purchase orders",
+   "Bills",
+   "Paying bills",
+   "Writing a cheque or recording an expense",
+   "Unpaid bills"
+  ]
+ },
+ {
+  "file": "banking.html",
+  "title": "Banking",
+  "sections": [
+   "The bank register",
+   "Transfers and deposits",
+   "Importing your bank statement",
+   "Reconciling"
+  ]
+ },
+ {
+  "file": "inventory.html",
+  "title": "Inventory",
+  "sections": [
+   "Stock on hand",
+   "Stock counts and adjustments",
+   "Reordering"
+  ]
+ },
+ {
+  "file": "payroll.html",
+  "title": "Payroll",
+  "sections": [
+   "How it's worked out",
+   "Setting up payroll",
+   "Employees",
+   "Timesheets",
+   "Doing a pay run",
+   "Paying statutory deductions (S01)",
+   "Year end (P24 and P25)",
+   "The pay calculator"
+  ]
+ },
+ {
+  "file": "reports.html",
+  "title": "Reports",
+  "sections": [
+   "The Report Centre",
+   "Running a report",
+   "Reports available",
+   "Printing and exporting"
+  ]
+ },
+ {
+  "file": "planning.html",
+  "title": "Planning: jobs, budgets and forecasts",
+  "sections": [
+   "Job costing",
+   "Budgets",
+   "The cash-flow forecast"
+  ]
+ },
+ {
+  "file": "assets.html",
+  "title": "Fixed assets and loans",
+  "sections": [
+   "Fixed assets",
+   "Loans"
+  ]
+ },
+ {
+  "file": "currency.html",
+  "title": "Foreign currency",
+  "sections": [
+   "Turning on a currency and saving rates",
+   "Customers, suppliers and bank accounts in another currency",
+   "Invoicing in another currency",
+   "Receiving a foreign payment",
+   "Bills, paying bills and expenses",
+   "Moving money between currencies",
+   "Month-end revaluation",
+   "Reports",
+   "Not yet available in a foreign currency"
+  ]
+ },
+ {
+  "file": "suppliers.html",
+  "title": "Supplier types, invoicing suppliers and offsets",
+  "sections": [
+   "Supplier types",
+   "Invoicing a supplier",
+   "Offsetting what a supplier owes against what you owe"
+  ]
+ },
+ {
+  "file": "extras.html",
+  "title": "Mileage, intercompany and the accountant's copy",
+  "sections": [
+   "Vehicle mileage",
+   "Intercompany transactions",
+   "The accountant's copy"
+  ]
+ },
+ {
+  "file": "inventory2.html",
+  "title": "Advanced inventory",
+  "sections": [
+   "Units of measure",
+   "Barcodes",
+   "Lots and serial numbers",
+   "Warehouses",
+   "Assemblies",
+   "Costing method: average or FIFO"
+  ]
+ },
+ {
+  "file": "online.html",
+  "title": "Email, bank feeds and tax filing",
+  "sections": [
+   "Setting up email",
+   "Emailing a document",
+   "Overdue reminders",
+   "Emailing payslips",
+   "The email log",
+   "Bank feeds",
+   "Tax filing (GCT, S01 and S02)"
+  ]
+ },
+ {
+  "file": "countries.html",
+  "title": "Countries: Trinidad and Tobago, Barbados and Guyana",
+  "sections": [
+   "Choosing the country",
+   "Sales tax (VAT)",
+   "Payroll",
+   "Tax filing"
+  ]
+ },
+ {
+  "file": "addons.html",
+  "title": "Add-ons and industry setups",
+  "sections": [
+   "Industry setups",
+   "Add-on access",
+   "Webhooks"
+  ]
+ },
+ {
+  "file": "tools.html",
+  "title": "Tools",
+  "sections": [
+   "Your logo and form settings",
+   "Search",
+   "Attachments",
+   "Custom fields",
+   "Importing lists"
+  ]
+ },
+ {
+  "file": "company.html",
+  "title": "Company and security",
+  "sections": [
+   "Users and roles",
+   "The audit log",
+   "Journal entries",
+   "Backups",
+   "Network sharing",
+   "More than one company"
+  ]
+ },
+ {
+  "file": "licence.html",
+  "title": "Licence, updates and support",
+  "sections": [
+   "Your licence",
+   "Updates",
+   "The licence agreement and other software",
+   "Getting help"
+  ]
+ },
+ {
+  "file": "troubleshooting.html",
+  "title": "Troubleshooting",
+  "sections": [
+   "I can't log in",
+   "The status bar says \"Server: not connected\"",
+   "A total doesn't match",
+   "I posted something by mistake",
+   "I want to start again",
+   "Someone can't log in because all the places are taken",
+   "Getting help"
+  ]
+ }
+]

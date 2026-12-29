@@ -1,0 +1,28 @@
+{
+  "_comment": "Trinidad and Tobago payroll rates by the date they take effect. Amounts are TTD. NIS is paid for each contribution week (each Monday) by earnings class: 16 classes, each with an assumed average weekly earnings; the weekly contribution is that figure times the rate, one-third from the employee (rounded to 10 cents) and two-thirds from the employer. Sources are noted; an accountant should confirm them, and newer rates can be added in the app.",
+  "paye_allowance": [
+    {"from": "2023-01-01", "annual": "90000", "source": "Personal allowance TT$90,000 (Finance Act 2022; unchanged in Budgets 2026 and 2027)"}
+  ],
+  "paye_rates": [
+    {"from": "2017-01-01", "basic": "25", "higher": "30", "higher_from_annual": "1000000", "nis_deductible": "70", "source": "Income Tax Act: 25% up to TT$1 million chargeable income, 30% above; 70% of employee NIS deductible (TD1)"}
+  ],
+  "nis": [
+    {"from": "2016-09-05", "rate": "13.2", "source": "National Insurance (Amendment) 2016: 13.2%, maximum insurable earnings TT$13,600 a month"},
+    {"from": "2026-01-05", "rate": "16.2", "source": "Finance Act 2025, Table A10 (5 January 2026 to 3 January 2027)"},
+    {"from": "2027-01-04", "rate": "19.2", "source": "Finance Act 2025, Table A11 (from 4 January 2027)"}
+  ],
+  "nis_classes": [
+    {"from": "2016-09-05", "classes": [
+      ["I", "200", "270"], ["II", "340", "395"], ["III", "450", "530"], ["IV", "610", "685"],
+      ["V", "760", "845"], ["VI", "930", "1025"], ["VII", "1120", "1210"], ["VIII", "1300", "1395"],
+      ["IX", "1490", "1600"], ["X", "1710", "1810"], ["XI", "1910", "2025"], ["XII", "2140", "2260"],
+      ["XIII", "2380", "2505"], ["XIV", "2630", "2775"], ["XV", "2920", "3029"], ["XVI", "3138", "3138"]],
+      "source": "NIBTT earnings classes: [class, weekly earnings from, assumed average weekly earnings]"}
+  ],
+  "health_surcharge": [
+    {"from": "2006-01-01", "full_weekly": "8.25", "reduced_weekly": "4.80", "full_from_weekly": "109.00", "source": "Health Surcharge Act: TT$8.25 a week where weekly earnings are over TT$109 (TT$470 a month), otherwise TT$4.80"}
+  ],
+  "minimum_wage": [
+    {"from": "2024-01-01", "hourly": "20.50", "source": "Minimum Wages (Amendment) Order 2023, LN 390 of 2023: TT$20.50 an hour"}
+  ]
+}

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Publisher Pro
+GenericName=Accounting
+Comment=Estimates, invoices, payments and bookkeeping
+Exec=publisher-pro
+Icon=publisher-pro
+Terminal=false
+Categories=Office;Finance;
+Keywords=accounts;invoice;estimate;bookkeeping;ledger;
+StartupWMClass=publisher-pro

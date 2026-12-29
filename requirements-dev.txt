@@ -1,0 +1,4 @@
+-r requirements.txt
+pytest==9.2.0
+build>=1.2
+packaging>=24

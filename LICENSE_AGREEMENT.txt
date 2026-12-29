@@ -1,0 +1,70 @@
+ACCOUNTING APP - SOFTWARE LICENCE AGREEMENT
+Version 1 (draft)
+
+DRAFT FOR REVIEW. This agreement has not yet been reviewed by a lawyer. Replace
+the parts in [square brackets] and have it checked by an attorney in Jamaica
+before selling the software.
+
+This agreement is between [PUBLISHER LEGAL NAME], of [ADDRESS] ("we"), and the
+business or person who installs or uses Publisher Pro ("you").
+
+1. THE LICENCE
+   1.1 When you buy a licence, we give you a permanent, non-exclusive,
+       non-transferable right to install and use Publisher Pro for your own
+       business, for as many people at the same time as your licence key
+       allows. You may install it on as many computers as you need.
+   1.2 Your licence never expires. It includes every update we publish, for as
+       long as we publish updates.
+   1.3 Without a licence key, you may use the app as a trial for 30 days. After
+       that the app keeps working, but you agree to buy a licence if you keep
+       using it.
+   1.4 You may not copy, sell, rent or give away the software or your licence
+       key, or try to get around the licence check. You may move your licence
+       to another business only with our written agreement.
+
+2. YOUR DATA
+   2.1 Your books are yours. They are stored on your own computers; we don't
+       receive them. You are responsible for keeping backups, including copies
+       away from your computers.
+   2.2 The app connects to the internet only to check for and download updates
+       from GitHub (which you can turn off). It does not send your financial
+       information anywhere.
+
+3. TAX, PAYROLL AND ACCOUNTING FIGURES
+   3.1 The app works out GCT, payroll deductions (NIS, NHT, Education Tax, PAYE,
+       HEART/NSTA) and other figures using rates and rules we believe were
+       correct when each version was published. Laws and rates change.
+   3.2 You are responsible for what you file and pay. Have a qualified
+       accountant check the rates in the app, your payroll and your tax returns
+       before filing or paying. The app helps you prepare figures; it does not
+       file anything with Tax Administration Jamaica or anyone else.
+   3.3 Imports from other software (such as QuickBooks) must be checked against
+       the original books before you rely on them.
+
+4. WARRANTY
+   4.1 We will try to fix errors you report to us. Apart from that, and to the
+       extent the law allows, the software is provided "as is", without other
+       warranties, including fitness for a particular purpose.
+
+5. LIABILITY
+   5.1 To the extent the law allows, we are not liable for indirect or
+       consequential loss (such as lost profits, penalties or interest), and
+       our total liability is limited to the amount you paid for your licence.
+   5.2 Nothing in this agreement limits liability that cannot be limited by law.
+
+6. OTHER SOFTWARE
+   6.1 Publisher Pro includes open-source components under their own licences.
+       They are listed, with their licence terms, in THIRD_PARTY_NOTICES.txt
+       (Help > About > Third-party notices). Nothing in this agreement limits
+       your rights under those licences.
+
+7. ENDING THE AGREEMENT
+   7.1 If you break this agreement and don't put it right within 30 days of our
+       notice, we may end your licence. You may then still open, print and
+       export your books, so you never lose access to your own records.
+
+8. LAW
+   8.1 This agreement is governed by the laws of Jamaica, and the courts of
+       Jamaica have jurisdiction.
+
+[PUBLISHER LEGAL NAME] - [CONTACT EMAIL] - [WEBSITE]

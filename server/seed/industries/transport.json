@@ -1,0 +1,102 @@
+{
+ "code": "transport",
+ "name": "Transport, haulage and taxis",
+ "order": 90,
+ "description": "Haulage, fares and courier income, fuel, tyres, licences, tolls, trucks and hire purchase.",
+ "accounts": [
+  {
+   "code": "4010",
+   "name": "Haulage Income",
+   "type": "income",
+   "subtype": "income"
+  },
+  {
+   "code": "4020",
+   "name": "Passenger Fares",
+   "type": "income",
+   "subtype": "income"
+  },
+  {
+   "code": "4030",
+   "name": "Courier and Delivery Income",
+   "type": "income",
+   "subtype": "income"
+  },
+  {
+   "code": "1520",
+   "name": "Trucks and Trailers",
+   "type": "asset",
+   "subtype": "fixed_asset"
+  },
+  {
+   "code": "2750",
+   "name": "Hire Purchase Payable",
+   "type": "liability",
+   "subtype": "long_term_liability"
+  },
+  {
+   "code": "6050",
+   "name": "Fuel",
+   "type": "expense",
+   "subtype": "expense"
+  },
+  {
+   "code": "6060",
+   "name": "Tyres",
+   "type": "expense",
+   "subtype": "expense"
+  },
+  {
+   "code": "6070",
+   "name": "Vehicle Licences, Fitness and Permits",
+   "type": "expense",
+   "subtype": "expense"
+  },
+  {
+   "code": "6080",
+   "name": "Tolls",
+   "type": "expense",
+   "subtype": "expense"
+  },
+  {
+   "code": "6090",
+   "name": "Driver Allowances",
+   "type": "expense",
+   "subtype": "expense"
+  }
+ ],
+ "items": [
+  {
+   "code": "HAUL-TRIP",
+   "name": "Haulage",
+   "kind": "service",
+   "unit": "trip",
+   "income_account": "4010",
+   "tax_code": "S"
+  },
+  {
+   "code": "DELIVERY-KM",
+   "name": "Delivery",
+   "kind": "service",
+   "unit": "km",
+   "income_account": "4030",
+   "tax_code": "S"
+  }
+ ],
+ "custom_fields": [
+  {
+   "applies_to": "customer",
+   "name": "Usual route",
+   "kind": "text"
+  },
+  {
+   "applies_to": "vendor",
+   "name": "Vehicle served",
+   "kind": "text"
+  }
+ ],
+ "tips": [
+  "Record each vehicle and its trips with Mileage, and bill mileage to customers.",
+  "Keep trucks in Fixed Assets and their financing in Loans, with each payment split into interest and principal."
+ ]
+}

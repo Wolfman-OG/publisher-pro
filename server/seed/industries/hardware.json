@@ -1,0 +1,137 @@
+{
+ "code": "hardware",
+ "name": "Hardware and building supplies",
+ "order": 20,
+ "description": "Building materials, tools, deliveries to site and tool rental, with contractor accounts and deposits.",
+ "accounts": [
+  {
+   "code": "4010",
+   "name": "Sales - Building Materials",
+   "type": "income",
+   "subtype": "income"
+  },
+  {
+   "code": "4020",
+   "name": "Sales - Tools and Equipment",
+   "type": "income",
+   "subtype": "income"
+  },
+  {
+   "code": "4110",
+   "name": "Delivery Income",
+   "type": "income",
+   "subtype": "income"
+  },
+  {
+   "code": "4120",
+   "name": "Tool Rental Income",
+   "type": "income",
+   "subtype": "income"
+  },
+  {
+   "code": "5010",
+   "name": "Freight and Customs Duty on Purchases",
+   "type": "expense",
+   "subtype": "cost_of_sales"
+  },
+  {
+   "code": "5020",
+   "name": "Damaged Stock Written Off",
+   "type": "expense",
+   "subtype": "cost_of_sales"
+  },
+  {
+   "code": "6050",
+   "name": "Delivery Vehicle Fuel",
+   "type": "expense",
+   "subtype": "expense"
+  },
+  {
+   "code": "6060",
+   "name": "Yard and Warehouse Expenses",
+   "type": "expense",
+   "subtype": "expense"
+  },
+  {
+   "code": "2050",
+   "name": "Customer Deposits",
+   "type": "liability",
+   "subtype": "current_liability",
+   "description": "Money paid in advance for goods not yet delivered"
+  }
+ ],
+ "items": [
+  {
+   "code": "CEMENT-42",
+   "name": "Cement 42.5 kg",
+   "kind": "product",
+   "unit": "bag",
+   "income_account": "4010",
+   "tax_code": "S",
+   "track_stock": true,
+   "expense_account": "5000",
+   "reorder_point": "100"
+  },
+  {
+   "code": "REBAR-12",
+   "name": "Rebar 1/2 inch x 20 ft",
+   "kind": "product",
+   "unit": "length",
+   "income_account": "4010",
+   "tax_code": "S",
+   "track_stock": true,
+   "expense_account": "5000",
+   "reorder_point": "50"
+  },
+  {
+   "code": "LUMBER-2X4",
+   "name": "Lumber 2x4x12",
+   "kind": "product",
+   "unit": "piece",
+   "income_account": "4010",
+   "tax_code": "S",
+   "track_stock": true,
+   "expense_account": "5000",
+   "reorder_point": "40"
+  },
+  {
+   "code": "DELIVERY",
+   "name": "Delivery to site",
+   "kind": "service",
+   "unit": "trip",
+   "income_account": "4110",
+   "tax_code": "S"
+  },
+  {
+   "code": "TOOL-RENT",
+   "name": "Tool rental",
+   "kind": "service",
+   "unit": "day",
+   "income_account": "4120",
+   "tax_code": "S"
+  }
+ ],
+ "custom_fields": [
+  {
+   "applies_to": "item",
+   "name": "Brand",
+   "kind": "text"
+  },
+  {
+   "applies_to": "customer",
+   "name": "Contractor licence number",
+   "kind": "text"
+  },
+  {
+   "applies_to": "customer",
+   "name": "Credit approved by",
+   "kind": "text"
+  }
+ ],
+ "tips": [
+  "Sell by the bag, length or sheet with units of measure (Advanced inventory).",
+  "Give contractors their own prices with price levels.",
+  "Keep stock in the yard and the shop separately with warehouses.",
+  "Take orders for later delivery with sales orders."
+ ]
+}

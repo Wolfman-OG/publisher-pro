@@ -1,0 +1,120 @@
+{
+ "code": "manufacturing",
+ "name": "Manufacturing and food processing",
+ "order": 120,
+ "description": "Raw materials, work in progress and finished goods, direct labour, packaging and factory overheads.",
+ "accounts": [
+  {
+   "code": "1210",
+   "name": "Raw Materials",
+   "type": "asset",
+   "subtype": "inventory"
+  },
+  {
+   "code": "1220",
+   "name": "Work in Progress",
+   "type": "asset",
+   "subtype": "inventory"
+  },
+  {
+   "code": "1230",
+   "name": "Finished Goods",
+   "type": "asset",
+   "subtype": "inventory"
+  },
+  {
+   "code": "4010",
+   "name": "Product Sales - Wholesale",
+   "type": "income",
+   "subtype": "income"
+  },
+  {
+   "code": "4020",
+   "name": "Product Sales - Retail",
+   "type": "income",
+   "subtype": "income"
+  },
+  {
+   "code": "5010",
+   "name": "Direct Labour",
+   "type": "expense",
+   "subtype": "cost_of_sales"
+  },
+  {
+   "code": "5020",
+   "name": "Factory Overheads",
+   "type": "expense",
+   "subtype": "cost_of_sales"
+  },
+  {
+   "code": "5030",
+   "name": "Packaging Materials",
+   "type": "expense",
+   "subtype": "cost_of_sales"
+  },
+  {
+   "code": "5040",
+   "name": "Freight In",
+   "type": "expense",
+   "subtype": "cost_of_sales"
+  },
+  {
+   "code": "6050",
+   "name": "Factory Utilities",
+   "type": "expense",
+   "subtype": "expense"
+  },
+  {
+   "code": "6060",
+   "name": "Equipment Maintenance",
+   "type": "expense",
+   "subtype": "expense"
+  },
+  {
+   "code": "6070",
+   "name": "Quality Control and Testing",
+   "type": "expense",
+   "subtype": "expense"
+  }
+ ],
+ "items": [
+  {
+   "code": "RAW-1",
+   "name": "Raw material (rename or delete)",
+   "kind": "product",
+   "unit": "kg",
+   "income_account": "4010",
+   "tax_code": "S",
+   "track_stock": true,
+   "expense_account": "5000",
+   "reorder_point": "100"
+  },
+  {
+   "code": "FINISHED-1",
+   "name": "Finished product (rename or delete)",
+   "kind": "product",
+   "unit": "case",
+   "income_account": "4010",
+   "tax_code": "S",
+   "track_stock": true,
+   "expense_account": "5000",
+   "reorder_point": "20"
+  }
+ ],
+ "custom_fields": [
+  {
+   "applies_to": "item",
+   "name": "Batch size",
+   "kind": "number"
+  },
+  {
+   "applies_to": "item",
+   "name": "Shelf life (days)",
+   "kind": "number"
+  }
+ ],
+ "tips": [
+  "Make finished goods from raw materials with assemblies, so stock and cost move together.",
+  "Track batches and expiry dates with lots, and cost stock first-in first-out (Advanced inventory)."
+ ]
+}

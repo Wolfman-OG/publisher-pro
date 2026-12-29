@@ -1,0 +1,77 @@
+<html><head><meta charset='utf-8'><title>Fixed assets and loans</title><style>
+body { font-family: sans-serif; font-size: 10.5pt; color: #222; }
+h1 { color: #1f6f5c; font-size: 20pt; margin-bottom: 4px; }
+h2 { color: #1f6f5c; font-size: 14pt; margin-top: 18px; border-bottom: 1px solid #cfe3dd; }
+h3 { font-size: 11.5pt; margin-top: 12px; }
+p.caption { color: #5f6b68; font-size: 9pt; margin-top: 2px; }
+table.note { background-color: #fff6dc; }
+table.note td { padding: 6px; }
+code { background-color: #eef2f1; }
+</style></head><body><a name="fixed-assets-and-loans"></a><h1>Fixed assets and loans</h1>
+<a name="fixed-assets"></a><h2>Fixed assets</h2>
+<p>The fixed asset register keeps track of the things your business owns and uses for years, such as vehicles, equipment, computers and buildings. It works out their depreciation each month.</p>
+<a name="adding-an-asset"></a><h3>Adding an asset</h3>
+<p>Buy the asset as usual: enter the bill or cheque to the asset account (for example *1510 Motor Vehicles*). Then add it to the register:</p>
+<ol>
+<li>Open <b>Accounting &gt; Fixed Assets</b> and click <b>New asset</b>.</li>
+<li>Enter its name, category, serial number, the date you bought it and what it cost.</li>
+<li>Choose how it <b>depreciates</b>:</li>
+</ol>
+<ul>
+<li><b>Straight line</b>: the same amount each month over its <b>useful life</b>. A van over 60 months with a salvage value of 600,000 depreciates (cost − salvage) ÷ 60 a month.</li>
+<li><b>Reducing balance</b>: a yearly <b>rate</b> on what's left, a twelfth each month. It depreciates more in the early years.</li>
+</ul>
+<ol>
+<li><b>Salvage value</b> is what you expect it to be worth at the end. It never depreciates below that.</li>
+<li>For an asset you bought <b>before using Publisher Pro</b>, set <b>Depreciate from</b> to when you started here, and enter the <b>Depreciation already taken</b>. That depreciation is already in your books, so nothing extra is posted.</li>
+<li>Click <b>Save</b>. The <b>Depreciation schedule</b> tab shows every month ahead.</li>
+</ol>
+<p align="center"><img src="images/asset_new.png" width="640"></p>
+<p class="caption" align="center">A new fixed asset</p>
+<p align="center"><img src="images/asset_schedule.png" width="640"></p>
+<p class="caption" align="center">The asset's depreciation schedule</p>
+<a name="posting-depreciation"></a><h3>Posting depreciation</h3>
+<p>Usually once a month, choose <b>Accounting &gt; Run Depreciation…</b> (or <b>Run depreciation…</b> in the asset list):</p>
+<ol>
+<li>Choose the month to post up to, usually the month just ended.</li>
+<li>Check the list: every asset and month not yet depreciated.</li>
+<li>Click <b>Post depreciation</b>. Each month is posted as one journal entry on its last day, debiting depreciation expense and crediting accumulated depreciation.</li>
+</ol>
+<p>If you post the wrong month, <b>Undo the last run…</b> voids the most recent month so you can post it again. Once an asset has had depreciation posted, its cost and method can't change, though its name and notes can.</p>
+<p align="center"><img src="images/depreciation_run.png" width="640"></p>
+<p class="caption" align="center">Running depreciation</p>
+<p align="center"><img src="images/fixed_assets_list.png" width="640"></p>
+<p class="caption" align="center">The fixed asset list</p>
+<a name="selling-or-scrapping-an-asset"></a><h3>Selling or scrapping an asset</h3>
+<p>Select the asset and click <b>Sell or scrap…</b>. Post depreciation up to the month before first. Enter the date, what it sold for (nothing, if scrapped) and the account the money went into.</p>
+<p>The asset and its depreciation come out of the books. The difference between the price and its book value goes to *Gain or Loss on Disposal of Assets*.</p>
+<p align="center"><img src="images/asset_dispose.png" width="640"></p>
+<p class="caption" align="center">Selling an asset</p>
+<p><b>Reports &gt; Fixed Asset Register</b> shows every asset's cost, depreciation and book value on any date. <b>Depreciation</b> (in the Report Centre) shows what was posted for each asset in a period.</p>
+<p align="center"><img src="images/report_fixed_asset_register.png" width="640"></p>
+<p class="caption" align="center">The fixed asset register</p>
+<table class="note" width="100%"><tr><td>Tip: This is book depreciation for your accounts. Capital allowances for income tax follow their own rates, so your accountant works those out separately.</td></tr></table>
+<a name="loans"></a><h2>Loans</h2>
+<p>Keep track of what your business has borrowed, such as a bank loan, a vehicle loan or hire purchase, and how each payment splits between interest and the loan.</p>
+<a name="adding-a-loan"></a><h3>Adding a loan</h3>
+<ol>
+<li>Open <b>Accounting &gt; Loans</b> and click <b>New loan</b>.</li>
+<li>Enter the name, the lender, the <b>amount borrowed</b>, the yearly <b>interest rate</b>, when it started, when the first payment is due, and the <b>term</b> in months.</li>
+<li>Leave <b>Monthly payment</b> as *Worked out for you* to have the app calculate the payment that pays it off over the term, or type the payment from your loan agreement.</li>
+<li><b>Money received into</b>: choose the bank account the loan was paid into, and the app records it (bank up, loan owed up). For a loan you already had <b>before using Publisher Pro</b>, choose *Already in the books* and enter <b>Still owed</b> today.</li>
+<li>Click <b>Save</b>. The <b>Schedule</b> tab shows every payment, with its interest and principal, until it's paid off.</li>
+</ol>
+<p align="center"><img src="images/loan_new.png" width="640"></p>
+<p class="caption" align="center">A new loan</p>
+<a name="recording-a-payment"></a><h3>Recording a payment</h3>
+<p>Open the loan and click <b>Record a payment…</b>. The date, amount and interest are filled in from the schedule. Interest is charged monthly on what's still owed. If your lender's statement shows a different interest amount, change it.</p>
+<p>The payment comes out of the bank: the principal reduces the loan, and the interest goes to *Interest Expense*. An extra payment reduces what's owed and shortens the schedule. A payment entered by mistake can be voided.</p>
+<p align="center"><img src="images/loan_payment.png" width="640"></p>
+<p class="caption" align="center">Recording a loan payment</p>
+<p align="center"><img src="images/loan_schedule.png" width="640"></p>
+<p class="caption" align="center">The loan's schedule</p>
+<p align="center"><img src="images/loans_list.png" width="640"></p>
+<p class="caption" align="center">The list of loans</p>
+<p><b>Reports &gt; Loans</b> shows what's owed on each loan, the next payment and the interest paid. Double-click a loan for its full schedule. Loan payments also appear in the <b>Cash Flow Forecast</b>.</p>
+<p align="center"><img src="images/report_loans.png" width="640"></p>
+<p class="caption" align="center">The loans report</p></body></html>

@@ -1,0 +1,39 @@
+#!/bin/sh
+# Removes the old Accounting App package after Publisher Pro has taken over its
+# data (see Publisher Pro's preinst). Started by postinst as a background job,
+# because dpkg can't remove a package while it is installing another one.
+#
+# Removing Accounting App runs its own removal script. By now that script finds
+# none of the data: the databases belong to the publisher-pro account, the main
+# database is publisher_pro, and the folders and settings have moved.
+set -u
+LOG=/var/log/publisher-pro/remove-accounting-app.log
+mkdir -p /var/log/publisher-pro
+exec >>"$LOG" 2>&1
+echo "$(date -Is) removing the old Accounting App package"
+
+if ! [ -f /var/lib/publisher-pro/.migrated-from-accounting-app ]; then
+    echo "Its data hasn't been moved to Publisher Pro; leaving it installed."
+    exit 0
+fi
+
+# Wait (up to 30 minutes) for the installer that is still running to let go of dpkg.
+i=0
+while :; do
+    dpkg-query -W -f='${Status}' accounting-app 2>/dev/null | grep -q "installed" || break
+    if DEBIAN_FRONTEND=noninteractive dpkg --purge accounting-app; then
+        echo "removed"
+        break
+    fi
+    i=$((i + 1))
+    [ $i -ge 180 ] && { echo "dpkg stayed busy; remove Accounting App from the menu"; exit 1; }
+    sleep 10
+done
+
+# Its removal closed the network sharing port; open it again if sharing is on.
+if grep -q '^enabled *= *true' /etc/publisher-pro/server.conf 2>/dev/null && command -v ufw >/dev/null 2>&1; then
+    port=$(sed -n 's/^port *= *\([0-9]*\)/\1/p' /etc/publisher-pro/server.conf | tail -n 1)
+    ufw allow "${port:-8766}/tcp" >/dev/null 2>&1 || true
+fi
+command -v update-desktop-database >/dev/null 2>&1 && update-desktop-database -q /usr/share/applications
+exit 0

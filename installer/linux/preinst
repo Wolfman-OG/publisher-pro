@@ -1,0 +1,147 @@
+#!/bin/sh
+# Publisher Pro was called "Accounting App" (package accounting-app) up to 0.22.0.
+#
+# Removing the old package runs its removal script, which deletes everything that
+# package made (its databases, data, backups and service account). apt removes a
+# conflicting package before unpacking the new one, so Publisher Pro does NOT
+# declare a conflict: it installs alongside, and this script first moves the data
+# to Publisher Pro's names:
+#   - a safety copy of every company database is made first;
+#   - the database account accounting-app becomes publisher-pro, and the main
+#     database accounting_app becomes publisher_pro (other companies' databases
+#     keep their names and simply change hands with the account);
+#   - /var/lib, /var/log, /var/backups and /etc folders move to publisher-pro,
+#     and the settings file is updated to the new names;
+#   - each person's app settings move to ~/.config/publisher-pro.
+# Afterwards postinst removes the old package (bin/remove-accounting-app), whose
+# removal script then finds nothing of the data left to delete.
+set -e
+
+OLD_USER=accounting-app
+NEW_USER=publisher-pro
+OLD_DB=accounting_app
+NEW_DB=publisher_pro
+MARK=/var/lib/publisher-pro/.migrated-from-accounting-app
+
+say() { echo "publisher-pro: $*"; }
+
+as_postgres() { runuser -u postgres -- "$@"; }
+
+postgres_ready() { as_postgres psql -XtAc 'SELECT 1' >/dev/null 2>&1; }
+
+start_postgres() {
+    postgres_ready && return 0
+    command -v psql >/dev/null 2>&1 || return 1
+    if [ -d /run/systemd/system ]; then
+        systemctl start postgresql >/dev/null 2>&1 || true
+    fi
+    if ! postgres_ready && command -v pg_lsclusters >/dev/null 2>&1; then
+        pg_lsclusters -h 2>/dev/null | while read -r ver name port status rest; do
+            [ "$status" = online ] || pg_ctlcluster "$ver" "$name" start >/dev/null 2>&1 || true
+        done
+    fi
+    i=0
+    while ! postgres_ready; do
+        i=$((i + 1))
+        [ $i -gt 30 ] && return 1
+        sleep 1
+    done
+}
+
+sql() { as_postgres psql -XtAc "$1"; }
+
+old_install_present() {
+    [ -e /var/lib/accounting-app ] || [ -e /etc/accounting-app ] || [ -e /opt/accounting-app ] && return 0
+    postgres_ready && [ "$(sql "SELECT 1 FROM pg_roles WHERE rolname='$OLD_USER'")" = 1 ] && return 0
+    return 1
+}
+
+move() {   # move OLD to NEW unless NEW already exists
+    if [ -e "$1" ] && [ ! -e "$2" ]; then
+        mkdir -p "$(dirname "$2")"
+        mv "$1" "$2"
+    fi
+}
+
+migrate() {
+    [ -e "$MARK" ] && return 0
+    start_postgres || true
+    old_install_present || return 0
+    say "Moving Accounting App's companies and settings to Publisher Pro..."
+
+    # 1. Stop the old service (dpkg has usually done this already).
+    if [ -d /run/systemd/system ]; then
+        systemctl stop accounting-api.service >/dev/null 2>&1 || true
+        systemctl disable accounting-api.service >/dev/null 2>&1 || true
+    fi
+    pkill -u "$OLD_USER" -f "accounting-server serve" 2>/dev/null || true
+
+    stamp=$(date +%Y%m%d-%H%M%S)
+    safety=/var/backups/publisher-pro-before-rename-$stamp
+    if postgres_ready; then
+        # 2. A safety copy of every company database, before anything changes.
+        dbs=$(sql "SELECT d.datname FROM pg_database d JOIN pg_roles r ON r.oid = d.datdba
+                   WHERE r.rolname = '$OLD_USER' ORDER BY d.datname" 2>/dev/null || true)
+        if [ -n "$dbs" ]; then
+            mkdir -p "$safety"
+            chown postgres "$safety"
+            chmod 700 "$safety"
+            for db in $dbs; do
+                as_postgres pg_dump --format=custom --file="$safety/$db.dump" "$db" \
+                    || { say "ERROR: could not back up $db; nothing was changed." >&2; exit 1; }
+                chmod 600 "$safety/$db.dump"   # contains password hashes
+            done
+            say "Safety copies of the databases: $safety"
+        fi
+        # 3. The database account and the main database.
+        sql "SELECT pg_terminate_backend(pid) FROM pg_stat_activity
+             WHERE datname IN (SELECT d.datname FROM pg_database d JOIN pg_roles r ON r.oid = d.datdba
+                               WHERE r.rolname = '$OLD_USER')" >/dev/null 2>&1 || true
+        if [ "$(sql "SELECT 1 FROM pg_database WHERE datname='$OLD_DB'")" = 1 ] \
+           && [ "$(sql "SELECT 1 FROM pg_database WHERE datname='$NEW_DB'")" != 1 ]; then
+            as_postgres psql -Xq -c "ALTER DATABASE \"$OLD_DB\" RENAME TO \"$NEW_DB\""
+        fi
+        if [ "$(sql "SELECT 1 FROM pg_roles WHERE rolname='$OLD_USER'")" = 1 ] \
+           && [ "$(sql "SELECT 1 FROM pg_roles WHERE rolname='$NEW_USER'")" != 1 ]; then
+            as_postgres psql -Xq -c "ALTER ROLE \"$OLD_USER\" RENAME TO \"$NEW_USER\""
+        fi
+    else
+        say "WARNING: PostgreSQL isn't running, so the databases couldn't be moved." >&2
+        say "Install stopped; nothing was changed. Start PostgreSQL and install again." >&2
+        exit 1
+    fi
+
+    # 4. Folders: data, logs, backups, settings.
+    move /var/lib/accounting-app /var/lib/publisher-pro
+    move /var/log/accounting-app /var/log/publisher-pro
+    move /var/backups/accounting-app /var/backups/publisher-pro
+    move /etc/accounting-app /etc/publisher-pro
+    if [ -d "$safety" ]; then
+        mkdir -p /var/backups/publisher-pro
+        mv "$safety" "/var/backups/publisher-pro/before-rename-$stamp"
+    fi
+    conf=/etc/publisher-pro/server.conf
+    if [ -f "$conf" ]; then
+        sed -i -e 's/accounting-api/publisher-pro-api/g' -e 's/accounting-app/publisher-pro/g' \
+               -e "s/@\/$OLD_DB?/@\/$NEW_DB?/" -e 's/Accounting App/Publisher Pro/g' "$conf"
+    fi
+
+    # 5. Each person's settings and logs.
+    for home in /root /home/*; do
+        [ -d "$home" ] || continue
+        move "$home/.config/accounting-app" "$home/.config/publisher-pro"
+        move "$home/.local/state/accounting-app" "$home/.local/state/publisher-pro"
+    done
+
+    mkdir -p /var/lib/publisher-pro
+    date -u +%Y-%m-%dT%H:%M:%SZ > "$MARK"
+    say "Moved. Publisher Pro will open your existing companies."
+}
+
+case "$1" in
+    install|upgrade)
+        migrate
+        ;;
+esac
+
+exit 0

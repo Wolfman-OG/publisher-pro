@@ -1,0 +1,73 @@
+<html><head><meta charset='utf-8'><title>Countries: Trinidad and Tobago, Barbados and Guyana</title><style>
+body { font-family: sans-serif; font-size: 10.5pt; color: #222; }
+h1 { color: #1f6f5c; font-size: 20pt; margin-bottom: 4px; }
+h2 { color: #1f6f5c; font-size: 14pt; margin-top: 18px; border-bottom: 1px solid #cfe3dd; }
+h3 { font-size: 11.5pt; margin-top: 12px; }
+p.caption { color: #5f6b68; font-size: 9pt; margin-top: 2px; }
+table.note { background-color: #fff6dc; }
+table.note td { padding: 6px; }
+code { background-color: #eef2f1; }
+</style></head><body><a name="countries-trinidad-and-tobago-barbados-and-guyana"></a><h1>Countries: Trinidad and Tobago, Barbados and Guyana</h1>
+<p>The app works for businesses in <b>Jamaica</b>, <b>Trinidad and Tobago</b>, <b>Barbados</b> and <b>Guyana</b>. Each company has a country. It decides:</p>
+<ul>
+<li>the home currency (JMD, TTD, BBD or GYD);</li>
+<li>what sales tax is called (GCT in Jamaica, VAT elsewhere), its accounts and its codes and rates;</li>
+<li>what the tax number is called (TRN, BIR file number or TIN), on forms, customers, suppliers and employees;</li>
+<li>the payroll deductions and how they're worked out;</li>
+<li>the returns in <b>Accounting &gt; Tax Filing</b>, with their due dates.</li>
+</ul>
+<p>Everything else in this guide works the same in every country. Wherever the guide says GCT or TAJ, read VAT and your country's tax office.</p>
+<a name="choosing-the-country"></a><h2>Choosing the country</h2>
+<p>When you set up the app, or make another company with <b>File &gt; New Company…</b>, choose the <b>Country</b>. The home currency and the name of the tax number change to match.</p>
+<p align="center"><img src="images/setup_country.png" width="640"></p>
+<p class="caption" align="center">Choosing the country</p>
+<p>To check the country later, open <b>Company &gt; Country and Tax Office…</b>. It shows the tax office, the currency, the sales tax, the payroll deductions and the returns. You can change the country there until the company has its first transaction. After that it's fixed, because the books are kept in that country's currency and tax.</p>
+<p align="center"><img src="images/country_dialog.png" width="640"></p>
+<p class="caption" align="center">Country and tax office</p>
+<a name="sales-tax-vat"></a><h2>Sales tax (VAT)</h2>
+<p>A new company starts with its country's codes:</p>
+<p>| Country | Codes | |---|---| | Trinidad and Tobago | VAT standard rate 12.5%, zero-rated, exempt | | Barbados | VAT standard rate 17.5%, mobile telecommunications 22%, hotel accommodation 10%, zero-rated, exempt | | Guyana | VAT standard rate 14%, zero-rated, exempt |</p>
+<p>They're in <b>Lists &gt; VAT Codes</b>, where you can add a code or a new rate with the date it starts, as described in <a href="lists.html">Lists</a>. Invoices, bills, reports and printed forms say VAT, and the VAT accounts in the chart are <b>VAT Recoverable (Input Tax)</b> and <b>VAT Payable (Output Tax)</b>.</p>
+<p align="center"><img src="images/tt_vat_codes.png" width="640"></p>
+<p class="caption" align="center">VAT codes</p>
+<p align="center"><img src="images/tt_invoice.png" width="640"></p>
+<p class="caption" align="center">A Trinidad and Tobago invoice with VAT</p>
+<a name="payroll"></a><h2>Payroll</h2>
+<p>Payroll works as described in <a href="payroll.html">Payroll</a>, with each country's deductions. The pay run shows a column for each one, and payslips, the Payroll Register and the year totals follow suit.</p>
+<a name="trinidad-and-tobago"></a><h3>Trinidad and Tobago</h3>
+<ul>
+<li><b>National Insurance (NIS):</b> paid for each contribution week, that is, each Monday in the pay period. The employee's weekly earnings fall in one of 16 earnings classes (monthly pay is classed by its monthly band). Each class has a fixed weekly contribution: one-third from the employee and two-thirds from the employer. The total rate is 16.2% from 5 January 2026 and 19.2% from 4 January 2027.</li>
+<li><b>Health Surcharge:</b> TT$8.25 a week where weekly earnings are over TT$109 (TT$470 a month), otherwise TT$4.80, for each Monday in the period.</li>
+<li><b>PAYE:</b> pay less 70% of the employee's NIS and any approved pension, less the TT$90,000 personal allowance (shared over the year's pay periods), at 25% up to TT$1 million a year and 30% above.</li>
+</ul>
+<p align="center"><img src="images/tt_pay_run.png" width="640"></p>
+<p class="caption" align="center">A Trinidad and Tobago pay run</p>
+<a name="barbados"></a><h3>Barbados</h3>
+<ul>
+<li><b>National Insurance (NIS):</b> 11% from the employee and 12.75% from the employer, on pay up to the insurable earnings ceiling (BBD 5,360 a month or 1,238 a week in 2026; 5,450 and 1,258 in 2027).</li>
+<li><b>Resilience and Regeneration Fund:</b> 0.25% each from the employee and the employer, on all pay.</li>
+<li><b>PAYE:</b> pay less approved pension, less the BBD 25,000 basic allowance, at 11.5% on the first BBD 50,000 of taxable income and 27.5% above (from 2026; 12.5% and 28.5% before).</li>
+</ul>
+<a name="guyana"></a><h3>Guyana</h3>
+<ul>
+<li><b>National Insurance (NIS):</b> 5.6% from the employee and 8.4% from the employer, on pay up to GYD 280,000 a month (64,615 a week).</li>
+<li><b>PAYE:</b> the personal allowance (free pay) is GYD 140,000 a month or one-third of pay, whichever is more (from 2026). Chargeable income is pay less free pay, the employee's NIS and approved pension, taxed at 25% up to GYD 280,000 a month and 35% above.</li>
+</ul>
+<a name="exemptions-rates-and-settings"></a><h3>Exemptions, rates and settings</h3>
+<p>On an employee's <b>Exemptions and bank</b> tab, the choices match the country, for example *No Health Surcharge* in Trinidad and Tobago. In <b>Payroll &gt; Payroll Settings and Rates…</b>, the payable accounts are the country's, and the <b>Rates</b> tab lists its rates with where each came from. When a rate changes, add the new one with the date it starts, as in Jamaica.</p>
+<p align="center"><img src="images/tt_payroll_rates.png" width="640"></p>
+<p class="caption" align="center">Trinidad and Tobago payroll rates</p>
+<table class="note" width="100%"><tr><td><b>Important:</b> The rates are as published at the end of 2026. Ask your accountant to confirm them, and check each country's budget for changes.</td></tr></table>
+<a name="tax-filing"></a><h2>Tax filing</h2>
+<p><b>Accounting &gt; Tax Filing</b> lists the country's returns:</p>
+<p>| Country | Return | Due | |---|---|---| | Trinidad and Tobago | VAT return (every two months) | 25th of the month after the period | | | PAYE and Health Surcharge monthly return | 15th of the next month | | | NIS monthly contributions | 15th of the next month | | | TD4 summary (employer's annual return) | 28 February | | Barbados | VAT return (every two months) | 21st of the month after the period | | | PAYE monthly return | 15th of the next month | | | NIS monthly contributions (with the Resilience and Regeneration Fund) | 15th of the next month | | Guyana | VAT return (monthly) | 21st of the next month | | | PAYE monthly return (Form 5) | 14th of the next month | | | NIS monthly contributions | 15th of the next month | | | Form 2 (employer's annual return) | 28 February |</p>
+<p>A due date on a weekend moves to the next working day.</p>
+<p>In Trinidad and Tobago and Barbados, VAT periods are two months long and end either in January, March, May and so on (<b>category A</b>) or in February, April, June and so on (<b>category B</b>). Your registration certificate says which. Choose it in the box at the top of the Tax Filing screen.</p>
+<p align="center"><img src="images/tt_tax_filing.png" width="640"></p>
+<p class="caption" align="center">Tax filing in Trinidad and Tobago</p>
+<p>Open a return to see its figures, save them as a spreadsheet or a PDF worksheet, and mark the return as filed with its confirmation number, as described in <a href="online.html">Email, bank feeds and tax filing</a>.</p>
+<p align="center"><img src="images/tt_vat_return.png" width="640"></p>
+<p class="caption" align="center">A VAT return</p>
+<p align="center"><img src="images/tt_nis_return.png" width="640"></p>
+<p class="caption" align="center">NIS figures for each employee</p>
+<p>Record what you pay with <b>Payroll &gt; Pay Statutory Deductions…</b>.</p></body></html>

@@ -1,0 +1,23 @@
+# Pinned runtime libraries.
+# Every pin must support Python 3.10 (Linux Mint 21) through 3.14,
+# and every compiled wheel must need glibc 2.34 or older (Mint 21 has 2.35).
+fastapi==0.162.5
+starlette==1.7.0
+uvicorn==0.54.0
+SQLAlchemy==2.0.59
+alembic==1.20.1
+psycopg[binary]==3.3.10
+argon2-cffi==25.1.0
+pydantic==2.14.4
+httpx==0.29.0
+PySide6-Essentials==6.12.1
+pdfplumber==0.11.10
+reportlab==5.1.0
+# Pillow 13 fixes known security issues but needs Python 3.11+ (Mint 22, LMDE 7);
+# Mint 21 (Python 3.10) stays on 12.3.0 - see docs/security_review.md.
+pillow==12.3.0; python_version < "3.11"
+pillow==13.0.0; python_version >= "3.11"
+openpyxl==3.1.5
+et-xmlfile==2.0.0
+# Windows only: talks to QuickBooks Desktop through its SDK (Stage 5). Not installed on Linux.
+pywin32==312; sys_platform == "win32"

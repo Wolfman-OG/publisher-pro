@@ -1,0 +1,112 @@
+{
+ "code": "professional",
+ "name": "Professional services",
+ "order": 40,
+ "description": "Consultants, lawyers, accountants, engineers and IT firms: fees, retainers, disbursements and work not yet billed.",
+ "accounts": [
+  {
+   "code": "4010",
+   "name": "Professional Fees",
+   "type": "income",
+   "subtype": "income"
+  },
+  {
+   "code": "4020",
+   "name": "Retainer Income",
+   "type": "income",
+   "subtype": "income"
+  },
+  {
+   "code": "4030",
+   "name": "Reimbursed Expenses Income",
+   "type": "income",
+   "subtype": "income",
+   "description": "Disbursements charged back to clients"
+  },
+  {
+   "code": "1110",
+   "name": "Unbilled Work in Progress",
+   "type": "asset",
+   "subtype": "current_asset"
+  },
+  {
+   "code": "2050",
+   "name": "Client Retainers Held",
+   "type": "liability",
+   "subtype": "current_liability",
+   "description": "Money held for clients before it is earned"
+  },
+  {
+   "code": "6050",
+   "name": "Professional Subscriptions and Memberships",
+   "type": "expense",
+   "subtype": "expense"
+  },
+  {
+   "code": "6060",
+   "name": "Continuing Education",
+   "type": "expense",
+   "subtype": "expense"
+  },
+  {
+   "code": "6070",
+   "name": "Software Subscriptions",
+   "type": "expense",
+   "subtype": "expense"
+  },
+  {
+   "code": "6080",
+   "name": "Professional Indemnity Insurance",
+   "type": "expense",
+   "subtype": "expense"
+  }
+ ],
+ "items": [
+  {
+   "code": "CONSULT-HR",
+   "name": "Consulting",
+   "kind": "service",
+   "unit": "hour",
+   "income_account": "4010",
+   "tax_code": "S"
+  },
+  {
+   "code": "RETAINER",
+   "name": "Monthly retainer",
+   "kind": "service",
+   "unit": "month",
+   "income_account": "4020",
+   "tax_code": "S"
+  },
+  {
+   "code": "DISB",
+   "name": "Disbursements (charged at cost)",
+   "kind": "service",
+   "unit": "each",
+   "income_account": "4030",
+   "tax_code": "S"
+  }
+ ],
+ "custom_fields": [
+  {
+   "applies_to": "customer",
+   "name": "Engagement or matter number",
+   "kind": "text"
+  },
+  {
+   "applies_to": "customer",
+   "name": "Referred by",
+   "kind": "text"
+  },
+  {
+   "applies_to": "customer",
+   "name": "Partner in charge",
+   "kind": "text"
+  }
+ ],
+ "tips": [
+  "Send retainers every month by themselves with recurring invoices.",
+  "Quote first with estimates, then turn them into invoices.",
+  "Follow each engagement's income and costs with jobs (Planning > Job Costing)."
+ ]
+}

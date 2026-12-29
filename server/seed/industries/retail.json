@@ -1,0 +1,121 @@
+{
+ "code": "retail",
+ "name": "Retail shop or supermarket",
+ "order": 10,
+ "description": "Selling goods over the counter: merchandise sales, returns, card fees, a cash float and stock.",
+ "accounts": [
+  {
+   "code": "4010",
+   "name": "Sales - Merchandise",
+   "type": "income",
+   "subtype": "income"
+  },
+  {
+   "code": "4020",
+   "name": "Sales Returns and Allowances",
+   "type": "income",
+   "subtype": "income",
+   "description": "Refunds and credits given to customers (shown as a reduction of sales)"
+  },
+  {
+   "code": "4030",
+   "name": "Sales Discounts Given",
+   "type": "income",
+   "subtype": "income"
+  },
+  {
+   "code": "5010",
+   "name": "Freight and Duty on Purchases",
+   "type": "expense",
+   "subtype": "cost_of_sales"
+  },
+  {
+   "code": "5020",
+   "name": "Shrinkage and Spoilage",
+   "type": "expense",
+   "subtype": "cost_of_sales"
+  },
+  {
+   "code": "6050",
+   "name": "Card Processing and Point-of-Sale Fees",
+   "type": "expense",
+   "subtype": "expense"
+  },
+  {
+   "code": "6060",
+   "name": "Packaging and Bags",
+   "type": "expense",
+   "subtype": "expense"
+  },
+  {
+   "code": "6070",
+   "name": "Security Services",
+   "type": "expense",
+   "subtype": "expense"
+  },
+  {
+   "code": "1030",
+   "name": "Cash Register Float",
+   "type": "asset",
+   "subtype": "cash"
+  },
+  {
+   "code": "1040",
+   "name": "Card Payments Clearing",
+   "type": "asset",
+   "subtype": "current_asset",
+   "description": "Card sales waiting to be paid into the bank"
+  }
+ ],
+ "items": [
+  {
+   "code": "SAMPLE-PROD",
+   "name": "Sample product (rename or delete)",
+   "kind": "product",
+   "unit": "each",
+   "income_account": "4010",
+   "tax_code": "S",
+   "track_stock": true,
+   "expense_account": "5000",
+   "reorder_point": "10"
+  },
+  {
+   "code": "DELIVERY",
+   "name": "Delivery charge",
+   "kind": "service",
+   "unit": "each",
+   "income_account": "4010",
+   "tax_code": "S"
+  }
+ ],
+ "custom_fields": [
+  {
+   "applies_to": "item",
+   "name": "Department",
+   "kind": "choice",
+   "choices": [
+    "Grocery",
+    "Household",
+    "Personal care",
+    "Hardware",
+    "Other"
+   ]
+  },
+  {
+   "applies_to": "item",
+   "name": "Shelf location",
+   "kind": "text"
+  },
+  {
+   "applies_to": "customer",
+   "name": "Loyalty card number",
+   "kind": "text"
+  }
+ ],
+ "tips": [
+  "Record each day's takings with Sales > Sales Receipts.",
+  "Print barcode labels and scan items at the counter (Advanced inventory).",
+  "Set reorder points on items and use Inventory > Reorder to see what to buy.",
+  "Bring in card and bank statements by themselves with Bank Feeds."
+ ]
+}

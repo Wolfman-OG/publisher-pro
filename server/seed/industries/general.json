@@ -1,0 +1,12 @@
+{
+ "code": "general",
+ "name": "General business",
+ "order": 0,
+ "description": "The standard chart of accounts and tax codes, with nothing added. Choose this if no other fits.",
+ "accounts": [],
+ "items": [],
+ "custom_fields": [],
+ "tips": [
+  "Add your own accounts in Lists > Chart of Accounts and your products and services in Lists > Items."
+ ]
+}

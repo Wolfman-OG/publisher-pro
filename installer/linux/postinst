@@ -1,0 +1,205 @@
+#!/bin/sh
+# Runs after the package files are unpacked. Safe to run again with:
+#   sudo dpkg-reconfigure publisher-pro
+set -e
+
+
+APP_DIR=/opt/publisher-pro
+APP_USER=publisher-pro
+DB_NAME=publisher_pro
+BACKUP_DIR=/var/backups/publisher-pro
+LOG_DIR=/var/log/publisher-pro
+DATA_DIR=/var/lib/publisher-pro
+SERVICE=publisher-pro-api.service
+
+say() { echo "publisher-pro: $*"; }
+
+fail() {
+    say "ERROR: $*" >&2
+    say "Fix the problem above, then run:  sudo dpkg --configure -a" >&2
+    exit 1
+}
+
+as_postgres() { runuser -u postgres -- "$@"; }
+
+systemd_running() { [ -d /run/systemd/system ]; }
+
+create_user_and_folders() {
+    if ! getent group "$APP_USER" >/dev/null; then
+        groupadd --system "$APP_USER"
+    fi
+    if ! getent passwd "$APP_USER" >/dev/null; then
+        useradd --system --gid "$APP_USER" --home-dir "$DATA_DIR" \
+            --no-create-home --shell /usr/sbin/nologin \
+            --comment "Publisher Pro service" "$APP_USER"
+    fi
+    for d in "$DATA_DIR" "$LOG_DIR" "$BACKUP_DIR"; do
+        mkdir -p "$d"
+        chown "$APP_USER:$APP_USER" "$d"
+        chmod 750 "$d"
+    done
+    # Settings: created on first install, kept (with any changes) on upgrades.
+    mkdir -p /etc/publisher-pro
+    if [ ! -f /etc/publisher-pro/server.conf ]; then
+        if [ -f /etc/publisher-pro/server.conf.dpkg-bak ]; then
+            # Settings changed by the user under the old package: keep them.
+            mv /etc/publisher-pro/server.conf.dpkg-bak /etc/publisher-pro/server.conf
+        else
+            cp /usr/share/publisher-pro/server.conf.default /etc/publisher-pro/server.conf
+        fi
+    fi
+    chown root:"$APP_USER" /etc/publisher-pro/server.conf
+    chmod 640 /etc/publisher-pro/server.conf
+    take_over_migrated_files
+}
+
+take_over_migrated_files() {
+    # Files moved from an Accounting App install (see preinst) still belong to
+    # the old, now deleted, service account: hand them to publisher-pro once.
+    [ -f "$DATA_DIR/.migrated-from-accounting-app" ] || return 0
+    [ -f "$DATA_DIR/.files-taken-over" ] && return 0
+    chown -R "$APP_USER:$APP_USER" "$DATA_DIR" "$LOG_DIR" "$BACKUP_DIR"
+    if [ -d /etc/publisher-pro/tls ]; then
+        chown root:"$APP_USER" /etc/publisher-pro/tls/server.key 2>/dev/null || true
+        chmod 640 /etc/publisher-pro/tls/server.key 2>/dev/null || true
+    fi
+    # The old package's removal closed the network sharing port: open it again if sharing is on.
+    if grep -q '^enabled *= *true' /etc/publisher-pro/server.conf 2>/dev/null && command -v ufw >/dev/null 2>&1; then
+        port=$(sed -n 's/^port *= *\([0-9]*\)/\1/p' /etc/publisher-pro/server.conf | tail -n 1)
+        ufw allow "${port:-8766}/tcp" >/dev/null 2>&1 || true
+    fi
+    touch "$DATA_DIR/.files-taken-over"
+    say "Your Accounting App companies are now in Publisher Pro."
+}
+
+postgres_ready() { as_postgres psql -XtAc 'SELECT 1' >/dev/null 2>&1; }
+
+start_postgres() {
+    postgres_ready && return 0
+    say "Starting PostgreSQL..."
+    if [ -z "$(pg_lsclusters -h 2>/dev/null)" ]; then
+        # No database cluster exists yet: create one with the newest version.
+        PGVER=$(ls /usr/lib/postgresql | sort -V | tail -n 1)
+        pg_createcluster "$PGVER" main >/dev/null
+    fi
+    if systemd_running; then
+        systemctl start postgresql || true
+    fi
+    if ! postgres_ready; then
+        # No systemd (containers) or the unit didn't start every cluster.
+        pg_lsclusters -h | while read -r ver name port status rest; do
+            [ "$status" = online ] || pg_ctlcluster "$ver" "$name" start || true
+        done
+    fi
+    i=0
+    while ! postgres_ready; do
+        i=$((i + 1))
+        [ $i -gt 30 ] && fail "PostgreSQL did not start. Check: sudo systemctl status postgresql"
+        sleep 1
+    done
+}
+
+create_database() {
+    if [ "$(as_postgres psql -XtAc "SELECT 1 FROM pg_roles WHERE rolname='$APP_USER'")" != 1 ]; then
+        say "Creating database account $APP_USER"
+        as_postgres psql -Xq -c "CREATE ROLE \"$APP_USER\" LOGIN"
+    fi
+    # Needed to create the databases for extra companies (File > New Company).
+    as_postgres psql -Xq -c "ALTER ROLE \"$APP_USER\" CREATEDB"
+    if [ "$(as_postgres psql -XtAc "SELECT 1 FROM pg_database WHERE datname='$DB_NAME'")" != 1 ]; then
+        say "Creating database $DB_NAME"
+        as_postgres createdb --owner="$APP_USER" --encoding=UTF8 \
+            --template=template0 --locale=C.UTF-8 "$DB_NAME"
+    fi
+}
+
+company_databases() {
+    # Every database the app owns: the first company and any added later.
+    as_postgres psql -XtAc "SELECT d.datname FROM pg_database d JOIN pg_roles r ON r.oid = d.datdba
+                            WHERE r.rolname = '$APP_USER' ORDER BY d.datname"
+}
+
+backup_before_upgrade() {
+    old_version="$1"
+    [ -n "$old_version" ] || return 0
+    stamp=$(date +%Y%m%d-%H%M%S)
+    for db in $(company_databases); do
+        has_tables=$(runuser -u "$APP_USER" -- psql -XtAc \
+            "SELECT count(*) FROM pg_tables WHERE schemaname='public'" "$db" 2>/dev/null || echo 0)
+        [ "${has_tables:-0}" -gt 0 ] || continue
+        if [ "$db" = "$DB_NAME" ]; then
+            folder="$BACKUP_DIR"
+        else
+            id=${db#${DB_NAME}_}
+            id=${id#accounting_app_}                  # companies made before the rename
+            folder="$BACKUP_DIR/$id"                  # each extra company has its own folder
+            mkdir -p "$folder" && chown "$APP_USER:$APP_USER" "$folder" && chmod 750 "$folder"
+        fi
+        file="$folder/pre-upgrade-${old_version}-to-${NEW_VERSION}-$stamp.dump"
+        say "Backing up $db before upgrading: $file"
+        runuser -u "$APP_USER" -- pg_dump --format=custom --file="$file" "$db" \
+            || fail "Backup failed, upgrade stopped. The previous data is untouched."
+        chmod 600 "$file"   # contains password hashes
+        # Keep the 10 most recent pre-upgrade backups.
+        ls -1t "$folder"/pre-upgrade-*.dump 2>/dev/null | tail -n +11 | xargs -r rm -f
+    done
+}
+
+migrate_database() {
+    say "Upgrading database tables..."
+    runuser -u "$APP_USER" -- env PUBLISHER_PRO_CONFIG=/etc/publisher-pro/server.conf \
+        "$APP_DIR/venv/bin/publisher-pro-server" migrate \
+        || fail "Database upgrade failed. A backup was made in $BACKUP_DIR."
+}
+
+start_service() {
+    if systemd_running; then
+        systemctl daemon-reload
+        systemctl enable "$SERVICE" >/dev/null 2>&1
+        systemctl restart "$SERVICE" || fail "The service did not start. See: journalctl -u $SERVICE"
+        say "Service $SERVICE is running."
+    else
+        say "systemd is not running; start the API with:"
+        say "  runuser -u $APP_USER -- $APP_DIR/venv/bin/publisher-pro-server serve"
+    fi
+}
+
+remove_accounting_app() {
+    # The old Accounting App package is still installed (its data has moved, see
+    # preinst). It can't be removed while dpkg is busy installing this package, so
+    # a background job removes it as soon as the installer has finished.
+    dpkg-query -W -f='${Status}' accounting-app 2>/dev/null | grep -q "installed" || return 0
+    if systemd_running && command -v systemd-run >/dev/null 2>&1; then
+        systemd-run --quiet --unit="publisher-pro-remove-accounting-app-$$" --on-active=10 \
+            "$APP_DIR/bin/remove-accounting-app" >/dev/null 2>&1 \
+            && { say "The old Accounting App will be removed in a moment (your data is already in Publisher Pro)."; return 0; }
+    fi
+    say "Remove the old Accounting App when this finishes: Mint menu, right-click Accounting App > Uninstall."
+    say "Your data is already in Publisher Pro, so removing it deletes nothing of yours."
+}
+
+case "$1" in
+    configure|reconfigure)
+        NEW_VERSION=$(cat "$APP_DIR/VERSION")
+        OLD_VERSION="$2"
+        create_user_and_folders
+        "$APP_DIR/bin/build-venv" || fail "Could not prepare the Python environment."
+        start_postgres
+        create_database
+        backup_before_upgrade "$OLD_VERSION"
+        migrate_database
+        start_service
+        if command -v update-desktop-database >/dev/null 2>&1; then
+            update-desktop-database -q /usr/share/applications || true
+        fi
+        if command -v gtk-update-icon-cache >/dev/null 2>&1; then
+            gtk-update-icon-cache -q -t /usr/share/icons/hicolor || true
+        fi
+        remove_accounting_app
+        say "Installed version $NEW_VERSION. Open \"Publisher Pro\" from the menu."
+        ;;
+    abort-upgrade|abort-remove|abort-deconfigure)
+        ;;
+esac
+
+exit 0

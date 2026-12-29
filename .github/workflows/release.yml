@@ -1,0 +1,176 @@
+# Release: tests and builds Publisher Pro for Linux Mint (.deb) and Windows (setup.exe).
+#
+# Every push to main and every pull request:
+#   linux          tests, then builds the .deb
+#   windows        builds setup.exe, then installs it on the runner, checks it works,
+#                  reinstalls over itself, and uninstalls it (scripts/smoke_test_windows.ps1)
+#   windows-tests  runs the test suite on Windows (reported, but doesn't stop the build)
+#   Download the results from the run's "Artifacts".
+#
+# A release (tag v1.2.3, or Releases > Draft a new release on GitHub):
+#   release        signs SHA256SUMS for both installers and attaches them to the GitHub Release.
+#     * GitHub website: Releases > Draft a new release > Choose a tag > type v0.24.0 >
+#       Create new tag on publish > Publish release
+#     * Terminal: git tag v0.24.0 && git push --tags
+#
+# Signed updates: the app only offers a release as an update when SHA256SUMS is signed.
+# Make your keys once with scripts/setup_keys.py, then add the release key as the
+# RELEASE_SIGNING_KEY secret (gh secret set RELEASE_SIGNING_KEY < ~/publisher-pro-keys/release.key).
+#
+# Kept at .github/workflows/release.yml in every project (see the build guide).
+name: Release
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  linux:
+    name: Linux Mint .deb
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PUBLISHER_PRO_TEST_ADMIN_URL: postgresql+psycopg://postgres:postgres@127.0.0.1:5432/postgres
+      QT_QPA_PLATFORM: offscreen
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"   # oldest supported (Linux Mint 21)
+
+      - name: System libraries for Qt and PostgreSQL tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libegl1 libxkbcommon0 libfontconfig1 libdbus-1-3 postgresql-client
+
+      - name: Install
+        run: |
+          pip install -r requirements-dev.txt
+          pip install -e .
+
+      - name: Test
+        run: pytest
+
+      - name: Build .deb
+        run: SKIP_TESTS=1 scripts/build_linux.sh
+
+      - name: Keep the .deb with this run
+        uses: actions/upload-artifact@v4
+        with:
+          name: publisher-pro-linux
+          path: dist/*.deb
+
+  windows:
+    name: Windows setup.exe
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Inno Setup
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) { choco install innosetup -y --no-progress }
+
+      - name: Build setup.exe
+        shell: pwsh
+        run: |
+          $release = "${{ startsWith(github.ref, 'refs/tags/v') || github.event_name == 'release' }}" -eq "true"
+          if ($release) { ./scripts/build.ps1 -SkipTests -Release } else { ./scripts/build.ps1 -SkipTests }
+
+      - name: Install, use, reinstall and uninstall it
+        shell: pwsh
+        run: ./scripts/smoke_test_windows.ps1 (Get-ChildItem dist\PublisherPro-Setup-*.exe).FullName
+
+      - name: Keep setup.exe with this run
+        uses: actions/upload-artifact@v4
+        with:
+          name: publisher-pro-windows
+          path: dist/PublisherPro-Setup-*.exe
+
+      - name: Logs if something failed
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-logs
+          path: |
+            C:\ProgramData\Publisher Pro\logs
+            ${{ runner.temp }}\*.log
+            dist\client-self-test.txt
+          if-no-files-found: ignore
+
+  windows-tests:
+    name: Tests on Windows
+    runs-on: windows-2022
+    continue-on-error: true   # reported; the Windows build above is what gets released
+    env:
+      PUBLISHER_PRO_TEST_ADMIN_URL: postgresql+psycopg://postgres:root@127.0.0.1:5432/postgres
+      QT_QPA_PLATFORM: offscreen
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Start the runner's PostgreSQL
+        shell: pwsh
+        run: |
+          $svc = Get-Service -Name "postgresql*" | Select-Object -First 1
+          Set-Service $svc.Name -StartupType Manual
+          Start-Service $svc.Name
+          "$env:PGBIN" | Out-File -FilePath $env:GITHUB_PATH -Append
+
+      - name: Install
+        run: |
+          pip install -r requirements-dev.txt
+          pip install -e .
+
+      - name: Test
+        run: pytest
+
+  release:
+    name: Sign and attach to the GitHub Release
+    needs: [linux, windows]
+    if: github.event_name == 'release' || startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+          pattern: publisher-pro-*
+
+      - name: Sign (SHA256SUMS and SHA256SUMS.sig, covering both installers)
+        env:
+          RELEASE_SIGNING_KEY: ${{ secrets.RELEASE_SIGNING_KEY }}
+        run: |
+          ls -l dist
+          python3 scripts/sign_release.py dist/
+
+      - name: Attach to the GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event.release.tag_name || github.ref_name }}
+          files: dist/*

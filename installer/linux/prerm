@@ -1,0 +1,22 @@
+#!/bin/sh
+set -e
+
+case "$1" in
+    remove|upgrade|deconfigure)
+        if [ -d /run/systemd/system ]; then
+            systemctl stop publisher-pro-api.service >/dev/null 2>&1 || true
+        else
+            pkill -u publisher-pro -f "publisher-pro-server serve" 2>/dev/null || true
+        fi
+        ;;
+esac
+
+if [ "$1" = remove ]; then
+    echo "publisher-pro: removing the app and ALL its data (database, backups, settings)."
+fi
+
+if [ "$1" = remove ] && [ -d /run/systemd/system ]; then
+    systemctl disable publisher-pro-api.service >/dev/null 2>&1 || true
+fi
+
+exit 0

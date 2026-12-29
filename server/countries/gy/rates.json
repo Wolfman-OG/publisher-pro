@@ -1,0 +1,14 @@
+{
+  "_comment": "Guyana payroll rates by the date they take effect. Amounts are GYD. Sources are noted; an accountant should confirm them, and newer rates can be added in the app.",
+  "paye_allowance": [
+    {"from": "2025-01-01", "monthly": "130000", "source": "Budget 2025: GYD 130,000 a month or one-third of income, whichever is greater"},
+    {"from": "2026-01-01", "monthly": "140000", "source": "Income Tax (Amendment) Act No. 3 of 2026 (GRA notice, 26 Feb 2026): GYD 140,000 a month or one-third of income, whichever is greater"}
+  ],
+  "paye_rates": [
+    {"from": "2025-01-01", "basic": "25", "higher": "35", "higher_from_monthly": "260000", "source": "Budget 2025: 25% on chargeable income up to GYD 3,120,000 a year, 35% above"},
+    {"from": "2026-01-01", "basic": "25", "higher": "35", "higher_from_monthly": "280000", "source": "GRA notice, 26 Feb 2026: 25% up to GYD 280,000 a month (3,360,000 a year), 35% above"}
+  ],
+  "nis": [
+    {"from": "2020-01-01", "employee": "5.6", "employer": "8.4", "ceiling_monthly": "280000", "ceiling_weekly": "64615", "source": "NIS: 5.6% employee, 8.4% employer, on earnings up to GYD 280,000 a month or 64,615 a week"}
+  ]
+}

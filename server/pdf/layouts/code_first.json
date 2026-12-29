@@ -1,0 +1,33 @@
+{
+  "name": "Code-first quotation",
+  "description": "Lines start with an item code: Code, Description, Qty, Unit Price, Amount.",
+  "detect": [
+    "(?i)\\bitem\\s*code\\b",
+    "(?i)\\bunit\\s*price\\b",
+    "(?i)\\bquot(e|ation)\\b"
+  ],
+  "fields": {
+    "quote_number": "(?i)quot(?:e|ation)\\s*(?:no\\.?|number|#)\\s*:?\\s*([A-Z0-9][A-Z0-9\\-/]*)",
+    "date": "(?i)\\bdate\\s*:?\\s*([0-9]{1,2}[/-][0-9]{1,2}[/-][0-9]{2,4}|[0-9]{4}-[0-9]{2}-[0-9]{2}|[A-Za-z]+\\.? [0-9]{1,2},? [0-9]{4}|[0-9]{1,2} [A-Za-z]+\\.? [0-9]{4})",
+    "customer": "(?i)(?:customer|bill\\s*to|prepared\\s*for)\\s*:\\s*(.+)"
+  },
+  "date_formats": [
+    "%d/%m/%Y",
+    "%d/%m/%y",
+    "%d-%m-%Y",
+    "%Y-%m-%d",
+    "%B %d, %Y",
+    "%B %d %Y",
+    "%b %d, %Y",
+    "%d %B %Y",
+    "%d %b %Y"
+  ],
+  "start_after": "(?i)item\\s*code.*description",
+  "stop_at": "(?i)^\\s*(sub\\s*-?\\s*total|total)\\b",
+  "line": "^(?P<code>[A-Za-z0-9][A-Za-z0-9\\-./]*)\\s+(?P<description>.+?)\\s+(?P<quantity>[0-9][0-9,]*(?:\\.[0-9]+)?)\\s+(?:J?\\$)?(?P<unit_price>[0-9][0-9,]*\\.[0-9]{2})\\s+(?:J?\\$)?(?P<amount>[0-9][0-9,]*\\.[0-9]{2})$",
+  "totals": {
+    "subtotal": "(?i)^\\s*sub\\s*-?\\s*total\\s*:?\\s*(?:J?\\$)?\\s*([0-9][0-9,]*\\.[0-9]{2})",
+    "tax": "(?i)^\\s*(?:gct|tax|vat)\\b(?:[^0-9]|[0-9.]+\\s*%)*?\\s*(?:J?\\$)?\\s*([0-9][0-9,]*\\.[0-9]{2})\\s*$",
+    "total": "(?i)^\\s*(?:grand\\s+)?total\\s*(?:due)?\\s*:?\\s*(?:J?\\$)?\\s*([0-9][0-9,]*\\.[0-9]{2})"
+  }
+}

@@ -1,0 +1,82 @@
+<html><head><meta charset='utf-8'><title>Advanced inventory</title><style>
+body { font-family: sans-serif; font-size: 10.5pt; color: #222; }
+h1 { color: #1f6f5c; font-size: 20pt; margin-bottom: 4px; }
+h2 { color: #1f6f5c; font-size: 14pt; margin-top: 18px; border-bottom: 1px solid #cfe3dd; }
+h3 { font-size: 11.5pt; margin-top: 12px; }
+p.caption { color: #5f6b68; font-size: 9pt; margin-top: 2px; }
+table.note { background-color: #fff6dc; }
+table.note td { padding: 6px; }
+code { background-color: #eef2f1; }
+</style></head><body><a name="advanced-inventory"></a><h1>Advanced inventory</h1>
+<p>Warehouses, units of measure, lots and serial numbers, barcodes, FIFO costing and assemblies. Each one is optional: if you don't set it up, nothing changes.</p>
+<a name="units-of-measure"></a><h2>Units of measure</h2>
+<p>Sell or buy an item in more than one unit, for example single tiles, boxes of 4 and pallets of 160.</p>
+<ol>
+<li>Open the item (<b>Lists &gt; Items</b>). Its <b>Unit</b> is the base unit that stock is counted in (*tile*).</li>
+<li>On the <b>Units and barcodes</b> tab, click <b>Add unit</b> and enter the unit's name (*box*) and how many base units it <b>holds</b> (4). You can also give it its own barcode, price and cost. If you leave the price blank, it's the item's price times what the unit holds.</li>
+</ol>
+<p>On invoices, bills and other documents, a <b>Unit</b> column appears for items that have extra units. Choose *box* and the price changes to the box price. Stock always moves in base units, so selling 3 boxes takes 12 tiles out.</p>
+<p align="center"><img src="images/item_units.png" width="640"></p>
+<p class="caption" align="center">An item with extra units</p>
+<a name="barcodes"></a><h2>Barcodes</h2>
+<p>Give an item a <b>barcode</b> on its Details tab, and each extra unit its own barcode if it has one (a box often does).</p>
+<ul>
+<li><b>Scanning:</b> on an invoice, sales receipt, bill or expense, click in <b>Scan a barcode…</b> under the lines and scan. The item (in the right unit) is added; scan it again to add one more. A USB barcode scanner works like a keyboard, so nothing else needs setting up.</li>
+<li><b>Labels:</b> <b>Inventory &gt; Print Barcode Labels…</b> (or <b>Print barcode labels…</b> on the Items list) prints Code 128 labels on A4 sheets, 3 across and 8 down, with the item's name, code and price.</li>
+</ul>
+<p align="center"><img src="images/barcode_labels.png" width="640"></p>
+<p class="caption" align="center">Printing barcode labels</p>
+<a name="lots-and-serial-numbers"></a><h2>Lots and serial numbers</h2>
+<p>For an item that tracks stock, choose <b>Lots / serials</b> on its Details tab:</p>
+<ul>
+<li><b>By lot</b>: batches, each with an optional expiry date (adhesive, paint, food);</li>
+<li><b>By serial number</b>: each unit has its own number (tools, appliances).</li>
+</ul>
+<p>When the item <b>comes in</b> (a bill, an expense or an adjustment), type the lots or serial numbers in the <b>Lot / serial nos.</b> column:</p>
+<ul>
+<li>lots: <code>A-2611:40:2027-03-31, A-2612:20</code> (lot : quantity : expiry date);</li>
+<li>serial numbers: <code>SW7-10441, SW7-10442, SW7-10443</code>.</li>
+</ul>
+<p>When it <b>goes out</b> (an invoice or sales receipt), type the lot or serial numbers sold. If you leave it blank, the app takes the lots that expire first, then the oldest. Items tracked this way can't go below zero. A credit note for an invoice puts back the same lots or serial numbers.</p>
+<p align="center"><img src="images/bill_lots_units.png" width="640"></p>
+<p class="caption" align="center">A bill with units, lots and serial numbers</p>
+<p><b>Inventory &gt; Lots and Serial Numbers</b> lists what's in stock by lot and warehouse, with expiry dates (expired lots are shown in red). Select one to see its history: which bill it came in on and which invoices it went out on. <b>Reports &gt; Lots and Serial Numbers</b> prints the list.</p>
+<p align="center"><img src="images/lots_serials.png" width="640"></p>
+<p class="caption" align="center">Lots and serial numbers, with a lot's history</p>
+<a name="warehouses"></a><h2>Warehouses</h2>
+<p>Keep stock in more than one place: a main warehouse and a store, or a van.</p>
+<ol>
+<li><b>Lists &gt; Warehouses</b> (or <b>Inventory &gt; Warehouses</b>): click <b>New warehouse</b>. The first one, *Main warehouse*, is the default.</li>
+<li>Once there are two or more, invoices, bills, expenses and stock adjustments get a warehouse box (<b>Ship from</b> / <b>Into</b>). It starts at the default.</li>
+<li><b>Transfer stock…</b> moves stock between warehouses. Type how many of each item to move, and the lot or serial numbers for tracked items. A transfer doesn't change the ledger; the stock is simply somewhere else.</li>
+</ol>
+<p>A stock count (<b>Inventory &gt; Adjust Stock</b>) counts one warehouse at a time. <b>Reports &gt; Stock by Warehouse</b> shows what's in each one and its value.</p>
+<p align="center"><img src="images/warehouses_list.png" width="640"></p>
+<p class="caption" align="center">Warehouses</p>
+<p align="center"><img src="images/stock_transfer.png" width="640"></p>
+<p class="caption" align="center">Transferring stock to another warehouse</p>
+<p align="center"><img src="images/report_stock_by_warehouse.png" width="640"></p>
+<p class="caption" align="center">Stock by warehouse</p>
+<a name="assemblies"></a><h2>Assemblies</h2>
+<p>An assembly is an item you make (or put together as a kit) from other stock items.</p>
+<ol>
+<li>Add an item with <b>Kind</b> *Assembly*. On its <b>Components</b> tab, add each component and how many go into one. The cost of one is shown as you go.</li>
+<li>To make some, choose <b>Inventory &gt; Build Assemblies…</b>. Choose the assembly and how many, and check that there are enough components (shortages show in red).</li>
+<li>Click <b>Build</b>. The components come out of stock and the finished assemblies go in, at the total cost of their components. Then sell them like any other item.</li>
+</ol>
+<p><b>Assembly Builds</b> lists every build. Open one to void it, which puts the components back (if none of the assemblies built have been sold).</p>
+<p align="center"><img src="images/item_components.png" width="640"></p>
+<p class="caption" align="center">An assembly and its components</p>
+<p align="center"><img src="images/build_assembly.png" width="640"></p>
+<p class="caption" align="center">Building assemblies</p>
+<p align="center"><img src="images/invoice_scan_units.png" width="640"></p>
+<p class="caption" align="center">Selling by the box, scanned, with a serial number</p>
+<a name="costing-method-average-or-fifo"></a><h2>Costing method: average or FIFO</h2>
+<p><b>Inventory &gt; Costing Method…</b> decides how stock going out is valued:</p>
+<ul>
+<li><b>Average cost</b> (the default): every unit is worth the average of what's in stock.</li>
+<li><b>FIFO</b> (first in, first out): what goes out is costed from the oldest purchases first, so what's left is valued at the most recent prices.</li>
+</ul>
+<p>Changing the method affects stock from then on; what's on hand keeps its current value. Check with your accountant before changing it in the middle of a year.</p>
+<p align="center"><img src="images/costing_method.png" width="640"></p>
+<p class="caption" align="center">Choosing the costing method</p></body></html>

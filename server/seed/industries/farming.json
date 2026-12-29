@@ -1,0 +1,136 @@
+{
+ "code": "farming",
+ "name": "Farming and agriculture",
+ "order": 80,
+ "description": "Crop, livestock and produce sales, grants, seed, fertiliser, feed, vet costs and farm machinery.",
+ "accounts": [
+  {
+   "code": "4010",
+   "name": "Crop Sales",
+   "type": "income",
+   "subtype": "income"
+  },
+  {
+   "code": "4020",
+   "name": "Livestock Sales",
+   "type": "income",
+   "subtype": "income"
+  },
+  {
+   "code": "4030",
+   "name": "Produce Sales",
+   "type": "income",
+   "subtype": "income"
+  },
+  {
+   "code": "4040",
+   "name": "Grants and Subsidies",
+   "type": "income",
+   "subtype": "other_income"
+  },
+  {
+   "code": "1210",
+   "name": "Livestock",
+   "type": "asset",
+   "subtype": "inventory"
+  },
+  {
+   "code": "1520",
+   "name": "Farm Machinery",
+   "type": "asset",
+   "subtype": "fixed_asset"
+  },
+  {
+   "code": "1530",
+   "name": "Land Improvements and Irrigation",
+   "type": "asset",
+   "subtype": "fixed_asset"
+  },
+  {
+   "code": "5010",
+   "name": "Seed and Plants",
+   "type": "expense",
+   "subtype": "cost_of_sales"
+  },
+  {
+   "code": "5020",
+   "name": "Fertiliser and Chemicals",
+   "type": "expense",
+   "subtype": "cost_of_sales"
+  },
+  {
+   "code": "5030",
+   "name": "Animal Feed",
+   "type": "expense",
+   "subtype": "cost_of_sales"
+  },
+  {
+   "code": "5040",
+   "name": "Veterinary Costs",
+   "type": "expense",
+   "subtype": "cost_of_sales"
+  },
+  {
+   "code": "5050",
+   "name": "Farm Labour",
+   "type": "expense",
+   "subtype": "cost_of_sales"
+  },
+  {
+   "code": "6050",
+   "name": "Fuel - Farm Equipment",
+   "type": "expense",
+   "subtype": "expense"
+  },
+  {
+   "code": "6060",
+   "name": "Water and Irrigation",
+   "type": "expense",
+   "subtype": "expense"
+  }
+ ],
+ "items": [
+  {
+   "code": "PRODUCE",
+   "name": "Produce (rename for each crop)",
+   "kind": "product",
+   "unit": "lb",
+   "income_account": "4030",
+   "tax_code": "Z",
+   "track_stock": false,
+   "expense_account": "5000"
+  },
+  {
+   "code": "HIRE",
+   "name": "Machinery hire",
+   "kind": "service",
+   "unit": "hour",
+   "income_account": "4010",
+   "tax_code": "S"
+  }
+ ],
+ "custom_fields": [
+  {
+   "applies_to": "item",
+   "name": "Field or plot",
+   "kind": "text"
+  },
+  {
+   "applies_to": "customer",
+   "name": "Buyer type",
+   "kind": "choice",
+   "choices": [
+    "Market vendor",
+    "Supermarket",
+    "Exporter",
+    "Processor",
+    "Other"
+   ]
+  }
+ ],
+ "tips": [
+  "Much farm produce is zero-rated: the example produce uses the Zero-rated code. Check with your accountant.",
+  "Record tractors and equipment in Fixed Assets so depreciation is worked out for you.",
+  "Plan the season with a budget and a cash-flow forecast (Planning)."
+ ]
+}

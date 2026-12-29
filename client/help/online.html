@@ -1,0 +1,93 @@
+<html><head><meta charset='utf-8'><title>Email, bank feeds and tax filing</title><style>
+body { font-family: sans-serif; font-size: 10.5pt; color: #222; }
+h1 { color: #1f6f5c; font-size: 20pt; margin-bottom: 4px; }
+h2 { color: #1f6f5c; font-size: 14pt; margin-top: 18px; border-bottom: 1px solid #cfe3dd; }
+h3 { font-size: 11.5pt; margin-top: 12px; }
+p.caption { color: #5f6b68; font-size: 9pt; margin-top: 2px; }
+table.note { background-color: #fff6dc; }
+table.note td { padding: 6px; }
+code { background-color: #eef2f1; }
+</style></head><body><a name="email-bank-feeds-and-tax-filing"></a><h1>Email, bank feeds and tax filing</h1>
+<p>Three ways the app saves you time with the world outside it: sending documents by email, bringing in bank statements as they're downloaded, and getting your GCT and payroll returns ready to file with TAJ.</p>
+<a name="setting-up-email"></a><h2>Setting up email</h2>
+<p>The app sends messages through your business's own email account, so they come from your address and replies come back to you. Anyone who can change company settings does this once, at <b>Company &gt; Email Settings…</b>.</p>
+<ol>
+<li>Choose your <b>Provider</b>. Gmail, Outlook / Microsoft 365 and Yahoo fill in the server details for you. For any other provider (Flow, Digicel, your web host), type in the <b>outgoing (SMTP) server</b>, <b>port</b> and <b>encryption</b> your provider gives you.</li>
+<li>Enter the <b>username</b> (usually your full email address) and <b>password</b>. For Gmail and Microsoft 365, make an <b>app password</b> in your account's security settings and use that, not your normal password. Tick <b>Show</b> to check what you typed.</li>
+<li>Enter the <b>name</b> and <b>address</b> messages are sent as. If replies should go to a different address, enter it in <b>Replies go to</b>.</li>
+<li>Tick <b>Send me a copy of every message</b> if you want a copy in your own inbox.</li>
+<li>Write a <b>signature</b>. It goes at the bottom of every message.</li>
+<li>Enter your own address next to <b>Test</b> and click <b>Save and send a test</b>. If the test message arrives, you're done.</li>
+</ol>
+<p align="center"><img src="images/email_settings.png" width="640"></p>
+<p class="caption" align="center">Email settings</p>
+<p>The password is kept encrypted on the server and is never shown again. To change it, type a new one. Leave the box empty to keep the saved one.</p>
+<a name="message-templates"></a><h3>Message templates</h3>
+<p>On the <b>Message templates</b> tab, choose a kind of message (invoice, estimate, statement, receipt, credit note, purchase order, payslip or overdue reminder) and change its subject and wording. Words in braces are filled in for each message:</p>
+<p>| Placeholder | Becomes | |---|---| | <code>{company}</code> | your company's name | | <code>{name}</code> | the customer's contact (or the customer, supplier or employee name) | | <code>{number}</code> | the document number | | <code>{total}</code> | the amount, with its currency (the balance due, for an open invoice) | | <code>{due_date}</code> | the invoice's due date | | <code>{period}</code> | the statement or pay period | | <code>{invoices}</code> | the list of overdue invoices (reminders only) | | <code>{signature}</code> | your signature |</p>
+<p align="center"><img src="images/email_templates.png" width="640"></p>
+<p class="caption" align="center">Message templates</p>
+<a name="emailing-a-document"></a><h2>Emailing a document</h2>
+<p>Open an invoice, estimate, sales receipt, credit note or purchase order and click <b>Email…</b>. For a statement, use <b>Reports &gt; Customer Statement…</b>, choose the customer and dates, and click <b>Email…</b>.</p>
+<p>The message is filled in from the template, with the customer's email address in <b>To</b>. Check it, change anything you like, and click <b>Send</b>. The PDF is attached. Click <b>View attachment</b> to see it first, or untick the attachment to send the message without it.</p>
+<ul>
+<li>Send to more than one person by separating the addresses with <code>;</code> or <code>,</code>.</li>
+<li>Put anyone who should get a copy in <b>Cc</b>.</li>
+<li>If the window says when the document was last emailed, it has been sent before.</li>
+</ul>
+<p align="center"><img src="images/email_invoice.png" width="640"></p>
+<p class="caption" align="center">Emailing an invoice</p>
+<table class="note" width="100%"><tr><td><b>Tip:</b> Keep each customer's and supplier's email address up to date in their record, so the <b>To</b> box fills itself in.</td></tr></table>
+<a name="overdue-reminders"></a><h2>Overdue reminders</h2>
+<p><b>Sales &gt; Send Overdue Reminders…</b> lists every customer with an invoice past its due date, how much is overdue, how old the oldest invoice is, and when they last got a reminder. Tick the customers to remind and click <b>Send reminders</b>. Each one gets an email listing their overdue invoices, with their statement attached. Customers with no email address are left unticked and skipped.</p>
+<p align="center"><img src="images/overdue_reminders.png" width="640"></p>
+<p class="caption" align="center">Sending overdue reminders</p>
+<a name="emailing-payslips"></a><h2>Emailing payslips</h2>
+<p>Once a pay run is approved and posted, open it from <b>Payroll &gt; Pay Runs</b> and click <b>Email payslips…</b>. Each employee who has an email address gets their own payslip as a PDF. The app tells you who doesn't have an address, so you can print those payslips instead.</p>
+<a name="the-email-log"></a><h2>The email log</h2>
+<p><b>Company &gt; Email Log</b> lists every message the app has sent or tried to send: when, what, to whom, and whether it went. If a message failed, the reason is shown (for example, the email server refused the password).</p>
+<p align="center"><img src="images/email_log.png" width="640"></p>
+<p class="caption" align="center">The email log</p>
+<a name="bank-feeds"></a><h2>Bank feeds</h2>
+<p>Jamaican banks don't connect directly to accounting apps, but all of them let you download your statement from online banking. A <b>bank feed</b> watches the folder where you save those downloads and brings in each new file by itself.</p>
+<ol>
+<li>Go to <b>Banking &gt; Bank Feeds</b> and click <b>New bank feed</b>.</li>
+<li>Choose the <b>bank account</b>, give the feed a name, and choose the <b>folder</b> where you save that account's statements (your Downloads folder, or a folder just for that bank).</li>
+<li>Leave <b>Files</b> as it is (CSV, OFX and QFX files) unless your bank uses another kind of file.</li>
+<li>Click <b>Save</b>.</li>
+</ol>
+<p align="center"><img src="images/bank_feed.png" width="640"></p>
+<p class="caption" align="center">Setting up a bank feed</p>
+<p>Now, whenever you download a statement from online banking into that folder, the app brings it in within a few minutes while it's open. It works just like <b>Banking &gt; Import Bank Statement…</b>: transactions that match what's already in your books are matched for you. The same file is never brought in twice, and if you download a longer statement that overlaps an earlier one, only the new lines are added. When new lines come in, a note appears at the bottom of the window. Finish with <b>Banking &gt; Match Bank Statement…</b>.</p>
+<p align="center"><img src="images/bank_feeds.png" width="640"></p>
+<p class="caption" align="center">Bank feeds</p>
+<ul>
+<li><b>Check now</b> checks the folders at once.</li>
+<li><b>Files brought in…</b> shows each file, how many lines it added and matched, and any file that couldn't be read.</li>
+<li>A feed belongs to the computer whose folder it watches, shown in the <b>Computer</b> column. Other computers on the network see it but don't check it.</li>
+<li><b>Remove</b> stops watching the folder. Statement lines already brought in are kept.</li>
+</ul>
+<a name="tax-filing-gct-s01-and-s02"></a><h2>Tax filing (GCT, S01 and S02)</h2>
+<p>TAJ's returns are filed online in RAIS eServices. <b>Accounting &gt; Tax Filing (GCT, S01, S02)</b> shows which returns are due, gets the figures ready for each one, and keeps a record of when you filed them.</p>
+<p>| Return | How often | Due | |---|---|---| | GCT return (Form 4A) | monthly | last working day of the following month | | S01 monthly payroll return | monthly | 14th of the following month (next working day if that's a weekend) | | S02 annual payroll return | yearly | 31 March of the following year |</p>
+<p>The list shows each return's period, due date and status: <b>Overdue</b>, <b>Due soon</b> (within a week), <b>To file</b>, <b>Not yet due</b> or <b>Filed</b>. Returns only appear from the month you started using the app (and, for payroll returns, from your first pay run). Tick <b>Hide filed returns</b> to see only what's still to do.</p>
+<p align="center"><img src="images/tax_filing.png" width="640"></p>
+<p class="caption" align="center">Tax filing</p>
+<p>Double-click a return (or select it and click <b>Open figures…</b>) to see its figures, laid out in the order the form asks for them:</p>
+<ul>
+<li><b>GCT:</b> total supplies, zero-rated and exempt supplies, taxable supplies by rate, output tax, purchases and input tax claimed, and the GCT payable or refund due. The figures come from the same invoices, receipts, bills and expenses as <b>Reports &gt; GCT Summary</b>.</li>
+<li><b>S01:</b> PAYE, NIS, NHT, Education Tax and HEART/NSTA, both employees' and employer's shares, with the total to remit. The <b>Employees</b> tab has each employee's TRN, NIS number, gross pay and deductions for the month.</li>
+<li><b>S02:</b> the year's totals and each employee's figures for the year.</li>
+</ul>
+<p align="center"><img src="images/tax_filing_gct.png" width="640"></p>
+<p class="caption" align="center">GCT figures</p>
+<p align="center"><img src="images/tax_filing_s01.png" width="640"></p>
+<p class="caption" align="center">S01 employee detail</p>
+<p>Then:</p>
+<ol>
+<li>Click <b>Save spreadsheet…</b> for an Excel file of the figures (with an Employees sheet for payroll returns), or <b>View PDF worksheet</b> to print or save them.</li>
+<li>Sign in to RAIS eServices and enter the figures on the return.</li>
+<li>Back in the app, click <b>Mark as filed…</b> and enter the date and the confirmation number RAIS gives you. The return shows as <b>Filed</b>. If you marked one by mistake, open it and click <b>Clear filed mark</b>.</li>
+</ol>
+<table class="note" width="100%"><tr><td><b>Important:</b> Always check the figures against the current form before you submit. TAJ changes its forms from time to time, and your accountant may need to adjust for things the app doesn't know about.</td></tr></table>
+<p>Marking a return as filed doesn't pay it. Pay payroll deductions with <b>Payroll &gt; Pay Statutory Deductions (S01)…</b>, and pay GCT with <b>Purchases &gt; Write Cheque…</b> (or a bank transfer) to the GCT Payable account.</p></body></html>

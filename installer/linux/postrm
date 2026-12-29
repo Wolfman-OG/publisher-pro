@@ -1,0 +1,108 @@
+#!/bin/sh
+# Removing the app deletes EVERYTHING it created, including the company data:
+# the database and its account, backups, logs, settings, the Python
+# environment, each user's app settings and cache, and the service account.
+# This runs the same way whether the app is removed from the Mint menu
+# (right-click > Uninstall), the Software Manager, Synaptic or apt.
+#
+# Upgrades are not affected: dpkg calls this script with "upgrade" then.
+set -e
+
+
+APP_USER=publisher-pro
+DB_NAME=publisher_pro
+
+say() { echo "publisher-pro: $*"; }
+
+as_postgres() { runuser -u postgres -- "$@"; }
+
+postgres_ready() { as_postgres psql -XtAc 'SELECT 1' >/dev/null 2>&1; }
+
+start_postgres() {
+    postgres_ready && return 0
+    if [ -d /run/systemd/system ]; then
+        systemctl start postgresql >/dev/null 2>&1 || true
+    fi
+    if ! postgres_ready && command -v pg_lsclusters >/dev/null 2>&1; then
+        pg_lsclusters -h 2>/dev/null | while read -r ver name port status rest; do
+            [ "$status" = online ] || pg_ctlcluster "$ver" "$name" start >/dev/null 2>&1 || true
+        done
+    fi
+    i=0
+    while ! postgres_ready; do
+        i=$((i + 1))
+        [ $i -gt 15 ] && return 1
+        sleep 1
+    done
+}
+
+delete_database() {
+    if ! command -v psql >/dev/null 2>&1 || ! getent passwd postgres >/dev/null; then
+        say "PostgreSQL is not installed; no database to delete."
+        return 0
+    fi
+    if ! start_postgres; then
+        say "WARNING: PostgreSQL is not running, so the database could not be deleted."
+        return 0
+    fi
+    # Every company's database (the first one and any added later).
+    dbs=$(as_postgres psql -XtAc "SELECT d.datname FROM pg_database d JOIN pg_roles r ON r.oid = d.datdba
+                                  WHERE r.rolname = '$APP_USER'" 2>/dev/null || true)
+    for db in $DB_NAME $dbs; do
+        # --force closes any connections still open (PostgreSQL 13 and newer).
+        as_postgres dropdb --if-exists --force "$db" 2>/dev/null \
+            || as_postgres dropdb --if-exists "$db" 2>/dev/null \
+            || say "WARNING: could not delete the database $db."
+    done
+    as_postgres dropuser --if-exists "$APP_USER" 2>/dev/null || true
+    say "Deleted the company databases."
+}
+
+delete_files() {
+    rm -rf /opt/publisher-pro \
+           /var/lib/publisher-pro \
+           /var/log/publisher-pro \
+           /var/backups/publisher-pro \
+           /etc/publisher-pro
+    # Each person's app settings, logs and print cache.
+    for home in /root /home/*; do
+        [ -d "$home" ] || continue
+        rm -rf "$home/.config/publisher-pro" \
+               "$home/.local/state/publisher-pro" \
+               "$home/.cache/publisher-pro"
+    done
+    say "Deleted backups, logs, settings and app files."
+}
+
+delete_account() {
+    if getent passwd "$APP_USER" >/dev/null; then
+        userdel "$APP_USER" >/dev/null 2>&1 || true
+    fi
+    if getent group "$APP_USER" >/dev/null; then
+        groupdel "$APP_USER" >/dev/null 2>&1 || true
+    fi
+}
+
+close_firewall() {
+    # Network sharing may have opened its port in the firewall.
+    if command -v ufw >/dev/null 2>&1; then
+        port=$(sed -n 's/^port *= *\([0-9]*\)/\1/p' /etc/publisher-pro/server.conf 2>/dev/null | tail -n 1)
+        ufw delete allow "${port:-8766}/tcp" >/dev/null 2>&1 || true
+    fi
+}
+
+case "$1" in
+    remove|purge)
+        close_firewall
+        delete_database
+        delete_files
+        delete_account
+        [ -d /run/systemd/system ] && systemctl daemon-reload >/dev/null 2>&1 || true
+        if command -v update-desktop-database >/dev/null 2>&1; then
+            update-desktop-database -q /usr/share/applications || true
+        fi
+        say "Publisher Pro has been completely removed."
+        ;;
+esac
+
+exit 0

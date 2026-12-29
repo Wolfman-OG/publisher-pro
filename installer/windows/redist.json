@@ -1,0 +1,15 @@
+{
+  "_comment": "Downloads bundled into setup.exe by scripts/fetch_redist.ps1. Each file is checked against its SHA-256. An empty sha256 is 'not pinned yet': the build prints the hash it got and, for a release build, stops. Paste the printed hash here after checking the file came from the official site.",
+  "postgresql": {
+    "version": "17.12-1",
+    "url": "https://get.enterprisedb.com/postgresql/postgresql-17.12-1-windows-x64-binaries.zip",
+    "sha256": "",
+    "source": "EDB, the Windows binaries linked from postgresql.org/download/windows"
+  },
+  "winsw": {
+    "version": "2.12.0",
+    "url": "https://github.com/winsw/winsw/releases/download/v2.12.0/WinSW-x64.exe",
+    "sha256": "05b82d46ad331cc16bdc00de5c6332c1ef818df8ceefcd49c726553209b3a0da",
+    "source": "WinSW GitHub release v2.12.0"
+  }
+}

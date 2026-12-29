@@ -1,0 +1,115 @@
+<html><head><meta charset='utf-8'><title>Moving from QuickBooks</title><style>
+body { font-family: sans-serif; font-size: 10.5pt; color: #222; }
+h1 { color: #1f6f5c; font-size: 20pt; margin-bottom: 4px; }
+h2 { color: #1f6f5c; font-size: 14pt; margin-top: 18px; border-bottom: 1px solid #cfe3dd; }
+h3 { font-size: 11.5pt; margin-top: 12px; }
+p.caption { color: #5f6b68; font-size: 9pt; margin-top: 2px; }
+table.note { background-color: #fff6dc; }
+table.note td { padding: 6px; }
+code { background-color: #eef2f1; }
+</style></head><body><a name="moving-from-quickbooks"></a><h1>Moving from QuickBooks</h1>
+<p>If you use <b>QuickBooks Desktop</b> (made for 2024), Publisher Pro can bring your company across: your accounts, customers and jobs, suppliers, items, every balance, each open invoice and unpaid bill, your stock, and your QuickBooks history for reference.</p>
+<p>You don't need QuickBooks on this computer. You export some files from QuickBooks on the computer where it's installed, then bring them here. <b>On Windows, with QuickBooks on the same computer</b>, Publisher Pro can read everything straight from QuickBooks instead, with no exporting (see <a href="#reading-straight-from-quickbooks">Reading straight from QuickBooks</a>).</p>
+<table class="note" width="100%"><tr><td>Tip: Do this in a <b>new, empty company</b> (<b>File &gt; New Company</b>). Pick a date to switch over, usually the end of a month or of your financial year. Everything comes across as it stood in QuickBooks at the end of that day.</td></tr></table>
+<a name="step-1-export-the-files-from-quickbooks"></a><h2>Step 1: Export the files from QuickBooks</h2>
+<p>Sign in to QuickBooks as the administrator. Save all of these in one folder (a USB drive is fine), using the <b>same date</b> for every report.</p>
+<ol>
+<li><b>Lists</b>: choose <b>File &gt; Utilities &gt; Export &gt; Lists to IIF Files</b>. Tick <b>Chart of Accounts</b>, <b>Customer:Job List</b>, <b>Vendor List</b>, <b>Item List</b> and <b>Terms List</b>, click <b>OK</b> and save the file.</li>
+<li><b>Trial Balance</b>: choose <b>Reports &gt; Accountant &amp; Taxes &gt; Trial Balance</b>. Set <b>Dates</b> to Custom, with From and To both your switch-over date. Click <b>Excel &gt; Create New Worksheet</b> (or <b>Export</b>) and save it as an Excel workbook (.xlsx) or a CSV file.</li>
+<li><b>Open Invoices</b>: choose <b>Reports &gt; Customers &amp; Receivables &gt; Open Invoices</b> for your date, and export it the same way.</li>
+<li><b>Unpaid Bills Detail</b>: choose <b>Reports &gt; Vendors &amp; Payables &gt; Unpaid Bills Detail</b> for your date.</li>
+<li><b>Inventory Valuation Summary</b> (if you track stock): choose <b>Reports &gt; Inventory &gt; Inventory Valuation Summary</b> for your date.</li>
+<li><b>Journal</b> (to keep your history): choose <b>Reports &gt; Accountant &amp; Taxes &gt; Journal</b> with Dates set to <b>All</b>.</li>
+</ol>
+<table class="note" width="100%"><tr><td>Tip: It helps to reconcile your bank accounts in QuickBooks up to your date before exporting.</td></tr></table>
+<a name="step-2-start-the-import"></a><h2>Step 2: Start the import</h2>
+<p>In Publisher Pro, choose <b>File &gt; Import from QuickBooks Desktop…</b>. The first page repeats the list of files to export.</p>
+<p align="center"><img src="images/qb_wizard_intro.png" width="640"></p>
+<p class="caption" align="center">The import wizard</p>
+<a name="step-3-add-the-files"></a><h2>Step 3: Add the files</h2>
+<p>Click <b>Add files…</b> and choose the files you exported. You can add them all at once, or a few at a time. The app works out what each file is.</p>
+<p>Underneath, it checks the files before anything is brought in:</p>
+<ul>
+<li><b>✖ Must be fixed</b>: something is missing or doesn't agree, for example a report for a different date. Fix it and add the file again. A newer copy of a report replaces the old one.</li>
+<li><b>▲ Check this</b>: worth looking at, but the import can go ahead.</li>
+<li><b>● Note</b>: for information.</li>
+</ul>
+<p align="center"><img src="images/qb_wizard_files_missing.png" width="640"></p>
+<p class="caption" align="center">Files still missing</p>
+<p>Check the <b>Opening balances at</b> date (it's taken from the Trial Balance), and that <b>Dates in the files</b> matches how your computer writes dates. In Jamaica that's usually day/month/year.</p>
+<p>When every file is in and nothing is marked ✖, click <b>Next</b>.</p>
+<p align="center"><img src="images/qb_wizard_files.png" width="640"></p>
+<p class="caption" align="center">All the files added and checked</p>
+<a name="reading-straight-from-quickbooks"></a><h2>Reading straight from QuickBooks</h2>
+<p>On a Windows computer that has QuickBooks Desktop (Pro, Premier or Enterprise) installed, you can skip Step 1.</p>
+<ol>
+<li>Open QuickBooks with your company file and sign in as the administrator. Close any windows open inside QuickBooks.</li>
+<li>In Publisher Pro, choose <b>File &gt; Import from QuickBooks Desktop…</b>, click <b>Next</b>, then click <b>Read from QuickBooks…</b>.</li>
+<li>Check the <b>Opening balances at</b> date. Leave <b>Keep all the history</b> ticked to keep every past transaction, or untick it and choose the date the history should start from.</li>
+<li>Click <b>Read from QuickBooks</b>.</li>
+</ol>
+<p align="center"><img src="images/qb_live_dialog.png" width="640"></p>
+<p class="caption" align="center">Reading straight from QuickBooks</p>
+<p>The first time, QuickBooks asks whether to let Publisher Pro read the company file. Choose <b>Yes, whenever this QuickBooks company file is open</b> and click <b>Continue</b>. Publisher Pro only reads; nothing in QuickBooks changes.</p>
+<p>Publisher Pro reads the lists and the same five reports, then checks them exactly as it checks exported files. Carry on from Step 4.</p>
+<p align="center"><img src="images/qb_live_files.png" width="640"></p>
+<p class="caption" align="center">The lists and reports read from QuickBooks</p>
+<p>If something goes wrong, the message says what to do: for example, QuickBooks isn't open, a window is open inside it, or QuickBooks was told not to let Publisher Pro in. To change that answer later, in QuickBooks go to <b>Edit &gt; Preferences &gt; Integrated Applications &gt; Company Preferences</b>.</p>
+<table class="note" width="100%"><tr><td>Tip: A big company file with many years of history can take several minutes to read. Keep QuickBooks open until it finishes.</td></tr></table>
+<a name="step-4-choose-the-accounts"></a><h2>Step 4: Choose the accounts</h2>
+<p>Each QuickBooks account goes into an account here:</p>
+<ul>
+<li>Accounts that do the same job in both programs are matched to this app's own: Accounts Receivable, Accounts Payable, Inventory Asset, Sales Tax Payable (GCT payable), GCT input tax, Retained Earnings and Cost of Goods Sold.</li>
+<li>Every other account becomes a <b>New account</b> with QuickBooks' name and number. A number that's already used here gets the next free one.</li>
+</ul>
+<p>To use an account that already exists here, pick it in <b>Account here</b>. For a new account you can change the <b>New code</b>, <b>New name</b> and <b>Type</b>.</p>
+<p align="center"><img src="images/qb_wizard_accounts.png" width="640"></p>
+<p class="caption" align="center">Choosing accounts</p>
+<a name="step-5-gct-codes-and-options"></a><h2>Step 5: GCT codes and options</h2>
+<p>QuickBooks marks items and customers with a sales tax code, usually <b>Tax</b> or <b>Non</b>. Choose the GCT code each one becomes. <b>Tax</b> normally becomes the standard rate and <b>Non</b> becomes Exempt (or Zero-rated, if that's what you used it for).</p>
+<p align="center"><img src="images/qb_wizard_gct.png" width="640"></p>
+<p class="caption" align="center">GCT codes and options</p>
+<p>Options:</p>
+<ul>
+<li><b>Keep the QuickBooks history</b> as a read-only archive (needs the Journal).</li>
+<li><b>Bring in inactive customers, suppliers and items</b>. They stay inactive.</li>
+<li><b>Make unused starting accounts inactive</b> when you finish. This tidies away the accounts this app started with that you didn't use. You can make any of them active again later.</li>
+</ul>
+<a name="step-6-import"></a><h2>Step 6: Import</h2>
+<p>Click <b>Start the import</b>. Each part shows its progress.</p>
+<p>You can click <b>Stop</b>, close the window or even turn off the computer. Open <b>File &gt; Import from QuickBooks Desktop…</b> again and click <b>Carry on</b>: it picks up where it stopped, without bringing anything in twice. If something goes wrong, the message says what. The part that failed is undone, so you can fix the problem and carry on.</p>
+<p align="center"><img src="images/qb_wizard_import_stopped.png" width="640"></p>
+<p class="caption" align="center">An import that was stopped part way</p>
+<a name="what-comes-across-and-how"></a><h3>What comes across, and how</h3>
+<ul>
+<li><b>Lists</b>: customers with their contacts, addresses, terms and TRN; QuickBooks jobs as jobs; suppliers (with the name to print on cheques); items with prices, costs, accounts and GCT codes. Sub-accounts are named *Parent - Child*.</li>
+<li><b>Opening balances</b>: one journal entry on your date with every balance from the Trial Balance.</li>
+<li><b>Open invoices</b> come across one by one, so customers can pay them here as normal. Unused credits become credit notes you can use or refund.</li>
+<li><b>Unpaid bills</b> come across one by one, ready to pay. A supplier credit becomes a balance on the supplier's account. Take it off when you next pay that supplier.</li>
+<li><b>Stock</b>: the quantity and value of each item, from the Inventory Valuation Summary.</li>
+<li><b>History</b>: every transaction in the Journal goes into the <b>QuickBooks Archive</b>. It's kept for reference; it isn't added to your books again.</li>
+</ul>
+<p>QuickBooks sales tax items, subtotals, discounts, groups and payment items aren't brought in as items, because this app handles GCT, discounts and payments differently.</p>
+<a name="step-7-check-against-quickbooks"></a><h2>Step 7: Check against QuickBooks</h2>
+<p>When everything is in, the app compares the new books with QuickBooks on your date: every account, each customer's and supplier's balance, and each stock item's quantity and value.</p>
+<p align="center"><img src="images/qb_wizard_check.png" width="640"></p>
+<p class="caption" align="center">Everything matches QuickBooks</p>
+<p>Each tab shows QuickBooks, Here and the Difference. The *QuickBooks Migration Clearing* account is used while the balances come across and must end at zero.</p>
+<p align="center"><img src="images/qb_wizard_check_stock.png" width="640"></p>
+<p class="caption" align="center">The stock comparison</p>
+<p>Use <b>Print / PDF…</b> or <b>Save as Excel…</b> to give the comparison to your accountant. If anything doesn't match, the difference is shown in red. Usually one of the reports was for a different date. Your accountant can correct small differences with a journal entry; then click <b>Compare again</b>.</p>
+<p>When you're happy, click <b>Finish</b>.</p>
+<p align="center"><img src="images/qb_imported_customers.png" width="640"></p>
+<p class="caption" align="center">The imported customers with their balances</p>
+<a name="the-quickbooks-archive"></a><h2>The QuickBooks Archive</h2>
+<p><b>Reports &gt; QuickBooks Archive</b> lists the QuickBooks history. Search by number, name, memo or account, pick a type or dates, and double-click a transaction to see its lines. You can save the list to Excel or print it.</p>
+<p align="center"><img src="images/qb_archive.png" width="640"></p>
+<p class="caption" align="center">The QuickBooks Archive</p>
+<p align="center"><img src="images/qb_archive_entry.png" width="640"></p>
+<p class="caption" align="center">One archived transaction</p>
+<a name="good-to-know"></a><h2>Good to know</h2>
+<ul>
+<li><b>Payroll</b> isn't brought across from QuickBooks. Set up your employees in <b>Payroll &gt; Employees</b> and start paying them here from your switch-over date.</li>
+<li><b>Bank reconciliation</b>: your bank balance comes across as one opening amount. Cheques and deposits that hadn't cleared the bank in QuickBooks by your date are part of that amount, not listed one by one. Choosing a date just after you reconciled in QuickBooks keeps these few; your accountant can help with the first reconciliation here.</li>
+<li><b>To start again</b> after the import has loaded, delete the company you imported into (<b>Company &gt; Delete This Company…</b>, which works for every company except the first one set up on this computer) and import into a new one. Until you click <b>Start the import</b>, you can close the wizard and change files and choices as often as you like.</li>
+</ul></body></html>

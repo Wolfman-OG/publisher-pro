@@ -1,0 +1,96 @@
+<html><head><meta charset='utf-8'><title>Payroll</title><style>
+body { font-family: sans-serif; font-size: 10.5pt; color: #222; }
+h1 { color: #1f6f5c; font-size: 20pt; margin-bottom: 4px; }
+h2 { color: #1f6f5c; font-size: 14pt; margin-top: 18px; border-bottom: 1px solid #cfe3dd; }
+h3 { font-size: 11.5pt; margin-top: 12px; }
+p.caption { color: #5f6b68; font-size: 9pt; margin-top: 2px; }
+table.note { background-color: #fff6dc; }
+table.note td { padding: 6px; }
+code { background-color: #eef2f1; }
+</style></head><body><a name="payroll"></a><h1>Payroll</h1>
+<p>Publisher Pro works out Jamaican payroll: NIS, NHT, Education Tax, income tax (PAYE) and the HEART/NSTA levy. It makes payslips, posts wages to your accounts and gives you the figures for your monthly S01 and yearly P24.</p>
+<table class="note" width="100%"><tr><td>Tip: <b>Have your accountant check the rates and every pay run before you pay staff or file with TAJ.</b> The app uses the rates set in <b>Payroll &gt; Payroll Settings and Rates…</b>, which an accountant should confirm. Every pay run must be approved by name before it is posted.</td></tr></table>
+<p>Only the <b>Administrator</b> and <b>Accountant</b> roles can see payroll.</p>
+<a name="how-it-s-worked-out"></a><h2>How it's worked out</h2>
+<p>For each employee, each pay day:</p>
+<ol>
+<li><b>NIS</b>: 3% from the employee and 3% from the company, on gross pay up to the yearly NIS ceiling (shared across the year's pay days).</li>
+<li><b>Statutory income</b> = gross pay − employee NIS − approved pension.</li>
+<li><b>Education Tax</b>: 2.25% from the employee and 3.5% from the company, on statutory income.</li>
+<li><b>NHT</b>: 2% from the employee and 3% from the company, on gross pay.</li>
+<li><b>Income tax (PAYE)</b> on statutory income: nothing up to the tax-free threshold for the pay period, 25% above that, and 30% on the part above $6 million a year (worked out per pay period).</li>
+<li><b>HEART/NSTA</b>: 3% from the company, on gross pay.</li>
+</ol>
+<p>Rates follow the <b>pay date</b>, so a pay run dated in April 2026 uses the threshold from 1 April 2026.</p>
+<a name="setting-up-payroll"></a><h2>Setting up payroll</h2>
+<p>Open <b>Payroll &gt; Payroll Settings and Rates…</b>.</p>
+<ul>
+<li><b>General and accounts</b>: the company's NIS and NHT numbers, whether the company pays HEART/NSTA, and which accounts wages and deductions post to. The defaults suit most businesses.</li>
+<li><b>Rates</b>: every rate and threshold with the date it starts and where it came from. When the law changes, click <b>Add a rate…</b> with the new start date. Earlier pay runs keep the old rate.</li>
+</ul>
+<p align="center"><img src="images/payroll_rates.png" width="640"></p>
+<p class="caption" align="center">Payroll rates, each with its start date and source</p>
+<a name="employees"></a><h2>Employees</h2>
+<p><b>Payroll &gt; Employees</b> lists your staff.</p>
+<p align="center"><img src="images/employees_list.png" width="640"></p>
+<p class="caption" align="center">The employee list</p>
+<p>Click <b>New…</b> and fill in each tab:</p>
+<ul>
+<li><b>Details</b>: name, job title, <b>TRN</b>, <b>NIS number</b>, start date. Untick <b>Active (included in pay runs)</b> when someone leaves.</li>
+<li><b>Pay</b>: <b>Salary (a yearly amount)</b> or <b>Hourly</b> with the hourly rate, how often they're paid, their standard hours and the <b>Overtime</b> rate (1.5 times by default).</li>
+<li><b>Allowances and deductions</b>: things paid or taken every pay day, such as a travel allowance, an approved pension percentage, a loan repayment or union dues.</li>
+<li><b>Exemptions and bank</b>: anything they're exempt from (for example <b>No NIS</b> for someone aged 70 or over, or <b>No NHT</b> for someone 65 or over) and their bank details for the payslip.</li>
+</ul>
+<p align="center"><img src="images/employee_form.png" width="640"></p>
+<p class="caption" align="center">An employee record</p>
+<p>A pay run warns you if anyone's pay is below the national minimum wage.</p>
+<a name="timesheets"></a><h2>Timesheets</h2>
+<p>For hourly staff, enter hours in <b>Payroll &gt; Timesheets</b>: click <b>Add hours…</b>, pick the employee and date, and type normal and overtime hours. A pay run picks up all hours in its period.</p>
+<p align="center"><img src="images/timesheets.png" width="640"></p>
+<p class="caption" align="center">Timesheets</p>
+<a name="doing-a-pay-run"></a><h2>Doing a pay run</h2>
+<ol>
+<li><b>Payroll &gt; New Pay Run…</b>. Choose how often (for example monthly), the <b>Period from</b> and to dates, and the <b>Pay date</b>.</li>
+</ol>
+<p align="center"><img src="images/new_pay_run.png" width="640"></p>
+<p class="caption" align="center">Starting a pay run</p>
+<ol>
+<li>The pay run opens as a <b>DRAFT</b>. Every active employee paid that way is included, with hours from timesheets and their regular allowances and deductions.</li>
+</ol>
+<p align="center"><img src="images/pay_run.png" width="640"></p>
+<p class="caption" align="center">A draft pay run</p>
+<ol>
+<li>To change someone's pay this time only (a bonus, overtime, an advance to take back), select them and click <b>Payslip…</b>. Add one-off items. The deductions are worked out again when you save.</li>
+</ol>
+<p align="center"><img src="images/payslip_edit.png" width="640"></p>
+<p class="caption" align="center">Changing one payslip</p>
+<ol>
+<li>Use <b>Add employee…</b> or <b>Remove</b> to change who's in this run. <b>Recalculate</b> works everything out again (for example after you change a rate). <b>Payslips</b> shows them all as a PDF to check.</li>
+<li>When your accountant has checked it, click <b>Approve and post…</b>. Type who checked it, tick <b>An accountant has checked these payslips and the deductions</b>, and click <b>Approve and post</b>. The wages and deductions are posted to your accounts and the payslips are locked.</li>
+<li>When you pay staff, click <b>Pay employees…</b>. Choose the bank account and date. This clears net wages payable.</li>
+</ol>
+<p>To redo a posted run, click <b>Void…</b> and give a reason, then make a new run. A draft can simply be deleted.</p>
+<p align="center"><img src="images/payslip_pdf.png" width="640"></p>
+<p class="caption" align="center">A payslip</p>
+<p><b>Payroll &gt; Pay Runs</b> lists every run and its status.</p>
+<p align="center"><img src="images/pay_runs_list.png" width="640"></p>
+<p class="caption" align="center">The pay run list</p>
+<a name="paying-statutory-deductions-s01"></a><h2>Paying statutory deductions (S01)</h2>
+<p>Each month, the deductions taken from staff plus the company's share must be paid to TAJ by the <b>14th of the following month</b>.</p>
+<ol>
+<li>Run <b>Reports &gt; Statutory Deductions (S01)</b> for the month and use the figures to fill in your S01 return with TAJ.</li>
+</ol>
+<p align="center"><img src="images/report_s01.png" width="640"></p>
+<p class="caption" align="center">S01 figures for the month</p>
+<ol>
+<li>After you pay, open <b>Payroll &gt; Pay Statutory Deductions (S01)…</b>, choose the month, the account it was paid from, the date and the TAJ receipt number, and click <b>Record payment</b>.</li>
+</ol>
+<p align="center"><img src="images/statutory_payment.png" width="640"></p>
+<p class="caption" align="center">Recording the S01 payment</p>
+<a name="year-end-p24-and-p25"></a><h2>Year end (P24 and P25)</h2>
+<p><b>Reports &gt; Employee Year Totals (P24)</b> gives each employee's gross pay and deductions for the year, for their P24 and your P25 annual return.</p>
+<table class="note" width="100%"><tr><td>Tip: The S01 and P24 reports give you the figures. You still file the returns with TAJ yourself, or your accountant does.</td></tr></table>
+<a name="the-pay-calculator"></a><h2>The pay calculator</h2>
+<p><b>Payroll &gt; Pay Calculator…</b> shows the deductions and take-home pay for any gross amount, pay frequency and date. It's useful for job offers and checking a payslip.</p>
+<p align="center"><img src="images/pay_calculator.png" width="640"></p>
+<p class="caption" align="center">The pay calculator</p></body></html>

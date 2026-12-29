@@ -1,0 +1,22 @@
+<!-- WinSW settings: runs the Publisher Pro API server as the "PublisherProAPI" Windows service.
+     WinSW (https://github.com/winsw/winsw) is copied next to this file as PublisherProAPI.exe. -->
+<service>
+  <id>PublisherProAPI</id>
+  <name>Publisher Pro</name>
+  <description>Publisher Pro API server (the desktop app talks to this). Needs the PublisherProDB service.</description>
+  <executable>%BASE%\server\publisher-pro-server.exe</executable>
+  <arguments>serve</arguments>
+  <env name="PUBLISHER_PRO_CONFIG" value="%ProgramData%\Publisher Pro\server.conf"/>
+  <depend>PublisherProDB</depend>
+  <startmode>Automatic</startmode>
+  <delayedAutoStart>false</delayedAutoStart>
+  <onfailure action="restart" delay="5 sec"/>
+  <onfailure action="restart" delay="20 sec"/>
+  <resetfailure>1 hour</resetfailure>
+  <stoptimeout>20 sec</stoptimeout>
+  <logpath>%ProgramData%\Publisher Pro\logs</logpath>
+  <log mode="roll-by-size">
+    <sizeThreshold>10240</sizeThreshold>
+    <keepFiles>5</keepFiles>
+  </log>
+</service>
