@@ -40,7 +40,7 @@ def sign(folder: Path, key_text: str) -> tuple[Path, Path]:
         raise SystemExit("That isn't a release signing key")
     text = sums(folder)
     sig = ed25519.sign(bytes.fromhex(sec.group(1)), text.encode())
-    (folder / "SHA256SUMS").write_text(text)
+    (folder / "SHA256SUMS").write_bytes(text.encode())  # exactly the signed bytes, on Windows too
     (folder / "SHA256SUMS.sig").write_text(f"key_id = {kid.group(1)}\nsignature = {sig.hex()}\n")
     return folder / "SHA256SUMS", folder / "SHA256SUMS.sig"
 
