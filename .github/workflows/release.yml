@@ -115,8 +115,7 @@ jobs:
         with:
           name: windows-logs
           path: |
-            C:\ProgramData\Publisher Pro\logs
-            ${{ runner.temp }}\*.log
+            dist\logs
             dist\client-self-test.txt
           if-no-files-found: ignore
 

@@ -162,8 +162,12 @@ def win_remove_services(lay: Layout) -> None:
 
 def win_restrict(path: Path) -> None:
     """Only Administrators, SYSTEM and the services (NetworkService, LocalService) may read it."""
+    # Set the folder itself, then make everything inside inherit from it. (With /T, the folder-only
+    # (OI)(CI) grants leave existing files with no permissions at all.)
     run(["icacls", path, "/inheritance:r", "/grant:r", "*S-1-5-32-544:(OI)(CI)F", "*S-1-5-18:(OI)(CI)F",
-         "*S-1-5-20:(OI)(CI)M", "*S-1-5-19:(OI)(CI)M", "/T", "/C", "/Q"], check=False)
+         "*S-1-5-20:(OI)(CI)M", "*S-1-5-19:(OI)(CI)M", "/C", "/Q"], check=False)
+    if any(Path(path).iterdir()):
+        run(["icacls", Path(path) / "*", "/reset", "/T", "/C", "/Q"], check=False)
 
 
 def win_remove_firewall() -> None:

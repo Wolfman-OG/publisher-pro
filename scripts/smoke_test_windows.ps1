@@ -17,6 +17,11 @@ function Wait-Health {
 }
 
 function Show-SetupLogs {
+    # This is a throw-away machine: open up the logs, and keep a copy for the run's artifacts.
+    takeown /F "$Data\logs" /R /D Y | Out-Null
+    icacls "$Data\logs" /reset /T /C /Q | Out-Host
+    New-Item -ItemType Directory -Force dist\logs | Out-Null
+    Copy-Item "$Data\logs\*", "$env:TEMP\pp-install.log" dist\logs -ErrorAction Continue
     Get-Content "$Data\logs\setup.log" -ErrorAction SilentlyContinue | Select-Object -Last 80
     Get-Content "$env:TEMP\pp-install.log" -ErrorAction SilentlyContinue | Select-Object -Last 60
 }
