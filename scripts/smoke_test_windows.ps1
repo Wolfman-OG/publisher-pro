@@ -86,9 +86,14 @@ Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8765/api/auth/login -Conten
 
 Write-Host "6. Uninstall: everything goes"
 $p = Start-Process -Wait -PassThru -FilePath "$App\unins000.exe" -ArgumentList "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART"
-Start-Sleep 5
+# Windows can take a while to finish removing a stopped service.
+for ($i = 0; $i -lt 30 -and (Get-Service "PublisherProDB", "PublisherProAPI" -ErrorAction SilentlyContinue); $i++) { Start-Sleep 2 }
 foreach ($svc in "PublisherProDB", "PublisherProAPI") {
-    if (Get-Service $svc -ErrorAction SilentlyContinue) { throw "The $svc service is still there" }
+    if (Get-Service $svc -ErrorAction SilentlyContinue) {
+        Get-Content "$env:TEMP\publisher-pro-uninstall.log" -ErrorAction SilentlyContinue | Select-Object -Last 60
+        sc.exe queryex $svc
+        throw "The $svc service is still there"
+    }
 }
 if (Test-Path $Data) { Get-ChildItem -Recurse $Data | Select-Object -First 20; throw "$Data is still there" }
 if (Test-Path "$App\server") { throw "$App is still there" }

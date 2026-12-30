@@ -158,8 +158,9 @@ def win_remove_services(lay: Layout) -> None:
     win_stop_db(lay)
     if lay.tool("pg_ctl").exists():
         run([lay.tool("pg_ctl"), "unregister", "-N", DB_SERVICE], check=False)
-    else:
-        _sc("delete", DB_SERVICE)
+    if _sc("query", DB_SERVICE).returncode != 1060:      # still registered: remove it directly
+        r = _sc("delete", DB_SERVICE)
+        log.info("sc delete %s: %s %s", DB_SERVICE, r.returncode, r.stdout.strip())
 
 
 def win_restrict(path: Path) -> None:
