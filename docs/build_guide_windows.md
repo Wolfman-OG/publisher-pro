@@ -4,7 +4,8 @@ How the Windows version is built, packaged, tested and released. The stage plan 
 the main build guide (`docs/Publisher_Pro_build_guide.md`); Linux Mint and macOS have their own guides
 (`docs/build_guide_linux.md`, `docs/build_guide_macos.md`).
 
-**Status:** built in 0.24.0 from the same code as the Linux version, and tested as far as possible without Windows.
+**Status:** built in 0.24.0 from the same code as the Linux version. The installer test and the test suite pass on
+GitHub's Windows machine (December 30, 2026).
 The GitHub workflow builds and test-installs it on a Windows machine on every push. It still has to be tried on a real
 Windows PC (see "To check on Windows").
 
@@ -85,7 +86,8 @@ installs silently and checks:
 5. a password can be reset;
 6. uninstalling removes the services and folders.
 
-The workflow runs it on every push. By hand, also: open the app from the Start menu, log in, and try
+The workflow runs it on pushes to `main` and on pull requests. It gives up on a setup that runs for more than 10
+minutes and keeps the setup logs with the run (`windows-logs`). By hand, also: open the app from the Start menu, log in, and try
 **Read from QuickBooks…** with QuickBooks Desktop open.
 
 ## Releasing
@@ -96,6 +98,7 @@ The GitHub workflow is at **`.github/workflows/release.yml`** (the same place in
 | --- | --- | --- |
 | `windows` | windows-2022 | Builds setup.exe (release mode on tags), runs the smoke test, keeps it as `publisher-pro-windows`; logs are kept if it fails |
 | `windows-tests` | windows-2022 | The tests against the runner's PostgreSQL; for information only, it doesn't block a release |
+| `linux` | ubuntu | Tests and builds the .deb |
 | `release` | ubuntu | On a tag or published release: signs the .deb and setup.exe together (`SHA256SUMS`, `SHA256SUMS.sig`) and attaches them |
 
 ## To check on Windows
@@ -103,6 +106,8 @@ The GitHub workflow is at **`.github/workflows/release.yml`** (the same place in
 - **PostgreSQL's SHA-256:** the download can't be checked in advance, so `redist.json` starts without it. The first
   Windows build prints it in the **Build setup.exe** step's log (`fetch_redist.ps1`). Check it, put it in
   `installer/windows/redist.json`, and push before tagging a release.
+- **Uninstall:** one test run left the *PublisherProDB* service behind. A fallback removal was added and later runs
+  passed, but the cause isn't confirmed.
 - **A real PC:** install, use and uninstall it once by hand.
 - **SmartScreen:** setup.exe isn't code-signed yet, so Windows warns ("More info > Run anyway") until a code-signing
   certificate is bought and added to the build.

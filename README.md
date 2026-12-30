@@ -2,8 +2,9 @@
 
 Desktop accounting for small businesses in **Jamaica, Trinidad and Tobago,
 Barbados and Guyana**: a PySide6 desktop app talking to a local API server, with
-PostgreSQL holding the data. It runs on Linux Mint today. The Windows version
-is planned (see the build guide).
+PostgreSQL holding the data. It runs on Linux Mint and on Windows 10 and 11. The
+Windows version is test-installed automatically, but hasn't been tried on a real
+Windows PC yet. A macOS version is planned. See `CHANGELOG.md` for what has changed.
 
 Publisher Pro was called "Accounting App" (a placeholder) up to version 0.22.0.
 
