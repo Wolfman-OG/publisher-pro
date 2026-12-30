@@ -117,10 +117,9 @@ Uninstalling (Settings > Apps) removes the services and deletes all data, after 
 `scripts\smoke_test_windows.ps1` installs, uses and uninstalls it. The GitHub
 workflow does both on every push.
 
-**Pinning PostgreSQL:** `installer/windows/redist.json` lists the downloads with their
-SHA-256. The PostgreSQL entry starts empty: the first Windows build prints its hash
-(`fetch_redist.ps1`). Paste it into `redist.json`; release builds (tags) refuse
-unpinned downloads.
+**Pinned downloads:** `installer/windows/redist.json` lists the downloads with their
+SHA-256. When you change a version, update its hash (`fetch_redist.ps1` prints it);
+release builds (tags) refuse unpinned downloads.
 
 ## Releasing on GitHub
 

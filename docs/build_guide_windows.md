@@ -103,11 +103,9 @@ The GitHub workflow is at **`.github/workflows/release.yml`** (the same place in
 
 ## To check on Windows
 
-- **PostgreSQL's SHA-256:** the download can't be checked in advance, so `redist.json` starts without it. The first
-  Windows build prints it in the **Build setup.exe** step's log (`fetch_redist.ps1`). Check it, put it in
-  `installer/windows/redist.json`, and push before tagging a release.
-- **Uninstall:** one test run left the *PublisherProDB* service behind. A fallback removal was added and later runs
-  passed, but the cause isn't confirmed.
+- **PostgreSQL's SHA-256:** pinned in `installer/windows/redist.json` from the file the GitHub build downloaded from
+  EDB's address. When changing the PostgreSQL version, update the hash too (`fetch_redist.ps1` prints it).
+- **Uninstall:** the database service is sometimes slow to stop. The uninstaller now ends it after a minute.
 - **A real PC:** install, use and uninstall it once by hand.
 - **SmartScreen:** setup.exe isn't code-signed yet, so Windows warns ("More info > Run anyway") until a code-signing
   certificate is bought and added to the build.

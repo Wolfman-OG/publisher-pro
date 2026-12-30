@@ -155,7 +155,11 @@ def win_remove_services(lay: Layout) -> None:
     else:
         _sc("stop", API_SERVICE)
         _sc("delete", API_SERVICE)
-    win_stop_db(lay)
+    try:
+        win_stop_db(lay)
+    except SetupError as exc:    # slow to stop: its data is being deleted anyway, so end it
+        log.warning("%s; ending its processes", exc)
+        run(["taskkill", "/F", "/T", "/FI", f"SERVICES eq {DB_SERVICE}"], check=False)
     if lay.tool("pg_ctl").exists():
         run([lay.tool("pg_ctl"), "unregister", "-N", DB_SERVICE], check=False)
     if _sc("query", DB_SERVICE).returncode != 1060:      # still registered: remove it directly

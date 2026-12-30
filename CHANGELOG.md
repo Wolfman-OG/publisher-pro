@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.25.0 (not yet released)
+## 0.25.0 (December 30, 2026)
 
 Add-on access (API keys, webhooks, developer guide) and industry setups.
 
