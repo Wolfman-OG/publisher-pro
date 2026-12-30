@@ -85,7 +85,7 @@ class NewCompanyDialog(QDialog):
                 "country": self.country.currentData(), "fiscal_year_start_month": self.fy.currentIndex() + 1,
                 **(self.industry.values() if self.industry else {})}
         try:
-            self.created = self.api.post("/api/companies", body)
+            self.created = self.api.post("/api/companies", body, timeout=180)
         except ApiError as exc:
             show_error(self, exc, "Could not create the company")
             return

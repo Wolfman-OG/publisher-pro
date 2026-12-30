@@ -136,6 +136,7 @@ def download(http: httpx.Client, rel: Release, folder: Path,
     partial = target.with_suffix(".part")
     h = hashlib.sha256()
     done = 0
+    cancelled = False
     with http.stream("GET", rel.deb_url) as r:
         if r.status_code >= 400:
             raise UpdateError(f"The download failed ({r.status_code}).")
@@ -146,8 +147,11 @@ def download(http: httpx.Client, rel: Release, folder: Path,
                 h.update(chunk)
                 done += len(chunk)
                 if progress and progress(done, total) is False:
-                    partial.unlink(missing_ok=True)
-                    raise UpdateError("Download cancelled.")
+                    cancelled = True
+                    break
+    if cancelled:   # delete only after the file is closed: Windows can't delete an open file
+        partial.unlink(missing_ok=True)
+        raise UpdateError("Download cancelled.")
     if h.hexdigest() != expected:
         partial.unlink(missing_ok=True)
         raise UpdateError("The downloaded installer doesn't match its signed checksum, so it was deleted. "

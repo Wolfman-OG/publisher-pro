@@ -100,8 +100,9 @@ class ApiClient:
         params = {k: v for k, v in params.items() if v is not None}
         return self._request("GET", path, params=params)
 
-    def post(self, path: str, body: Any = None) -> Any:
-        return self._request("POST", path, json=body if body is not None else {})
+    def post(self, path: str, body: Any = None, timeout: Optional[float] = None) -> Any:
+        extra = {"timeout": timeout} if timeout else {}   # for slow jobs, such as making a company
+        return self._request("POST", path, json=body if body is not None else {}, **extra)
 
     def delete(self, path: str) -> Any:
         return self._request("DELETE", path)
