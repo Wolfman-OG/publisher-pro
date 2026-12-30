@@ -15,6 +15,7 @@ import json
 import logging
 import re
 import secrets
+import sys
 import threading
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
@@ -141,11 +142,13 @@ class CompanyRegistry:
             company_id = f"{slug}_{secrets.token_hex(2)}"
             db_name = f"{make_url(self.settings.db_url).database}_{company_id}"
             engine = create_engine(self.settings.db_url, isolation_level="AUTOCOMMIT")
+            # PostgreSQL on Windows has no "C.UTF-8" locale; "C" is what the installer's cluster uses.
+            locale = "C" if sys.platform == "win32" else "C.UTF-8"
             try:
                 with engine.connect() as conn:
                     conn.execute(text(
                         f'CREATE DATABASE "{db_name}" TEMPLATE template0 ENCODING \'UTF8\' '
-                        "LC_COLLATE 'C.UTF-8' LC_CTYPE 'C.UTF-8'"
+                        f"LC_COLLATE '{locale}' LC_CTYPE '{locale}'"
                     ))
             except Exception as exc:  # noqa: BLE001
                 raise BusinessError(f"The company database could not be created ({exc.__class__.__name__}). "

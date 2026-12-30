@@ -21,6 +21,7 @@ DEB = b"pretend .deb contents " * 1000
 @pytest.fixture(autouse=True)
 def release_key(monkeypatch):
     monkeypatch.setitem(keys.RELEASE_KEYS, "test", ed25519.public_key(SECRET).hex())
+    monkeypatch.setattr(updates.sys, "platform", "linux")  # these releases hold a .deb
 
 
 def make_release(tmp_path: Path, version="9.1.0", deb=DEB, key=KEY_TEXT, sign=True) -> Path:
@@ -128,5 +129,5 @@ def test_open_installer_tries_mint_first():
             raise FileNotFoundError
         return None
 
-    updates.open_installer(Path("/tmp/x.deb"), runner)
+    updates.open_installer(Path("/tmp/x.deb"), runner, windows=False)
     assert calls == ["captain", "gdebi-gtk"]

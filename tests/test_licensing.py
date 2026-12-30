@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import sys
 from datetime import date, timedelta
 
 import pytest
@@ -92,7 +93,8 @@ def test_make_license_tool(tmp_path, monkeypatch, capsys):
     make_license.main(["genkey", "--out", str(key), "--id", "mine"])
     out = capsys.readouterr().out
     public = out.strip().splitlines()[-1].split('"')[3]
-    assert oct(key.stat().st_mode)[-3:] == "600"
+    if sys.platform != "win32":  # Windows has no Unix file permissions
+        assert oct(key.stat().st_mode)[-3:] == "600"
     with pytest.raises(SystemExit):
         make_license.main(["genkey", "--out", str(key), "--id", "mine"])  # never overwrites
     monkeypatch.setitem(keys.LICENCE_KEYS, "mine", public)
@@ -121,7 +123,8 @@ def test_enter_licence_and_user_limit(api, settings):
     assert r.status_code == 200, r.text
     st = r.json()
     assert st["state"] == "licensed" and st["users"] == 2 and st["licensee"] == "Port Antonio Hardware Ltd"
-    assert oct(licence.licence_path(settings).stat().st_mode)[-3:] == "640"
+    if sys.platform != "win32":  # Windows has no Unix file permissions
+        assert oct(licence.licence_path(settings).stat().st_mode)[-3:] == "640"
     for name in ("marcia", "devon"):
         assert api.post("/api/users", json={"username": name, "full_name": name.title(), "password": "Secret123",
                                             "role": "sales", "must_change_password": False}).status_code == 201

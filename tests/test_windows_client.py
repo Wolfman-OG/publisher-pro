@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
 import pytest
@@ -80,7 +81,7 @@ def test_reset_password_reads_and_deletes_the_password_file(tmp_path, monkeypatc
     out = tmp_path / "out.txt"
     r = subprocess.run([sys.executable, "-m", "server.main", "reset-password", "admin", "main", "--password-file",
                         str(pw), "--output-file", str(out)], capture_output=True, text=True,
-                       env={"PATH": "/usr/bin:/bin", "PUBLISHER_PRO_LOG_DIR": "", "PUBLISHER_PRO_CONFIG": "/nonexistent",
+                       env={**os.environ, "PUBLISHER_PRO_LOG_DIR": "", "PUBLISHER_PRO_CONFIG": "/nonexistent",
                             "PYTHONPATH": str(Path(__file__).resolve().parents[1])})
     assert r.returncode == 3                      # too short, so nothing changed
     assert not pw.exists() and "at least" in out.read_text().lower()

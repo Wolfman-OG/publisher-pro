@@ -16,9 +16,26 @@ function Wait-Health {
     throw "The Publisher Pro service didn't answer"
 }
 
+function Show-SetupLogs {
+    Get-Content "$Data\logs\setup.log" -ErrorAction SilentlyContinue | Select-Object -Last 80
+    Get-Content "$env:TEMP\pp-install.log" -ErrorAction SilentlyContinue | Select-Object -Last 60
+}
+
+# Runs setup.exe, giving up after 10 minutes. Returns its exit code.
+function Invoke-Setup([string[]]$SetupArgs) {
+    $p = Start-Process -PassThru -FilePath $Setup -ArgumentList $SetupArgs
+    $null = $p.Handle   # without this, ExitCode can be empty
+    if (-not $p.WaitForExit(600000)) {
+        Show-SetupLogs
+        taskkill /T /F /PID $p.Id | Out-Null
+        throw "setup.exe didn't finish within 10 minutes"
+    }
+    return $p.ExitCode
+}
+
 Write-Host "1. Install"
-$p = Start-Process -Wait -PassThru -FilePath $Setup -ArgumentList "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/LOG=$env:TEMP\pp-install.log"
-if ($p.ExitCode -ne 0) { Get-Content "$env:TEMP\pp-install.log" | Select-Object -Last 60; throw "setup.exe failed ($($p.ExitCode))" }
+$code = Invoke-Setup "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/LOG=$env:TEMP\pp-install.log"
+if ($code -ne 0) { Show-SetupLogs; throw "setup.exe failed ($code)" }
 Get-Content "$Data\logs\setup.log" -ErrorAction SilentlyContinue | Select-Object -Last 20
 $h = Wait-Health
 Write-Host "Health: $($h | ConvertTo-Json -Compress)"
@@ -47,8 +64,8 @@ Get-Content "$env:TEMP\pp-self-test.txt"
 if ((Get-Content "$env:TEMP\pp-self-test.txt" -Raw) -notmatch "(?m)^ok\s*$") { throw "The desktop app's self-test failed" }
 
 Write-Host "4. Install again over itself (an upgrade): the data stays"
-$p = Start-Process -Wait -PassThru -FilePath $Setup -ArgumentList "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART"
-if ($p.ExitCode -ne 0) { throw "Reinstalling failed" }
+$code = Invoke-Setup "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART"
+if ($code -ne 0) { Show-SetupLogs; throw "Reinstalling failed ($code)" }
 Wait-Health | Out-Null
 $tok = (Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8765/api/auth/login -ContentType application/json -Body '{"username":"admin","password":"Smoke-Test-8488"}').token
 $n = (Invoke-RestMethod -Uri http://127.0.0.1:8765/api/invoices -Headers @{ Authorization = "Bearer $tok" }).Count

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import importlib.util
 import re
-import shutil
+import sys
 from pathlib import Path
 
 import pytest
@@ -22,14 +22,14 @@ def load():
 def test_setup_keys(tmp_path):
     mod = load()
     keys_py = tmp_path / "keys.py"
-    shutil.copy(ROOT / "server" / "licensing" / "keys.py", keys_py)
+    keys_py.write_text('LICENCE_KEYS = {\n    "pilot": "00",\n}\n\nRELEASE_KEYS = {\n    "pilot": "00",\n}\n')
     mod.main(["--dir", str(tmp_path / "k"), "--id", "pp2027", "--drop-pilot", "--keys-file", str(keys_py)])
     text = keys_py.read_text()
     ns: dict = {}
     exec(text, ns)
     assert set(ns["LICENCE_KEYS"]) == {"pp2027"} and set(ns["RELEASE_KEYS"]) == {"pp2027"}
     lic = (tmp_path / "k" / "licence.key").read_text()
-    assert re.search(r"^secret = [0-9a-f]{64}$", lic, re.M) and (tmp_path / "k" / "licence.key").stat().st_mode & 0o077 == 0
+    assert re.search(r"^secret = [0-9a-f]{64}$", lic, re.M) and (sys.platform == "win32" or (tmp_path / "k" / "licence.key").stat().st_mode & 0o077 == 0)
     # signs and verifies with the written public key
     from server.licensing import ed25519
 

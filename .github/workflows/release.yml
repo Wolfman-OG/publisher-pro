@@ -36,6 +36,7 @@ jobs:
   linux:
     name: Linux Mint .deb
     runs-on: ubuntu-24.04
+    timeout-minutes: 45
     services:
       postgres:
         image: postgres:16
@@ -79,6 +80,7 @@ jobs:
   windows:
     name: Windows setup.exe
     runs-on: windows-2022
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
 
@@ -121,6 +123,7 @@ jobs:
   windows-tests:
     name: Tests on Windows
     runs-on: windows-2022
+    timeout-minutes: 45
     continue-on-error: true   # reported; the Windows build above is what gets released
     env:
       PUBLISHER_PRO_TEST_ADMIN_URL: postgresql+psycopg://postgres:root@127.0.0.1:5432/postgres

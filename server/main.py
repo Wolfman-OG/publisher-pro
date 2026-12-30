@@ -347,6 +347,10 @@ def _cmd_windows(args) -> int:
         logging.getLogger("server").error("%s failed: %s", args.command, exc)
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1
+    except Exception as exc:  # noqa: BLE001 - the traceback must reach setup.log
+        logging.getLogger("server").exception("%s failed", args.command)
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 1
 
 
 def main(argv: Optional[list[str]] = None) -> int:

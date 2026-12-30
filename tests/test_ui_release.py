@@ -110,6 +110,8 @@ def test_updates_about_and_diagnostics(qapp, ui_api, tmp_path, monkeypatch):  # 
     import client.ui.updates as ui_updates
 
     monkeypatch.setattr(updates, "__version__", "0.14.0")
+    monkeypatch.setattr(updates, "installer_asset",
+                        lambda assets, pick=updates.installer_asset: pick(assets, windows=False))
     monkeypatch.setattr(ui_updates, "__version__", "0.14.0")
 
     # Up to date

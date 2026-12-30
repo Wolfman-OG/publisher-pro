@@ -101,6 +101,9 @@ begin
     RunHidden(ExpandConstant('{sys}\net.exe'), 'stop PublisherProDB');
 end;
 
+var
+  SetupFailed: Boolean;
+
 procedure CurStepChanged(CurStep: TSetupStep);
 var
   Code: Integer;
@@ -110,10 +113,20 @@ begin
     WizardForm.StatusLabel.Caption := 'Setting up the database and the Publisher Pro service...';
     Code := RunHidden(ExpandConstant('{app}\{#ServerExe}'), 'install-windows --app-dir "' + ExpandConstant('{app}') + '"');
     if Code <> 0 then
-      MsgBox('Publisher Pro was copied, but setting up its database didn''t finish (code ' + IntToStr(Code) + ').' + #13#10 +
+    begin
+      SetupFailed := True;
+      SuppressibleMsgBox('Publisher Pro was copied, but setting up its database didn''t finish (code ' + IntToStr(Code) + ').' + #13#10 +
              'Details are in ' + ExpandConstant('{commonappdata}') + '\Publisher Pro\logs\setup.log.' + #13#10 +
-             'Run this installer again to retry; your data is kept.', mbError, MB_OK);
+             'Run this installer again to retry; your data is kept.', mbError, MB_OK, IDOK);
+    end;
   end;
+end;
+
+function GetCustomSetupExitCode: Integer;
+begin
+  Result := 0;
+  if SetupFailed then
+    Result := 100;
 end;
 
 function InitializeUninstall(): Boolean;

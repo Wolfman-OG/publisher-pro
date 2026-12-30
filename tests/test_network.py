@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import sys
 import os
 import threading
 import time
@@ -57,7 +58,8 @@ def test_certificate_and_fingerprint(certs):
     assert {str(i) for i in sans.get_values_for_type(x509.IPAddress)} >= {"127.0.0.1", "10.0.0.5"}
     fp = fingerprint(pem)
     assert len(fp.split()) == 16 and fp == fingerprint_file(cert) != fingerprint_file(other)
-    assert oct(key.stat().st_mode)[-3:] == "640"
+    if sys.platform != "win32":  # Windows has no Unix file permissions
+        assert oct(key.stat().st_mode)[-3:] == "640"
 
 
 def test_pinned_connection(tls_server, certs):
