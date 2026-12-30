@@ -50,8 +50,8 @@ foreach ($svc in "PublisherProDB", "PublisherProAPI") {
 }
 
 Write-Host "2. First-run setup, a sale, a backup"
-$setup = @{ company = @{ name = "Smoke Test Ltd"; country = "JM" }; admin = @{ username = "admin"; full_name = "Admin"; password = "Smoke-Test-8488" } } | ConvertTo-Json -Depth 4
-Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8765/api/setup -ContentType application/json -Body $setup | Out-Null
+$firstRun = @{ company = @{ name = "Smoke Test Ltd"; country = "JM" }; admin = @{ username = "admin"; full_name = "Admin"; password = "Smoke-Test-8488" } } | ConvertTo-Json -Depth 4
+Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8765/api/setup -ContentType application/json -Body $firstRun | Out-Null
 $tok = (Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8765/api/auth/login -ContentType application/json -Body '{"username":"admin","password":"Smoke-Test-8488"}').token
 $H = @{ Authorization = "Bearer $tok" }
 $cust = Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8765/api/customers -Headers $H -ContentType application/json -Body '{"name":"Half Moon Resort"}'
