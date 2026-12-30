@@ -55,7 +55,8 @@ Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8765/api/setup -ContentType
 $tok = (Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8765/api/auth/login -ContentType application/json -Body '{"username":"admin","password":"Smoke-Test-8488"}').token
 $H = @{ Authorization = "Bearer $tok" }
 $cust = Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8765/api/customers -Headers $H -ContentType application/json -Body '{"name":"Half Moon Resort"}'
-$std = (Invoke-RestMethod -Uri http://127.0.0.1:8765/api/tax-codes -Headers $H | Where-Object { $_.code -eq "S" }).id
+# The inner brackets make PowerShell filter the list item by item.
+$std = ((Invoke-RestMethod -Uri http://127.0.0.1:8765/api/tax-codes -Headers $H) | Where-Object { $_.code -eq "S" }).id
 $inv = @{ customer_id = $cust.id; invoice_date = (Get-Date -Format yyyy-MM-dd); lines = @(@{ description = "Tiles"; quantity = "2"; unit_price = "1000"; tax_code_id = $std }) } | ConvertTo-Json -Depth 4
 $invoice = Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8765/api/invoices -Headers $H -ContentType application/json -Body $inv
 Invoke-WebRequest -Uri "http://127.0.0.1:8765/api/invoices/$($invoice.id)/pdf" -Headers $H -OutFile "$env:TEMP\inv.pdf"
