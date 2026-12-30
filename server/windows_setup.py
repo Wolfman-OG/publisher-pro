@@ -102,6 +102,8 @@ class System:
     remove_services: Callable[[Layout], None]
     restrict: Callable[[Path], None] = field(default=lambda p: None)
     remove_firewall: Callable[[], None] = field(default=lambda: None)
+    allow_me: Callable[[Path], None] = field(default=lambda p: None)
+    disallow_me: Callable[[Path], None] = field(default=lambda p: None)
 
 
 # -- the Windows implementation ----------------------------------------------------------------------
@@ -170,11 +172,29 @@ def win_restrict(path: Path) -> None:
         run(["icacls", Path(path) / "*", "/reset", "/T", "/C", "/Q"], check=False)
 
 
+def _my_sid() -> str:
+    # whoami prints: "COMPUTER\\user","S-1-5-21-..."
+    return run(["whoami", "/user", "/fo", "csv", "/nh"]).stdout.strip().split(",")[-1].strip('"')
+
+
+def win_allow_me(path: Path) -> None:
+    """initdb gives up its administrator rights while it runs, so the installing user
+    needs their own access to the data folder for that step."""
+    run(["icacls", path, "/grant", f"*{_my_sid()}:(OI)(CI)F", "/C", "/Q"])
+
+
+def win_disallow_me(path: Path) -> None:
+    sid = _my_sid()
+    if sid != "S-1-5-18":  # SYSTEM keeps its access
+        run(["icacls", path, "/remove:g", f"*{sid}", "/C", "/Q"], check=False)
+
+
 def win_remove_firewall() -> None:
     run(["netsh", "advfirewall", "firewall", "delete", "rule", f"name={FIREWALL_RULE}"], check=False)
 
 
-WINDOWS = System(win_start_db, win_stop_db, win_install_api, win_remove_services, win_restrict, win_remove_firewall)
+WINDOWS = System(win_start_db, win_stop_db, win_install_api, win_remove_services, win_restrict, win_remove_firewall,
+                 win_allow_me, win_disallow_me)
 
 
 # -- the steps ------------------------------------------------------------------------------------
@@ -336,7 +356,11 @@ def install(lay: Layout, system: System, new_version: str) -> dict:
     if "app" not in sec:
         sec["app"] = secrets.token_urlsafe(24)
     write_secrets(lay, sec)   # saved before anything uses them, so a failed install can be retried
-    done["cluster_created"] = init_cluster(lay, sec["superuser"])
+    system.allow_me(lay.base)
+    try:
+        done["cluster_created"] = init_cluster(lay, sec["superuser"])
+    finally:
+        system.disallow_me(lay.base)
     system.start_db(lay)
     wait_ready(lay, sec["superuser"])
     ensure_role_and_database(lay, sec["superuser"], sec["app"])
