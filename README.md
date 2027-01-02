@@ -78,10 +78,9 @@ Your companies, users, licence and settings carry over.
 | Upgrade | Help > **Check for Updates**, or install the newer `.deb` the same way. A backup is made first |
 | Remove | Mint menu: right-click **Publisher Pro** > **Uninstall** |
 
-**Removing the app deletes everything**: the company databases, all backups,
-logs, settings and each user's app files. To keep your data, first use
-Company > Backup and Restore > **Save a copy…** to put a backup somewhere else,
-such as a USB drive.
+**Removing the app deletes the company files and data**: the databases, logs,
+settings and each user's app files. **Backups are kept** in
+`/var/backups/publisher-pro` (copy them out with `sudo`).
 
 ## Build from source
 
@@ -110,7 +109,8 @@ wrapper (WinSW). It:
    the **PublisherProDB** service on 127.0.0.1:5433 with random passwords,
 3. starts the **PublisherProAPI** service (backing up each company before an upgrade).
 
-Uninstalling (Settings > Apps) removes the services and deletes all data, after a warning.
+Uninstalling (Settings > Apps) removes the services and deletes all data except the backups
+(`C:\ProgramData\Publisher Pro\backups`), after a warning.
 
 **Building it** (on Windows with Python 3.12, Git and Inno Setup 6):
 `powershell -File scripts\build.ps1` gives `dist\PublisherPro-Setup-<version>.exe`;

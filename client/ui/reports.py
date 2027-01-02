@@ -29,11 +29,12 @@ from PySide6.QtWidgets import (
 )
 
 from client.api_client import ApiClient, ApiError
-from client.ui.common import GREY, RED, RIGHT, account_label, date_edit, esc, fill_combo, get_date, set_date, show_error
+from client.ui.common import (GREY, RED, RIGHT, account_label, date_edit, esc, fill_combo, get_date, set_date,
+                              show_error, SECTION_BG_COLOUR, TOTAL_BG_COLOUR)
 
 RIGHT_KINDS = {"money", "qty", "percent"}
-SECTION_BG = QColor("#e8f2ef")
-TOTAL_BG = QColor("#d4e8e2")
+SECTION_BG = QColor(SECTION_BG_COLOUR)
+TOTAL_BG = QColor(TOTAL_BG_COLOUR)
 
 
 def fmt(value, kind: str) -> str:

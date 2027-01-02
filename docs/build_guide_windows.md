@@ -36,8 +36,8 @@ After copying the files, setup runs `publisher-pro-server.exe install-windows --
 5. writes `server.conf`, keeping the user's own network settings, and runs the database upgrades;
 6. installs and starts the **PublisherProAPI** service.
 
-**Uninstalling** (Settings > Apps) warns that all data will be deleted, then removes both services and the firewall
-rule and deletes `C:\ProgramData\Publisher Pro`. Setup steps are logged to `C:\ProgramData\Publisher Pro\logs\setup.log`.
+**Uninstalling** (Settings > Apps) warns that the data will be deleted, then removes both services and the firewall
+rule and clears `C:\ProgramData\Publisher Pro`, keeping only its `backups` folder. Setup steps are logged to `C:\ProgramData\Publisher Pro\logs\setup.log`.
 
 **In the app:** a forgotten password and network sharing ask Windows for permission (UAC) instead of the Linux
 password prompt (`client/elevate.py`); updates download the new setup.exe from GitHub, check its signature and run it.
@@ -84,7 +84,7 @@ installs silently and checks:
 3. the app passes its self-test;
 4. installing again over itself keeps the data;
 5. a password can be reset;
-6. uninstalling removes the services and folders.
+6. uninstalling removes the services and folders, keeping only the backups.
 
 The workflow runs it on pushes to `main` and on pull requests. It gives up on a setup that runs for more than 10
 minutes and keeps the setup logs with the run (`windows-logs`). By hand, also: open the app from the Start menu, log in, and try

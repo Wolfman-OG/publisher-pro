@@ -18,6 +18,7 @@ from client.api_client import ApiClient, ApiError
 from client.ui import ICON_PATH
 from client.ui.widgets import show_password_toggle
 from shared import APP_NAME
+from client.ui.common import BLUE, GREEN, RED
 
 
 class LoginDialog(QDialog):
@@ -75,13 +76,13 @@ class LoginDialog(QDialog):
 
         self.error = QLabel()
         self.error.setObjectName("error")
-        self.error.setStyleSheet("color: #b3261e;")
+        self.error.setStyleSheet(f"color: {RED};")
         self.error.setWordWrap(True)
         self.error.hide()
 
         self.forgot = QPushButton("Forgot password?")
         self.forgot.setFlat(True)
-        self.forgot.setStyleSheet("color: #1a5fb4; text-align: left;")
+        self.forgot.setStyleSheet(f"color: {BLUE}; text-align: left;")
         self.forgot.setCursor(Qt.PointingHandCursor)
         self.forgot.clicked.connect(self.forgot_password)
 
@@ -102,7 +103,7 @@ class LoginDialog(QDialog):
 
         self.server_button = QPushButton(f"Server: {server_label(api)}  ·  Connect to another computer…")
         self.server_button.setFlat(True)
-        self.server_button.setStyleSheet("color: #1a5fb4; text-align: left;")
+        self.server_button.setStyleSheet(f"color: {BLUE}; text-align: left;")
         self.server_button.setCursor(Qt.PointingHandCursor)
         self.server_button.clicked.connect(self.connect_other)
         links = QVBoxLayout()
@@ -149,12 +150,12 @@ class LoginDialog(QDialog):
             self.username.setText(dlg.username.text().strip().lower())
             self.password.clear()
             self.password.setFocus()
-            self.error.setStyleSheet("color: #1f6f5c;")
+            self.error.setStyleSheet(f"color: {GREEN};")
             self.error.setText("Password changed. Log in with your new password.")
             self.error.show()
 
     def show_error(self, message: str) -> None:
-        self.error.setStyleSheet("color: #b3261e;")
+        self.error.setStyleSheet(f"color: {RED};")
         self.error.setText(message)
         self.error.show()
 
@@ -310,7 +311,7 @@ class ForgotPasswordDialog(QDialog):
 
     def update_status(self) -> None:
         problem = self.problem() if (self.new.text() or self.confirm.text()) else ""
-        self.status.setStyleSheet("color: #b3261e;" if problem else "color: #1f6f5c;")
+        self.status.setStyleSheet(f"color: {RED};" if problem else f"color: {GREEN};")
         self.status.setText(problem or ("\u2713 Ready to reset." if self.new.text() else ""))
         self.reset_button.setEnabled(not self.problem())
 
@@ -319,7 +320,7 @@ class ForgotPasswordDialog(QDialog):
             return
         ok, message = self.runner(self.username.text().strip().lower(), self.new.text(), self.api.company_id)
         if not ok:
-            self.status.setStyleSheet("color: #b3261e;")
+            self.status.setStyleSheet(f"color: {RED};")
             self.status.setText(message)
             return
         self.accept()

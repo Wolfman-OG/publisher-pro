@@ -22,7 +22,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from client.ui.common import show_error
+from client.ui.common import (show_error, BLUE)
 
 ZOOMS = [0.5, 0.67, 0.75, 0.9, 1.0, 1.1, 1.25, 1.5, 1.75, 2.0, 2.5, 3.0]
 
@@ -235,7 +235,7 @@ class InvoiceViewer(PdfViewerDialog):
         pdf = api.get_bytes(f"/api/invoices/{invoice['id']}/pdf")
         super().__init__(f"Invoice {invoice['number']} — {invoice['customer_name']}", pdf,
                          f"{invoice['number']}.pdf", parent)
-        colour = {"paid": GREEN, "void": RED}.get(invoice["status"], "#1a5fb4")
+        colour = {"paid": GREEN, "void": RED}.get(invoice["status"], BLUE)
         self.info.setText(f"<b style='color:{colour}'>{invoice['status'].upper()}</b> &nbsp; "
                           f"{esc(invoice['customer_name'])} &nbsp; Balance <b>{fmt_money(invoice['balance'])}</b>")
         if invoice["status"] == "open":

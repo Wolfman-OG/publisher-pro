@@ -19,10 +19,10 @@ from client.ui.country import w as _w
 from client.api_client import ApiClient, ApiError
 from client.ui.common import (GREEN, GREY, RED, RIGHT, Column, ListPanel, account_label, can, confirm, date_edit, esc,
                               fill_combo, fmt_date, fmt_money, fmt_qty, get_date, money, rich, set_date, show_error,
-                              to_decimal)
+                              to_decimal, AMBER, BLUE)
 
 FREQUENCIES = [("monthly", "Monthly"), ("fortnightly", "Fortnightly"), ("weekly", "Weekly")]
-STATUS_COLOURS = {"draft": "#a05a00", "posted": "#1a5fb4", "paid": GREEN, "void": RED}
+STATUS_COLOURS = {"draft": AMBER, "posted": BLUE, "paid": GREEN, "void": RED}
 EXEMPT = [("nis", "No NIS (aged 70 or over, or otherwise exempt)"), ("nht", "No NHT (aged 65 or over)"),
           ("education_tax", "No Education Tax"), ("threshold", "No tax-free threshold (non-resident)"),
           ("heart", "No HEART levy for this employee")]  # Jamaica; other countries come from their pack
@@ -450,7 +450,7 @@ class NewPayRunDialog(QDialog):
         form.addRow("Period from", self.start)
         form.addRow("to", self.end)
         form.addRow("Pay date", self.pay_date)
-        form.addRow("", rich("<span style='color:#5f6b68'>Rates in force on the pay date are used. Hours come from "
+        form.addRow("", rich(f"<span style='color:{GREY}'>Rates in force on the pay date are used. Hours come from "
                              "the timesheets; you can change anything before approving.</span>"))
         box = QDialogButtonBox(QDialogButtonBox.Cancel)
         ok = box.addButton("Prepare pay run", QDialogButtonBox.AcceptRole)
@@ -543,10 +543,10 @@ class PayRunDialog(QDialog):
         super().__init__(parent)
         self.api = api
         self.changed = False
-        self.resize(1100, 600)
+        self.resize(1200, 600)
         pk = pack(api)
         self.keys = list(run.get("keys") or pk["employee_keys"])
-        self.COLS = (["Employee", "Hours", "Gross"] + [pk["short"].get(k, k) for k in self.keys]
+        self.COLS = (["Employee", "Hours", "Overtime", "Gross"] + [pk["short"].get(k, k) for k in self.keys]
                      + ["Other", "Net pay", "Employer cost"])
         self.table = QTableWidget(0, len(self.COLS))
         self.table.setHorizontalHeaderLabels(self.COLS)
@@ -554,6 +554,8 @@ class PayRunDialog(QDialog):
         self.table.setEditTriggers(QAbstractItemView.NoEditTriggers)
         self.table.setSelectionBehavior(QAbstractItemView.SelectRows)
         self.table.horizontalHeader().setSectionResizeMode(0, QHeaderView.Stretch)
+        self.table.horizontalHeader().setMinimumSectionSize(72)  # the name, Hours and Overtime stay readable
+        self.table.horizontalHeader().setDefaultSectionSize(86)
         self.table.doubleClicked.connect(self.edit_line)
         self.header = rich("")
         self.summary = rich("")
@@ -590,7 +592,8 @@ class PayRunDialog(QDialog):
         lines = run["lines"]
         self.table.setRowCount(len(lines))
         for r, l in enumerate(lines):
-            vals = [l["employee_name"], fmt_qty(l["hours"]) if l["pay_type"] == "hourly" else "",
+            vals = [l["employee_name"], fmt_qty(l.get("worked_hours", l["hours"])),
+                    fmt_qty(l.get("worked_overtime", l["overtime_hours"])),
                     fmt_money(to_decimal(l["gross"]) + to_decimal(l["non_taxable"])),
                     *[fmt_money((l.get("statutory") or {}).get(k, l.get(k, 0))) for k in self.keys],
                     fmt_money(l["other"], blank_zero=True), fmt_money(l["net"]), fmt_money(l["employer_total"])]
@@ -818,7 +821,7 @@ class StatutoryPaymentDialog(QDialog):
         f2.addRow("Date paid", self.date)
         f2.addRow("Reference", self.ref)
         layout.addLayout(f2)
-        layout.addWidget(rich("<span style='color:#5f6b68'>" + (
+        layout.addWidget(rich(f"<span style='color:{GREY}'>" + (
             "The S01 is due by the 14th of the following month. File it with TAJ, then record the payment here."
             if jm else "See Accounting > Tax Filing for each return and when it's due. File the returns, then "
                        "record what you paid here.") + "</span>"))
@@ -1052,6 +1055,6 @@ class PayCalculatorDialog(QDialog):
         self.out.setText(f"<table width=100% cellspacing=4><tr><td colspan=2><b>Taken off</b></td></tr>{rows}"
                          f"<tr><td><b>Take-home pay</b></td><td align=right><b>{fmt_money(r['net'])}</b></td></tr>"
                          f"<tr><td colspan=2><br><b>The employer also pays</b></td></tr>{ers}"
-                         f"<tr><td colspan=2><br><span style='color:#5f6b68'>Statutory income "
+                         f"<tr><td colspan=2><br><span style='color:{GREY}'>Statutory income "
                          f"{fmt_money(r['statutory_income'])}; tax-free allowance for the period "
                          f"{fmt_money(r['threshold'])}.</span></td></tr></table>")

@@ -12,9 +12,8 @@ from PySide6.QtWidgets import (QAbstractItemView, QDialog, QDialogButtonBox, QFi
                                QVBoxLayout, QWidget)
 
 from client.api_client import ApiClient, ApiError
-from client.ui.common import GREEN, GREY, RED, can, esc, fmt_date, parse_datetime, rich, show_error
+from client.ui.common import (GREEN, GREY, RED, can, esc, fmt_date, parse_datetime, rich, show_error, AMBER, AMBER_BG)
 
-AMBER_BG = "#fff6dc"
 
 
 class EnterLicenceDialog(QDialog):
@@ -128,7 +127,7 @@ class LicenceDialog(QDialog):
                     "It never expires and includes every update.")
         else:
             left = st.get("trial_days_left", 0)
-            colour = RED if left == 0 else ("#8a5a00" if left <= 7 else GREEN)
+            colour = RED if left == 0 else (AMBER if left <= 7 else GREEN)
             text = (f"<span style='color:{colour};font-size:12pt'><b>Trial</b></span> — "
                     + (f"{left} day{'s' if left != 1 else ''} left" if left else "the 30-day trial has ended")
                     + f". Up to <b>{st['users']}</b> people signed in at once. Everything works during and after "

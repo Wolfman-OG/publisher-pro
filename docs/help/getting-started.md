@@ -24,7 +24,7 @@ Publisher Pro runs on Windows 10 and Windows 11 (64-bit).
 
 Everything Publisher Pro needs comes with the installer: nothing else to download. To install a newer version, run the new setup file; your data is kept and a backup copy of each company is made first.
 
-> Tip: Uninstalling Publisher Pro (**Settings > Apps**) deletes everything, **including all your company data and backups**. Windows asks you to confirm first. Save a copy of a backup to a USB drive first if you might want your books back.
+> Tip: Uninstalling Publisher Pro (**Settings > Apps**) deletes **all your company files and data**. Only your backups are kept, in `C:\ProgramData\Publisher Pro\backups`. Windows asks you to confirm first.
 
 ## Creating your company
 
@@ -59,3 +59,7 @@ You must do this on the computer where Publisher Pro is installed, not on a comp
 ## Changing your password
 
 Use **File > Change password…** any time.
+
+## Changing how the app looks
+
+**File > Preferences…** sets the theme (**Light**, **Dark** or the same as your computer), the text size, the spacing, shading and grid lines of lists, and whether the window opens maximised. Changes show as you make them; **Cancel** puts them back. These settings are yours on this computer only. After changing the theme, close and reopen Publisher Pro so that coloured text matches it too.

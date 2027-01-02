@@ -84,7 +84,7 @@ if ($LASTEXITCODE -ne 0) { throw "reset-password failed" }
 if (Test-Path "$env:TEMP\pp-pw.txt") { throw "The password file wasn't deleted" }
 Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8765/api/auth/login -ContentType application/json -Body '{"username":"admin","password":"Another-Pass-8488"}' | Out-Null
 
-Write-Host "6. Uninstall: everything goes"
+Write-Host "6. Uninstall: everything goes except the backups"
 $p = Start-Process -Wait -PassThru -FilePath "$App\unins000.exe" -ArgumentList "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART"
 # Windows can take a while to finish removing a stopped service.
 for ($i = 0; $i -lt 30 -and (Get-Service "PublisherProDB", "PublisherProAPI" -ErrorAction SilentlyContinue); $i++) { Start-Sleep 2 }
@@ -95,6 +95,8 @@ foreach ($svc in "PublisherProDB", "PublisherProAPI") {
         throw "The $svc service is still there"
     }
 }
-if (Test-Path $Data) { Get-ChildItem -Recurse $Data | Select-Object -First 20; throw "$Data is still there" }
+$left = @(Get-ChildItem $Data -ErrorAction SilentlyContinue | Where-Object { $_.Name -ne "backups" })
+if ($left.Count) { $left; throw "Only the backups should be left in $Data" }
+if (-not (Get-ChildItem -Recurse -File "$Data\backups" -ErrorAction SilentlyContinue)) { throw "The backups are gone" }
 if (Test-Path "$App\server") { throw "$App is still there" }
 Write-Host "Windows smoke test passed"

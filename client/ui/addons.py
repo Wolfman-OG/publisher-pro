@@ -14,10 +14,10 @@ from PySide6.QtWidgets import (QAbstractItemView, QCheckBox, QComboBox, QDialog,
                                QTableWidgetItem, QTabWidget, QVBoxLayout, QWidget)
 
 from client.api_client import ApiClient, ApiError
-from client.ui.common import GREEN, GREY, RED, date_edit, esc, get_date, rich, set_date, show_error
+from client.ui.common import (GREEN, GREY, RED, date_edit, esc, get_date, rich, set_date, show_error, AMBER)
 
 STATE = {"active": ("Active", GREEN), "expired": ("Expired", RED), "revoked": ("Revoked", GREY)}
-DELIVERY = {"sent": ("Sent", GREEN), "pending": ("Waiting", "#8a5a00"), "failed": ("Gave up", RED)}
+DELIVERY = {"sent": ("Sent", GREEN), "pending": ("Waiting", AMBER), "failed": ("Gave up", RED)}
 
 
 def _when(iso: Optional[str]) -> str:

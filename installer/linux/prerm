@@ -12,7 +12,7 @@ case "$1" in
 esac
 
 if [ "$1" = remove ]; then
-    echo "publisher-pro: removing the app and ALL its data (database, backups, settings)."
+    echo "publisher-pro: removing the app and all its data (databases, logs, settings). Backups are kept."
 fi
 
 if [ "$1" = remove ] && [ -d /run/systemd/system ]; then

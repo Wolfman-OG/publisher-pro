@@ -52,6 +52,7 @@ from client.ui.common import (
     show_error,
     tax_label,
     to_decimal,
+    AMBER,
 )
 
 
@@ -237,7 +238,7 @@ class TransferDialog(QDialog):
 
             home = home_currency(self.api)["code"]
             self.to_label.setText(f"Amount that arrived ({b or home})")
-            self.note.setText(f"<span style='color:#5f6b68'>Sent in {a or home}, arrived in {b or home}. Leave the "
+            self.note.setText(f"<span style='color:{GREY}'>Sent in {a or home}, arrived in {b or home}. Leave the "
                               "amount that arrived at 0 to work it out at the day's rate; any difference from the "
                               "day's rate is an exchange gain or loss.</span>")
 
@@ -282,7 +283,7 @@ class DepositDialog(QDialog):
         form.addRow("Date", self.date)
         form.addRow("Received from", self.received_from)
         form.addRow("Memo", self.memo)
-        form.addRow("", QLabel("<span style='color:#5f6b68'>For customer payments use Sales > Receive Payment. "
+        form.addRow("", QLabel(f"<span style='color:{GREY}'>For customer payments use Sales > Receive Payment. "
                                "Use this for a loan, money the owner puts in, interest and the like.</span>"))
         box = QDialogButtonBox(QDialogButtonBox.Save | QDialogButtonBox.Cancel)
         box.accepted.connect(self.save)
@@ -406,7 +407,7 @@ class StatementLinesDialog(QDialog):
         self.lines = self.api.get(f"/api/banking/statements/{aid}/lines",
                                   status=None if self.show_all.isChecked() else "new") if aid else []
         self.table.setRowCount(len(self.lines))
-        colours = {"new": "#a05a00", "matched": GREEN, "ignored": GREY}
+        colours = {"new": AMBER, "matched": GREEN, "ignored": GREY}
         for r, l in enumerate(self.lines):
             m = l.get("matched_to")
             put_row(self.table, r, [fmt_date(l["txn_date"]), l["description"], fmt_money(l["amount"]),

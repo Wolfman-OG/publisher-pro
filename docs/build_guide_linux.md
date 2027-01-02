@@ -75,7 +75,8 @@ Before each release, on a spare Mint computer or virtual machine:
    there, and a pre-upgrade backup must be in `/var/backups/publisher-pro`.
 3. **Oldest Python:** do 1 on Linux Mint 21 (Python 3.10) as well as the newest Mint.
 4. **Removal:** remove it with `sudo apt purge publisher-pro` (or Synaptic) and check that `/opt/publisher-pro`,
-   `/var/lib/publisher-pro`, `/var/backups/publisher-pro`, the `publisher-pro` account and the databases are gone.
+   `/var/lib/publisher-pro`, the `publisher-pro` account and the databases are gone, and that
+   `/var/backups/publisher-pro` is still there.
 
 ## Releasing
 

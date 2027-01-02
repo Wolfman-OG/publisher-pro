@@ -76,7 +76,7 @@ def test_country_screens(qapp, ui_api, live_server, quiet_messages, monkeypatch)
                                          "period_end": last.isoformat(), "pay_date": last.isoformat()})
     pr = PayRunDialog(api, run)
     heads = [pr.table.horizontalHeaderItem(i).text() for i in range(pr.table.columnCount())]
-    assert heads[3:6] == ["NIS", "Health Sur.", "PAYE"]
+    assert heads[4:7] == ["NIS", "Health Sur.", "PAYE"]
     snap(qapp, pr, "tt_pay_run", (1000, 420))
     pr.close()
     api.post(f"/api/payroll/runs/{run['id']}/approve", {"reviewed_by": "R. Singh, CA"})

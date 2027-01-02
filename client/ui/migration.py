@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import Optional
 
 from PySide6.QtCore import Qt, QTimer
+from PySide6.QtGui import QColor
 from PySide6.QtWidgets import (QAbstractItemView, QCheckBox, QComboBox, QDialog, QDialogButtonBox, QFileDialog,
                                QFrame, QHBoxLayout, QHeaderView, QLabel, QLineEdit, QListWidget, QListWidgetItem,
                                QMessageBox, QProgressBar, QPushButton, QStackedWidget, QTableWidget, QTableWidgetItem,
@@ -18,9 +19,8 @@ from PySide6.QtWidgets import (QAbstractItemView, QCheckBox, QComboBox, QDialog,
 from client.api_client import ApiClient, ApiError
 from client.quickbooks import connection as qb_connection
 from client.ui.common import (GREEN, GREY, LEFT, RED, RIGHT, account_label, date_edit, esc, fill_combo, fmt_date,
-                              fmt_money, fmt_qty, get_date, rich, set_date, show_error, tax_label, to_decimal)
+                              fmt_money, fmt_qty, get_date, rich, set_date, show_error, tax_label, to_decimal, AMBER)
 
-AMBER = "#8a5a00"
 LEVEL = {"error": ("✖", RED, "Must be fixed"), "warning": ("▲", AMBER, "Check this"), "note": ("●", GREY, "Note")}
 KIND_LABELS = {"iif": "Lists (IIF): accounts, customers, suppliers, items", "trial_balance": "Trial Balance",
                "journal": "Journal (history)", "open_invoices": "Open Invoices", "unpaid_bills": "Unpaid Bills Detail",
@@ -459,7 +459,7 @@ class ImportWizard(QDialog):
                 new = combo.currentData() == "new"
                 for it in (code, nm):
                     it.setFlags((it.flags() | Qt.ItemIsEditable) if new else (it.flags() & ~Qt.ItemIsEditable))
-                    it.setForeground(Qt.black if new else Qt.gray)
+                    it.setData(Qt.ForegroundRole, None if new else QColor(GREY))
                 typ.setEnabled(new)
 
             combo.currentIndexChanged.connect(toggle)

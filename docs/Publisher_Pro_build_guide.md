@@ -67,8 +67,8 @@ Built after the Linux Mint version, from the same code. What differs from the pl
 | `scripts/build.ps1`, `fetch_redist.ps1` | Same names; downloads are listed and pinned in `installer/windows/redist.json`, and `-Release` refuses unpinned files |
 | `build/migration.spec`, `requirements-migration.txt` | Not needed: the live QuickBooks connection is part of the desktop app (`client/quickbooks/`), with `pywin32` installed on Windows only |
 
-Data lives in `C:\ProgramData\Publisher Pro` (settings, databases, backups, logs); uninstalling deletes it, after
-a warning. Admin tasks started from the app (forgotten password, network sharing) ask Windows for permission (UAC)
+Data lives in `C:\ProgramData\Publisher Pro` (settings, databases, backups, logs); uninstalling deletes all but the
+backups, after a warning. Admin tasks started from the app (forgotten password, network sharing) ask Windows for permission (UAC)
 instead of the Linux password prompt. `scripts/smoke_test_windows.ps1` installs silently, makes an invoice PDF and a
 backup, reinstalls, resets a password and uninstalls; the workflow runs it on every push.
 
@@ -87,7 +87,7 @@ the Windows plan below:
 
 Design rules: end users never need the terminal (install by double-click, reset a
 forgotten password from the login screen, uninstall from the Mint menu); removing
-the app deletes everything, including company data.
+the app deletes everything, including company data, except the backups.
 
 Progress: stages 1–4 done (0.4.x); stage 6a done (0.5.0: users and roles, audit log,
 automatic backups); stage 6b done (0.6.0: several companies); stage 6c done
@@ -415,7 +415,7 @@ Steps: run all tests on Linux, fix differences, package and test upgrades. Quick
 
 | File | Purpose |
 | --- | --- |
-| `installer/linux/build_deb.sh`, `postinst`, `preinst`, `postrm`, `bin/build-venv` | One universal `.deb` for Mint 21/22 and LMDE 7. It carries the app and every library as wheels for Python 3.10–3.14 and builds its Python environment offline at install time (instead of the PyInstaller programs first planned in `build/linux/*.spec`). Upgrades take a backup and migrate every company; removing it deletes everything |
+| `installer/linux/build_deb.sh`, `postinst`, `preinst`, `postrm`, `bin/build-venv` | One universal `.deb` for Mint 21/22 and LMDE 7. It carries the app and every library as wheels for Python 3.10–3.14 and builds its Python environment offline at install time (instead of the PyInstaller programs first planned in `build/linux/*.spec`). Upgrades take a backup and migrate every company; removing it deletes everything but the backups |
 | `installer/linux/publisher-pro-api.service` | Background service (systemd) |
 | `scripts/build_linux.sh`, `fetch_wheels.sh`, `complete_wheels.py`, `third_party_notices.py` | The build: wheels per Python version (with conditions such as Pillow by version worked out per target), notices, the `.deb` |
 | `.github/workflows/release.yml` (Linux job) | Tests and builds the `.deb` on every push; signs and attaches it to GitHub Releases |

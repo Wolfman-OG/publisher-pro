@@ -3,7 +3,7 @@
 The Windows-only parts (services, permissions, firewall) are replaced by Linux
 stand-ins, so the rest runs for real here: a private PostgreSQL cluster with
 password logins, the app's database account and database, server.conf, the
-database tables, an upgrade with backups, and an uninstall that removes everything.
+database tables, an upgrade with backups, and an uninstall that removes everything but the backups.
 """
 
 from __future__ import annotations
@@ -47,10 +47,15 @@ def test_config_keeps_the_users_changes(tmp_path):
     assert s.data_dir == tmp_path / "data" and s.pg_bin == lay.pg_bin and s.port == 9000
 
 
-def test_uninstall_removes_everything_even_if_a_service_step_fails(tmp_path):
+def test_uninstall_keeps_only_backups_even_if_a_service_step_fails(tmp_path):
     lay = ws.Layout(base=tmp_path / "Publisher Pro", app_dir=tmp_path, pg_bin=tmp_path)
     (lay.base / "data").mkdir(parents=True)
     (lay.base / "data" / "companies.json").write_text("{}")
+    (lay.base / "server.conf").write_text("x")
+    (lay.base / "backups" / "abc").mkdir(parents=True)
+    (lay.base / "backups" / "abc" / "company.ppbackup").write_text("keep me")
+    cache = tmp_path / "Users" / "jane" / "AppData" / "Local" / "PublisherPro"
+    cache.mkdir(parents=True)
     calls = []
 
     def boom(_lay):
@@ -60,8 +65,10 @@ def test_uninstall_removes_everything_even_if_a_service_step_fails(tmp_path):
     system = ws.System(start_db=lambda l: None, stop_db=lambda l: None, install_api=lambda l: None,
                        remove_services=boom, remove_firewall=lambda: calls.append("firewall"))
     with pytest.raises(ws.SetupError):
-        ws.uninstall(lay, system)
-    assert calls == ["services", "firewall"] and not lay.base.exists()
+        ws.uninstall(lay, system, users_dir=tmp_path / "Users")
+    assert calls == ["services", "firewall"] and not cache.exists()
+    assert [p.name for p in lay.base.iterdir()] == ["backups"]
+    assert (lay.base / "backups" / "abc" / "company.ppbackup").read_text() == "keep me"
 
 
 PG_BIN = sorted(glob.glob("/usr/lib/postgresql/*/bin"))
@@ -135,7 +142,7 @@ def test_install_upgrade_and_uninstall_with_a_real_cluster():
         out["same_password"] = ws.read_secrets(lay)["app"] == sec["app"]
         stop(lay)
         ws.uninstall(lay, system)
-        out["base_gone"] = not lay.base.exists()
+        out["only_backups_left"] = [p.name for p in lay.base.iterdir()] == ["backups"]
         print(json.dumps(out))
     '''))
     env = {"PATH": os.environ["PATH"], "HOME": str(work), "PUBLISHER_PRO_LOG_DIR": ""}
@@ -151,5 +158,5 @@ def test_install_upgrade_and_uninstall_with_a_real_cluster():
     assert out["manual_backup"]
     assert out["second"]["cluster_created"] is False and out["second"]["upgraded_from"] == "0.24.0"
     assert len(out["second"]["backups"]) == 1 and "pre-upgrade-0.24.0-to-0.24.1" in out["second"]["backups"][0]
-    assert out["api_installs"] == 2 and out["same_password"] and out["base_gone"]
+    assert out["api_installs"] == 2 and out["same_password"] and out["only_backups_left"]
     shutil.rmtree(work, ignore_errors=True)

@@ -5,7 +5,7 @@
 ;   server\publisher-pro-server.exe install-windows
 ; which sets up the database and the services (server/windows_setup.py). Uninstalling runs
 ;   server\publisher-pro-server.exe uninstall-windows
-; first, which deletes ALL the data (as on Linux Mint), after a warning.
+; first, which deletes all the data except the backups (as on Linux Mint), after a warning.
 
 #ifndef AppVersion
   #define AppVersion "0.0.0"
@@ -72,7 +72,6 @@ Root: HKCU; Subkey: "Software\publisher-pro"; Flags: uninsdeletekey dontcreateke
 
 [UninstallDelete]
 Type: filesandordirs; Name: "{localappdata}\PublisherPro"
-Type: filesandordirs; Name: "{commonappdata}\Publisher Pro"
 Type: filesandordirs; Name: "{app}"
 
 [Code]
@@ -133,10 +132,10 @@ function InitializeUninstall(): Boolean;
 begin
   Result := True;
   if not UninstallSilent then
-    Result := MsgBox('Removing Publisher Pro deletes ALL of its data: every company, its backups, logs and settings.' + #13#10#13#10 +
-                     'To keep your data, first use Company > Backup and Restore > Save a copy in Publisher Pro ' +
-                     'and keep the copy somewhere safe, such as a USB drive.' + #13#10#13#10 +
-                     'Remove Publisher Pro and all its data now?', mbConfirmation, MB_YESNO or MB_DEFBUTTON2) = IDYES;
+    Result := MsgBox('Removing Publisher Pro deletes every company and all its data, logs and settings.' + #13#10#13#10 +
+                     'Your backups are kept in ' + ExpandConstant('{commonappdata}') + '\Publisher Pro\backups.' + #13#10#13#10 +
+                     'For a fresh backup first, use Company > Backup and Restore in Publisher Pro.' + #13#10#13#10 +
+                     'Remove Publisher Pro and its data now?', mbConfirmation, MB_YESNO or MB_DEFBUTTON2) = IDYES;
 end;
 
 procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);

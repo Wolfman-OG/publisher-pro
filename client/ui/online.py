@@ -19,9 +19,8 @@ from PySide6.QtWidgets import (QAbstractItemView, QCheckBox, QComboBox, QDialog,
 
 from client.api_client import ApiClient, ApiError
 from client.ui.common import (GREEN, GREY, RED, RIGHT, Column, ListPanel, can, confirm, date_edit, esc, fmt_date,
-                              fmt_money, get_date, rich, show_error)
+                              fmt_money, get_date, rich, show_error, AMBER)
 
-AMBER = "#8a5a00"
 DOC_WORDS = {"invoice": "invoice", "estimate": "estimate", "statement": "statement", "sales_receipt": "receipt",
              "credit_note": "credit note", "purchase_order": "purchase order", "payslip": "payslip",
              "reminder": "overdue reminder", "test": "test message"}

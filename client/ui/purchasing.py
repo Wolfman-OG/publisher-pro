@@ -54,12 +54,14 @@ from client.ui.common import (
     show_error,
     tax_label,
     to_decimal,
+    AMBER,
+    BLUE,
 )
 from client.ui.lines_editor import short_tax_label
 
 METHODS = [("cheque", "Cheque"), ("bank_transfer", "Bank transfer"), ("cash", "Cash"), ("card", "Card"),
            ("other", "Other")]
-STATUS_COLOURS = {"open": "#1a5fb4", "partial": "#a05a00", "closed": GREEN, "cancelled": GREY, "paid": GREEN,
+STATUS_COLOURS = {"open": BLUE, "partial": AMBER, "closed": GREEN, "cancelled": GREY, "paid": GREEN,
                   "posted": GREEN, "void": RED}
 
 

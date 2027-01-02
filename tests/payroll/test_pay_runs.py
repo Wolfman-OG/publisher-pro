@@ -195,3 +195,18 @@ def test_settings_rates_and_permissions(api, staff):
         assert api.get("/api/reports/run/payroll_register", headers=h).status_code == 403
         keys = [r["key"] for r in api.get("/api/reports", headers=h).json()]
         assert "payroll_register" not in keys
+
+
+def test_payslips_show_the_period_hours_and_no_yearly_pay(api, staff):
+    import io
+
+    import pdfplumber
+
+    run = api.post("/api/payroll/runs", json={"frequency": "monthly", "period_start": "2026-09-01",
+                                              "period_end": "2026-09-30", "pay_date": "2026-09-25"}).json()
+    line = run["lines"][0]
+    assert float(line["worked_hours"]) > 0 and line["standard_hours_shown"]   # salaried, no timesheets
+    pdf = api.get(f"/api/payroll/runs/{run['id']}/payslips.pdf").content
+    with pdfplumber.open(io.BytesIO(pdf)) as doc:
+        text = "\n".join(page.extract_text() or "" for page in doc.pages)
+    assert "Hours this pay period" in text and "Standard hours" in text and "Year to date" not in text

@@ -18,7 +18,7 @@ from PySide6.QtWidgets import (
     QVBoxLayout,
 )
 
-from client.ui.common import rich, Column, ListPanel, date_edit, esc, get_date, parse_datetime
+from client.ui.common import (rich, Column, ListPanel, date_edit, esc, get_date, parse_datetime, GREY, RED)
 
 ENTITIES = [("", "Everything"), ("invoice", "Invoices"), ("payment", "Payments"), ("estimate", "Estimates"),
             ("journal", "Journal entries"), ("customer", "Customers"), ("item", "Items"), ("account", "Accounts"),
@@ -88,7 +88,7 @@ class AuditLogPanel(ListPanel):
         filters.addWidget(self.entity)
         filters.addStretch(1)
         note = QLabel("Entries can't be changed or deleted.")
-        note.setStyleSheet("color: #5f6b68;")
+        note.setStyleSheet(f"color: {GREY};")
         filters.addWidget(note)
         self.layout().insertLayout(1, filters)
         for w in (self.date_from, self.date_to):
@@ -100,7 +100,7 @@ class AuditLogPanel(ListPanel):
             Column("When", when),
             Column("Who", lambda r: r.get("username") or ""),
             Column("Action", lambda r: ACTIONS.get(r["action"], r["action"]),
-                   color=lambda r: "#b3261e" if r["action"] in ("void", "login_failed", "restore") else None),
+                   color=lambda r: RED if r["action"] in ("void", "login_failed", "restore") else None),
             Column("What", lambda r: r["summary"], stretch=True),
         ]
 

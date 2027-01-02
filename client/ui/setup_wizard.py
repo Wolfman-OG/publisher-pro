@@ -23,6 +23,7 @@ from client.ui import ICON_PATH
 from shared import APP_NAME
 from client.ui.widgets import show_password_toggle
 from shared.schemas import check_password_strength, normalise_username
+from client.ui.common import BLUE, GREEN, GREY, RED
 
 log = logging.getLogger(__name__)
 
@@ -59,14 +60,14 @@ class WelcomePage(QWizardPage):
         text.setWordWrap(True)
         self.connect_button = QPushButton("This computer connects to Publisher Pro on another computer…")
         self.connect_button.setFlat(True)
-        self.connect_button.setStyleSheet("color: #1a5fb4; text-align: left;")
+        self.connect_button.setStyleSheet(f"color: {BLUE}; text-align: left;")
         from PySide6.QtWidgets import QCheckBox
 
         self.accept_box = QCheckBox("I have read and accept the licence agreement")
         self.accept_box.toggled.connect(self.completeChanged)
         read = QPushButton("Read the licence agreement…")
         read.setFlat(True)
-        read.setStyleSheet("color: #1a5fb4; text-align: left;")
+        read.setStyleSheet(f"color: {BLUE}; text-align: left;")
         read.clicked.connect(self.read_agreement)
         layout = QVBoxLayout(self)
         layout.addWidget(text)
@@ -164,7 +165,7 @@ class AdminPage(QWizardPage):
         self.confirm.setObjectName("admin_confirm")
         self.show_password = show_password_toggle(self.password, self.confirm)
         hint = QLabel("At least 8 characters, with a letter and a number.")
-        hint.setStyleSheet("color: #5f6b68;")
+        hint.setStyleSheet(f"color: {GREY};")
         # Live feedback: says exactly what is wrong while typing.
         self.status = QLabel()
         self.status.setObjectName("password_status")
@@ -225,10 +226,10 @@ class AdminPage(QWizardPage):
         problem = self.problem()
         if problem:
             self.status.setText(problem)
-            self.status.setStyleSheet("color: #b3261e;")
+            self.status.setStyleSheet(f"color: {RED};")
         else:
             self.status.setText("\u2713 Everything is OK. Click Create company.")
-            self.status.setStyleSheet("color: #1f6f5c;")
+            self.status.setStyleSheet(f"color: {GREEN};")
 
     def validatePage(self) -> bool:
         problem = self.problem()

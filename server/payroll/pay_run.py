@@ -91,6 +91,20 @@ def _totals(run: PayRun) -> None:
     run.total_employer = sum((l.employer_total for l in run.lines), ZERO)
 
 
+def hours_worked(db: Session, run: PayRun, line: PayRunLine) -> tuple[Decimal, Decimal, bool]:
+    """(normal hours, overtime hours, whether they're the standard hours) to show for a payslip.
+
+    Hourly staff: the hours they're paid for. Salaried staff: their timesheets for the period if they
+    filled any in, otherwise the standard hours for the period (their pay doesn't depend on it)."""
+    recorded, _, entries = hours_for(db, line.employee_id, run.period_start, run.period_end)
+    if line.employee.pay_type == "hourly":
+        standard = entries == 0 and line.hours == emp_svc.standard_hours(line.employee)
+        return line.hours, line.overtime_hours, standard
+    if entries:
+        return recorded, line.overtime_hours, False
+    return emp_svc.standard_hours(line.employee), line.overtime_hours, True
+
+
 def _new_line(db: Session, run: PayRun, emp: Employee) -> PayRunLine:
     hours, ot, entries = hours_for(db, emp.id, run.period_start, run.period_end)
     if emp.pay_type == "hourly" and entries == 0:

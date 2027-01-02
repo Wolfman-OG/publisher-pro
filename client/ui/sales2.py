@@ -55,12 +55,14 @@ from client.ui.common import (
     set_date,
     show_error,
     to_decimal,
+    AMBER,
+    BLUE,
 )
 from client.ui.lines_editor import LinesEditor
 
 METHODS = [("cash", "Cash"), ("cheque", "Cheque"), ("bank_transfer", "Bank transfer"), ("card", "Card"),
            ("other", "Other")]
-STATUS_COLOURS = {"open": "#1a5fb4", "partial": "#a05a00", "closed": GREEN, "cancelled": GREY,
+STATUS_COLOURS = {"open": BLUE, "partial": AMBER, "closed": GREEN, "cancelled": GREY,
                   "posted": GREEN, "void": RED, "active": GREEN}
 FREQUENCIES = [("weekly", "Every week"), ("monthly", "Every month"), ("quarterly", "Every 3 months"),
                ("yearly", "Every year")]
@@ -581,7 +583,7 @@ class CreditNoteDialog(SalesDocDialog):
         self.restock = QCheckBox("Items were returned: put them back in stock")
         self.restock.setChecked(True)
         form.addRow("", self.restock)
-        form.addRow("", QLabel("<span style='color:#5f6b68'>Use a credit note for returns, discounts or "
+        form.addRow("", QLabel(f"<span style='color:{GREY}'>Use a credit note for returns, discounts or "
                                "corrections. Any credit not used stays on the customer's account.</span>"))
 
     def customer_changed(self, customer_id):
@@ -988,7 +990,7 @@ class PriceLevelDialog(QDialog):
         form = QFormLayout()
         form.addRow("Name *", self.name)
         form.addRow("Change every price by", self.percent)
-        form.addRow("", QLabel("<span style='color:#5f6b68'>Use a minus for a discount, for example -10 for "
+        form.addRow("", QLabel(f"<span style='color:{GREY}'>Use a minus for a discount, for example -10 for "
                                "10% off. A special price below replaces the percentage for that item.</span>"))
         form.addRow("", self.active)
         box = QDialogButtonBox(QDialogButtonBox.Save | QDialogButtonBox.Cancel)
@@ -1084,7 +1086,7 @@ class RecurringDialog(SalesDocDialog):
         row.addStretch(1)
         form.insertRow(0, "Name *", self.name)
         form.addRow("How often", row)
-        form.addRow("", QLabel("<span style='color:#5f6b68'>The date above is when the next invoice is posted. "
+        form.addRow("", QLabel(f"<span style='color:{GREY}'>The date above is when the next invoice is posted. "
                                "The service posts each invoice by itself on its date, even if nobody is "
                                "logged in.</span>"))
 

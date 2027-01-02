@@ -1,4 +1,4 @@
-"""Payslips: one page per employee, with the year-to-date figures."""
+"""Payslips: one page per employee, for one pay period: hours worked, earnings, deductions, net pay."""
 
 from __future__ import annotations
 
@@ -20,10 +20,11 @@ def _m(v) -> str:
     return f"{Decimal(v):,.2f}"
 
 
-def payslips_pdf(db, run, lines, ytd: dict) -> bytes:
+def payslips_pdf(db, run, lines) -> bytes:
     from server.countries import pack_for
     from server.countries.profile import of
     from server.forms.templates import form_settings
+    from server.payroll.pay_run import hours_worked
 
     company = db.query(Company).order_by(Company.id).first()
     pack, country = pack_for(db), of(db)
@@ -87,17 +88,17 @@ def payslips_pdf(db, run, lines, ytd: dict) -> bytes:
                                  ("FONTNAME", (0, 0), (-1, -1), "Helvetica-Bold"), ("FONTSIZE", (0, 0), (-1, -1), 13),
                                  ("ALIGN", (1, 0), (1, 0), "RIGHT"), ("TOPPADDING", (0, 0), (-1, -1), 7),
                                  ("BOTTOMPADDING", (0, 0), (-1, -1), 7)]))
-        y = ytd.get(e.id, {})
-        ykeys = pack.EMPLOYEE_KEYS
-        ytd_rows = [["Year to date", "Gross", *[pack.SHORT[k] for k in ykeys], "Net"],
-                    ["", _m(y.get("gross", 0)), *[_m(y.get(k, 0)) for k in ykeys], _m(y.get("net", 0))]]
-        yt = Table(ytd_rows, colWidths=[1.1 * inch] + [5.9 * inch / (len(ykeys) + 2)] * (len(ykeys) + 2))
-        yt.setStyle(TableStyle([("FONTSIZE", (0, 0), (-1, -1), 8.5), ("ALIGN", (1, 0), (-1, -1), "RIGHT"),
-                                ("FONTNAME", (0, 0), (-1, 0), "Helvetica-Bold"),
-                                ("LINEBELOW", (0, 0), (-1, 0), 0.5, colors.HexColor("#999999"))]))
+        normal, extra, standard = hours_worked(db, run, l)
+        rows = [["Hours this pay period", "Normal", "Overtime", "Total"],
+                ["Standard hours" if standard else "Hours worked", f"{normal:,.2f}", f"{extra:,.2f}",
+                 f"{normal + extra:,.2f}"]]
+        hours = Table(rows, colWidths=[3.4 * inch, 1.2 * inch, 1.2 * inch, 1.2 * inch])
+        hours.setStyle(TableStyle([("FONTSIZE", (0, 0), (-1, -1), 9), ("ALIGN", (1, 0), (-1, -1), "RIGHT"),
+                                   ("FONTNAME", (0, 0), (-1, 0), "Helvetica-Bold"),
+                                   ("LINEBELOW", (0, 0), (-1, 0), 0.5, colors.HexColor("#999999"))]))
         er = ", ".join(f"{x['name']} {_m(x['amount'])}" for x in l.employer if Decimal(x["amount"]))
         bank = f"Paid to {escape(e.bank_name)} account ending {escape(e.bank_account[-4:])}." if e.bank_name and e.bank_account else ""
-        story += [head, Spacer(1, 10), info, Spacer(1, 12), pair, Spacer(1, 12), net, Spacer(1, 14), yt, Spacer(1, 12),
+        story += [head, Spacer(1, 10), info, Spacer(1, 10), hours, Spacer(1, 12), pair, Spacer(1, 12), net, Spacer(1, 12),
                   Paragraph(f"Your employer also paid on your behalf: {escape(er)}." if er else "", small),
                   Paragraph(bank, small),
                   Paragraph(f"Statutory income {_m(l.statutory_income)}. {escape(pack.THRESHOLD_NOTE)}", small)]

@@ -22,7 +22,7 @@ from PySide6.QtWidgets import (
 )
 
 from client.api_client import ApiError
-from client.ui.common import GREY, RIGHT, Column, ListPanel, parse_datetime, show_error
+from client.ui.common import (GREY, RIGHT, Column, ListPanel, parse_datetime, show_error, GREEN, RED)
 
 KINDS = {"manual": "Made by you", "scheduled": "Automatic", "before-restore": "Safety copy before a restore",
          "uploaded": "Copied in from a file", "pre-upgrade": "Before an app upgrade"}
@@ -85,13 +85,13 @@ class BackupPanel(ListPanel):
             self.schedule_label = QLabel()
             self.layout().insertWidget(1, self.schedule_label)
         if not s["enabled"]:
-            text = "<span style='color:#b3261e'>Automatic backups are off.</span>"
+            text = f"<span style='color:{RED}'>Automatic backups are off.</span>"
         else:
             nxt = parse_datetime(s["next_run"]).astimezone().strftime("%d %b %Y at %H:%M") if s["next_run"] else ""
             text = f"Automatic backup every day at {s['time']}, keeping the last {s['keep']}. Next: {nxt}."
             if s.get("last_result"):
                 ok = s["last_result"].startswith("OK")
-                text += (f" &nbsp; Last: <span style='color:{'#1f6f5c' if ok else '#b3261e'}'>"
+                text += (f" &nbsp; Last: <span style='color:{GREEN if ok else RED}'>"
                          f"{'succeeded' if ok else s['last_result']}</span>")
         self.schedule_label.setText(text)
 
@@ -187,7 +187,7 @@ class ScheduleDialog(QDialog):
         form.addRow("Keep the last", self.keep)
         note = QLabel("If the computer is off at that time, the backup is made when it's next on.\n"
                       "Backups you make yourself are never deleted automatically.")
-        note.setStyleSheet("color: #5f6b68;")
+        note.setStyleSheet(f"color: {GREY};")
         form.addRow(note)
         buttons = QDialogButtonBox(QDialogButtonBox.Save | QDialogButtonBox.Cancel)
         buttons.accepted.connect(self.save)

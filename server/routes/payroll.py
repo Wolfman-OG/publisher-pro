@@ -14,7 +14,6 @@ from sqlalchemy.orm import Session as DbSession
 
 from server.auth import current_user, get_db
 from server.countries import pack_for
-from server.payroll.returns import employee_year
 from server.payroll.returns import monthly as s01
 from server.models import Employee, PayrollRate, PayRun, PayRunLine, StatutoryPayment, TimesheetEntry, User
 from server.payroll import employees as emp_svc
@@ -179,7 +178,8 @@ def remove_timesheet(tid: int, db: DbSession = Depends(get_db), user: User = Dep
 
 # -- pay runs -----------------------------------------------------------------------------------------
 
-def _line(l: PayRunLine, keys: tuple = ("paye", "nis", "nht", "education_tax")) -> dict:
+def _line(l: PayRunLine, keys: tuple = ("paye", "nis", "nht", "education_tax"),
+          worked: Optional[tuple] = None) -> dict:
     by: dict = {}
     for d in l.deductions:
         if d["key"] != "other":
@@ -193,7 +193,9 @@ def _line(l: PayRunLine, keys: tuple = ("paye", "nis", "nht", "education_tax")) 
                   "education_tax": by.get("education_tax", 0), "paye": by.get("paye", 0),
                   "other": l.total_deductions - sum(statutory.values()),
                   "total_deductions": l.total_deductions, "net": l.net, "employer_total": l.employer_total,
-                  "warnings": l.warnings})
+                  "warnings": l.warnings,
+                  **({"worked_hours": worked[0], "worked_overtime": worked[1], "standard_hours_shown": worked[2]}
+                     if worked else {})})
 
 
 def _run(r: PayRun, lines: bool = True, keys: Optional[tuple] = None) -> dict:
@@ -207,8 +209,9 @@ def _run(r: PayRun, lines: bool = True, keys: Optional[tuple] = None) -> dict:
     if lines:
         from sqlalchemy.orm import object_session
 
-        keys = keys or tuple(pack_for(object_session(r)).EMPLOYEE_KEYS)
-        out["lines"] = [_line(l, keys) for l in r.lines]
+        db = object_session(r)
+        keys = keys or tuple(pack_for(db).EMPLOYEE_KEYS)
+        out["lines"] = [_line(l, keys, run_svc.hours_worked(db, r, l)) for l in r.lines]
         out["keys"] = list(keys)
     return out
 
@@ -314,10 +317,7 @@ def payslips(rid: int, employee_id: Optional[int] = None, db: DbSession = Depend
     lines = [l for l in r.lines if employee_id is None or l.employee_id == employee_id]
     if not lines:
         raise BusinessError("No payslips to print")
-    ytd = {}
-    for t in employee_year(db, r.pay_date.year):
-        ytd[t["employee_id"]] = t
-    return Response(payslips_pdf(db, r, lines, ytd), media_type="application/pdf",
+    return Response(payslips_pdf(db, r, lines), media_type="application/pdf",
                     headers={"Content-Disposition": f'inline; filename="Payslips {r.number}.pdf"'})
 
 

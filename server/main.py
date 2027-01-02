@@ -331,7 +331,7 @@ def _cmd_windows(args) -> int:
     if args.command == "install-windows":
         (lay.base / "logs").mkdir(parents=True, exist_ok=True)
         log_file = lay.base / "logs" / "setup.log"
-    else:   # the data folder is about to be deleted: log to the temporary folder
+    else:   # the data folder is about to be cleared: log to the temporary folder
         log_file = Path(tempfile.gettempdir()) / "publisher-pro-uninstall.log"
     logging.basicConfig(filename=str(log_file), level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     try:
@@ -340,8 +340,9 @@ def _cmd_windows(args) -> int:
             print(f"{APP_NAME} {__version__} is set up." + (f" Upgraded from {done['upgraded_from']}."
                                                           if done.get("upgraded_from") else ""))
         else:
-            ws.uninstall(lay, ws.WINDOWS)
-            print(f"{APP_NAME} and all its data have been removed.")
+            drive = os.environ.get("SystemDrive")
+            ws.uninstall(lay, ws.WINDOWS, users_dir=Path(drive + "\\Users") if drive else None)
+            print(f"{APP_NAME} and its data have been removed. Backups were kept.")
         return 0
     except ws.SetupError as exc:
         logging.getLogger("server").error("%s failed: %s", args.command, exc)

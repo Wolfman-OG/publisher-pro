@@ -12,7 +12,7 @@ from PySide6.QtWidgets import (QAbstractItemView, QComboBox, QDialog, QFileDialo
                                QTableWidgetItem, QVBoxLayout, QWidget, QGridLayout, QGroupBox)
 
 from client.api_client import ApiClient, ApiError
-from client.ui.common import GREEN, GREY, RED, show_error
+from client.ui.common import (GREEN, GREY, RED, show_error, AMBER)
 
 KINDS = [("customer", "Customers"), ("vendor", "Suppliers"), ("item", "Items")]
 
@@ -132,7 +132,7 @@ class ImportDialog(QDialog):
         self.table.setColumnCount(len(keys) + 2)
         self.table.setHorizontalHeaderLabels(["Row", "Status"] + [labels[k] for k in keys])
         self.table.setRowCount(len(p["rows"]))
-        colours = {"new": GREEN, "exists": "#a05a00", "error": RED}
+        colours = {"new": GREEN, "exists": AMBER, "error": RED}
         words = {"new": "New", "exists": "Already in the app", "error": "Problem"}
         for r, row in enumerate(p["rows"]):
             vals = row["values"]

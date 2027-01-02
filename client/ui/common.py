@@ -28,13 +28,16 @@ from PySide6.QtWidgets import (
 )
 
 from client.api_client import ApiClient, ApiError
+from client.ui import appearance
 
 RIGHT = Qt.AlignRight | Qt.AlignVCenter
 LEFT = Qt.AlignLeft | Qt.AlignVCenter
 CENTER = Qt.AlignCenter
-RED = "#b3261e"
-GREEN = "#1f6f5c"
-GREY = "#5f6b68"
+# Picked to suit the theme in use when the app starts (see appearance.py).
+_COLOURS = appearance.colours()
+RED, GREEN, GREY = _COLOURS["RED"], _COLOURS["GREEN"], _COLOURS["GREY"]
+BLUE, AMBER = _COLOURS["BLUE"], _COLOURS["AMBER"]
+AMBER_BG, SECTION_BG_COLOUR, TOTAL_BG_COLOUR = _COLOURS["AMBER_BG"], _COLOURS["SECTION_BG"], _COLOURS["TOTAL_BG"]
 
 
 # -- money -----------------------------------------------------------------

@@ -1,7 +1,8 @@
 #!/bin/sh
-# Removing the app deletes EVERYTHING it created, including the company data:
-# the database and its account, backups, logs, settings, the Python
+# Removing the app deletes everything it created, including the company files
+# and data: the databases and their account, logs, settings, the Python
 # environment, each user's app settings and cache, and the service account.
+# Only the backups in /var/backups/publisher-pro are kept.
 # This runs the same way whether the app is removed from the Mint menu
 # (right-click > Uninstall), the Software Manager, Synaptic or apt.
 #
@@ -62,7 +63,6 @@ delete_files() {
     rm -rf /opt/publisher-pro \
            /var/lib/publisher-pro \
            /var/log/publisher-pro \
-           /var/backups/publisher-pro \
            /etc/publisher-pro
     # Each person's app settings, logs and print cache.
     for home in /root /home/*; do
@@ -71,7 +71,20 @@ delete_files() {
                "$home/.local/state/publisher-pro" \
                "$home/.cache/publisher-pro"
     done
-    say "Deleted backups, logs, settings and app files."
+    say "Deleted logs, settings and app files."
+}
+
+keep_backups() {
+    backups=/var/backups/publisher-pro
+    [ -d "$backups" ] || return 0
+    if [ -z "$(find "$backups" -type f -print -quit)" ]; then
+        rm -rf "$backups"
+        return 0
+    fi
+    # The service account is about to go: hand the files to the administrator, so
+    # no later account inherits them. Installing again takes them back.
+    chown -R root:root "$backups" 2>/dev/null || true
+    say "Your backups were kept in $backups (open them with sudo)."
 }
 
 delete_account() {
@@ -96,6 +109,7 @@ case "$1" in
         close_firewall
         delete_database
         delete_files
+        keep_backups
         delete_account
         [ -d /run/systemd/system ] && systemctl daemon-reload >/dev/null 2>&1 || true
         if command -v update-desktop-database >/dev/null 2>&1; then

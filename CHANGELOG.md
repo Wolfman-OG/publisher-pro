@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- New: **File > Preferences…** for the theme (light, dark or the computer's), text size, list spacing, row shading, grid lines and opening maximised.
+- Payslips and the pay run show the hours worked in the pay period.
+- Payslips no longer show year-to-date pay.
+- Uninstalling removes all company files and data but keeps the backups.
+
 ## 0.25.0 (December 30, 2026)
 
 Add-on access (API keys, webhooks, developer guide) and industry setups.

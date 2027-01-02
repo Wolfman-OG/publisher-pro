@@ -73,6 +73,8 @@ To redo a posted run, click **Void…** and give a reason, then make a new run. 
 
 ![A payslip](payslip_pdf)
 
+Each payslip covers one pay period only. It shows the hours for that period, the earnings, the deductions and the net pay. For hourly staff these are the hours they're paid for. For salaried staff they're the hours on their timesheets, or, if none were entered, the **standard hours** for the period (their pay is the same either way). For a whole year's figures, use the employee year totals report.
+
 **Payroll > Pay Runs** lists every run and its status.
 
 ![The pay run list](pay_runs_list)

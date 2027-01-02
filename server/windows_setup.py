@@ -20,7 +20,7 @@ install:
 
 uninstall (removing the app deletes everything, as on Linux):
  the services stopped and removed, the firewall rule removed, and the whole
- ProgramData\\Publisher Pro folder (databases, backups, logs, settings) deleted.
+ ProgramData\\Publisher Pro folder (databases, logs, settings) deleted; backups are kept.
 
 The Windows-only steps (services, permissions, firewall) go through `system`, so
 everything else is tested on Linux with Linux's PostgreSQL programs.
@@ -382,18 +382,47 @@ def install(lay: Layout, system: System, new_version: str) -> dict:
     return done
 
 
-def uninstall(lay: Layout, system: System) -> None:
-    """Remove everything: services, firewall rule, and every file in ProgramData\\Publisher Pro."""
+def uninstall(lay: Layout, system: System, users_dir: Optional[Path] = None) -> None:
+    """Remove the services, the firewall rule, the company data, logs and settings. Backups are kept.
+
+    users_dir (C:\\Users) also removes each person's client logs and print cache."""
     try:
         system.remove_services(lay)
     finally:
         system.remove_firewall()
-        if lay.base.exists():
-            for _ in range(10):    # the database service may take a moment to let go of its files
-                shutil.rmtree(lay.base, ignore_errors=True)
-                if not lay.base.exists():
-                    break
-                time.sleep(1)
+        for _ in range(10):    # the database service may take a moment to let go of its files
+            if _remove_all_but_backups(lay.base):
+                break
+            time.sleep(1)
+        if users_dir and users_dir.is_dir():
+            for person in users_dir.iterdir():
+                shutil.rmtree(person / "AppData" / "Local" / "PublisherPro", ignore_errors=True)
+
+
+def _remove_all_but_backups(base: Path) -> bool:
+    """True once nothing but backups is left (and the folder itself is gone if there are none)."""
+    if not base.exists():
+        return True
+    backups = base / "backups"
+    keep = backups.is_dir() and any(p.is_file() for p in backups.rglob("*"))
+    left = False
+    for item in list(base.iterdir()):
+        if keep and item == backups:
+            continue
+        if item.is_dir() and not item.is_symlink():
+            shutil.rmtree(item, ignore_errors=True)
+        else:
+            try:
+                item.unlink()
+            except OSError:
+                pass
+        left = left or item.exists()
+    if not keep and not left:
+        try:
+            base.rmdir()
+        except OSError:
+            return False
+    return not left
 
 
 def layout_from_args(base: Optional[str], app_dir: Optional[str]) -> Layout:

@@ -36,11 +36,12 @@ from client.ui.common import (
     get_date,
     set_date,
     show_error,
+    BLUE,
 )
 from client.ui.lines_editor import LinesEditor
 from client.ui.printing import open_pdf
 
-STATUS_COLOURS = {"draft": GREY, "sent": "#1a5fb4", "accepted": GREEN, "declined": RED, "converted": GREEN}
+STATUS_COLOURS = {"draft": GREY, "sent": BLUE, "accepted": GREEN, "declined": RED, "converted": GREEN}
 
 
 class EstimateDialog(QDialog):

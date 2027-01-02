@@ -256,7 +256,6 @@ def compose(db: Session, doc_type: str, doc_id: int, **opts) -> dict:
         v.update(name=d.vendor.contact_name or d.vendor.name, number=d.number, total=money_text(d.total))
         pdf, filename = purchase_order_pdf(db, d), f"Purchase order {d.number}.pdf"
     elif doc_type == "payslip":
-        from server.countries.jm.returns import employee_year
         from server.forms.payslip_pdf import payslips_pdf
         from server.models import PayRunLine
 
@@ -264,11 +263,10 @@ def compose(db: Session, doc_type: str, doc_id: int, **opts) -> dict:
         if line is None:
             raise BusinessError("Payslip not found", status_code=404)
         run = line.run
-        ytd = {t["employee_id"]: t for t in employee_year(db, run.pay_date.year)}
         to, number = line.employee.email, run.number
         v.update(name=line.employee.name, period=f"{run.period_start:%d %b} to {run.period_end:%d %b %Y}",
                  total=money_text(line.net))
-        pdf, filename = payslips_pdf(db, run, [line], ytd), f"Payslip {run.number} {line.employee.name}.pdf"
+        pdf, filename = payslips_pdf(db, run, [line]), f"Payslip {run.number} {line.employee.name}.pdf"
     return {"doc_type": doc_type, "doc_id": doc_id, "doc_number": number, "to": to or "",
             "subject": fill(t["subject"], v), "body": fill(t["body"], v), "attachment": filename, "_pdf": pdf}
 

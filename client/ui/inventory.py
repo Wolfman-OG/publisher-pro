@@ -286,7 +286,7 @@ class AdjustmentDialog(QDialog):
             row.addWidget(self.warehouse)
         form.addRow("Date", row)
         form.addRow("Memo", self.memo)
-        form.addRow("", QLabel("<span style='color:#5f6b68'>Type what you counted, or the change (−3 for 3 damaged)."
+        form.addRow("", QLabel(f"<span style='color:{GREY}'>Type what you counted, or the change (−3 for 3 damaged)."
                                " For opening stock choose Owner's Capital as the other account and enter each "
                                "item's cost.</span>"))
         save = QPushButton("Save adjustment")

@@ -24,7 +24,7 @@ from PySide6.QtWidgets import (
 
 from client.api_client import ApiClient, ApiError
 from client.ui import ICON_PATH
-from client.ui.common import can
+from client.ui.common import (can, AMBER, GREEN, RED)
 from client.ui.country import profile as country_profile
 from client.ui.country import w as _w
 from client.ui.widgets import show_password_toggle
@@ -154,7 +154,7 @@ class MainWindow(QMainWindow):
         self.statusBar().addWidget(QLabel(f"Logged in as {user.get('full_name', '')} "
                                           f"({user.get('username', '')}, {role})"))
         self.reorder_label = QLabel()
-        self.reorder_label.setStyleSheet("color: #b3261e;")
+        self.reorder_label.setStyleSheet(f"color: {RED};")
         self.reorder_label.linkActivated.connect(lambda *_: self.reorder_list())
         self.statusBar().addPermanentWidget(self.reorder_label)
         self.update_label = QLabel()
@@ -165,7 +165,7 @@ class MainWindow(QMainWindow):
         from client.ui.extras import banner_text, copy_status
 
         self.copy_label = QLabel()
-        self.copy_label.setStyleSheet("color: #8a5a00; font-weight: bold;")
+        self.copy_label.setStyleSheet(f"color: {AMBER}; font-weight: bold;")
         self.statusBar().addWidget(self.copy_label)
         self.copy_label.setText(banner_text(copy_status(self.api)))
         self.check_reorder()
@@ -253,6 +253,7 @@ class MainWindow(QMainWindow):
             ("&Import Lists…", self.import_lists, "lists.edit"),
             ("Import from &QuickBooks Desktop…", self.import_quickbooks, "settings.manage"),
             None,
+            ("Pre&ferences…", self.open_preferences),
             ("Change &password…", lambda: ChangePasswordDialog(self.api, self).exec()),
             ("&Log out", self.log_out),
             None,
@@ -665,7 +666,7 @@ class MainWindow(QMainWindow):
             low = self.api.get("/api/inventory/reorder")
         except Exception:  # noqa: BLE001 - the alert is a nicety, never a blocker
             low = []
-        self.reorder_label.setText(f"<a href='#' style='color:#b3261e'>{len(low)} item(s) need reordering</a>"
+        self.reorder_label.setText(f"<a href='#' style='color:{RED}'>{len(low)} item(s) need reordering</a>"
                                    if low else "")
 
     def adjust_stock(self) -> None:
@@ -810,12 +811,12 @@ class MainWindow(QMainWindow):
         try:
             self.api.health()
             self.server_label.setText("Server: connected")
-            self.server_label.setStyleSheet("color: #1f6f5c;")
+            self.server_label.setStyleSheet(f"color: {GREEN};")
             if hasattr(self, "reorder_label"):
                 self.check_reorder()
         except ApiError as exc:
             self.server_label.setText("Server: not reachable")
-            self.server_label.setStyleSheet("color: #b3261e;")
+            self.server_label.setStyleSheet(f"color: {RED};")
             self.server_label.setToolTip(exc.message)
 
     def transfer_stock(self) -> None:
@@ -930,6 +931,11 @@ class MainWindow(QMainWindow):
         from client.ui.updates import save_diagnostics_dialog
 
         save_diagnostics_dialog(self.api, self)
+
+    def open_preferences(self):
+        from client.ui.preferences import PreferencesDialog
+
+        PreferencesDialog(self).exec()
 
     def log_out(self) -> None:
         self.api.logout()

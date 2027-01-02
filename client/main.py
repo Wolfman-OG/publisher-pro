@@ -124,7 +124,12 @@ class AppController:
         self.window = MainWindow(self.api)
         self.window.logged_out.connect(self._after_logout)
         self.window.closed.connect(self.app.quit)
-        self.window.show()
+        from client.ui import appearance
+
+        if appearance.load().maximised:
+            self.window.showMaximized()
+        else:
+            self.window.show()
         return True
 
     def _after_logout(self) -> None:
@@ -190,6 +195,10 @@ def main() -> int:
     app.setWindowIcon(QIcon(str(ICON_PATH)))
     # Windows come and go (setup, login, main window); quit only when asked.
     app.setQuitOnLastWindowClosed(False)
+    # Theme and text size (File > Preferences), before any screen picks its colours.
+    from client.ui import appearance
+
+    appearance.apply(app)
 
     from client.ui.network import saved_server
 

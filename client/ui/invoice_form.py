@@ -35,10 +35,11 @@ from client.ui.common import (
     get_date,
     set_date,
     show_error,
+    BLUE,
 )
 from client.ui.lines_editor import LinesEditor
 
-STATUS_COLOURS = {"open": "#1a5fb4", "paid": GREEN, "void": RED}
+STATUS_COLOURS = {"open": BLUE, "paid": GREEN, "void": RED}
 
 
 class InvoiceDialog(QDialog):
