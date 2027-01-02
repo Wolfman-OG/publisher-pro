@@ -26,7 +26,8 @@ cd "$ROOT"
 
 echo "== Build tools and PostgreSQL $PG_MAJOR"
 apt-get update -q
-apt-get install -y -q curl ca-certificates patchelf dpkg-dev python3 python3-venv postgresql-common
+apt-get install -y -q curl ca-certificates patchelf dpkg-dev python3 python3-venv postgresql-common \
+    libegl1 libgl1 libfontconfig1 libdbus-1-3 libglib2.0-0 libxkbcommon0
 echo "create_main_cluster = false" >> /etc/postgresql-common/createcluster.conf
 /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
 apt-get install -y -q "postgresql-$PG_MAJOR" "postgresql-client-$PG_MAJOR"
