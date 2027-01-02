@@ -80,10 +80,10 @@ Before each release, on a spare Mint computer or virtual machine:
 
 ## Releasing
 
-The GitHub workflow is at **`.github/workflows/release.yml`** (the same place in every project). Its `linux` job runs on
-every push: it installs Python 3.10 (the oldest supported), runs the tests and builds the .deb, kept with the run as
+Linux has its own workflow, **`.github/workflows/linux.yml`**. It runs on every push to `main` and every pull
+request: it installs Python 3.10 (the oldest supported), runs the tests and builds the .deb, kept with the run as
 `publisher-pro-linux`. When you tag a version (`git tag v0.25.0 && git push --tags`) or publish a GitHub Release, the
-`release` job signs `SHA256SUMS` with the `RELEASE_SIGNING_KEY` secret and attaches the .deb, so the app's
+`release` job in **`release.yml`** signs `SHA256SUMS` with the `RELEASE_SIGNING_KEY` secret and attaches the .deb, so the app's
 **Help > Check for Updates** offers it.
 
 Before the first public release: run `python3 scripts/setup_keys.py --drop-pilot` once on your own computer and add

@@ -123,9 +123,11 @@ release builds (tags) refuse unpinned downloads.
 
 ## Releasing on GitHub
 
-The workflow is `.github/workflows/release.yml`. It runs the tests and builds the
-`.deb` and the Windows `setup.exe` on every push. When you publish a release, it
-attaches both, signed with your release key.
+Each system has its own workflow: `.github/workflows/linux.yml` runs the tests and
+builds the `.deb`, and `.github/workflows/windows.yml` builds and tries out the
+Windows `setup.exe`. Both run on every push to `main` and every pull request. When
+you publish a release, `.github/workflows/release.yml` runs both and attaches the
+installers, signed with your release key.
 
 **Once, before the first public release:** make your own signing keys:
 

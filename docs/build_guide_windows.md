@@ -92,14 +92,14 @@ minutes and keeps the setup logs with the run (`windows-logs`). By hand, also: o
 
 ## Releasing
 
-The GitHub workflow is at **`.github/workflows/release.yml`** (the same place in every project). Its jobs:
+Windows has its own workflow, **`.github/workflows/windows.yml`**. **`release.yml`** runs it and `linux.yml` when you
+publish, then attaches both installers. The jobs:
 
 | Job | Runs on | What it does |
 | --- | --- | --- |
 | `windows` | windows-2022 | Builds setup.exe (release mode on tags), runs the smoke test, keeps it as `publisher-pro-windows`; logs are kept if it fails |
 | `windows-tests` | windows-2022 | The tests against the runner's PostgreSQL; for information only, it doesn't block a release |
-| `linux` | ubuntu | Tests and builds the .deb |
-| `release` | ubuntu | On a tag or published release: signs the .deb and setup.exe together (`SHA256SUMS`, `SHA256SUMS.sig`) and attaches them |
+| `release` (in `release.yml`) | ubuntu | On a tag or published release: signs the .deb and setup.exe together (`SHA256SUMS`, `SHA256SUMS.sig`) and attaches them |
 
 ## To check on Windows
 

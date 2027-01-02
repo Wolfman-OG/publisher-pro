@@ -13,7 +13,7 @@ system's version is built, packaged, tested and released is in its own guide:
 | Windows | `docs/build_guide_windows.md` | Built (0.24.0); to be tried on a real Windows PC |
 | macOS | `docs/build_guide_macos.md` | Planned, not built: needs a Mac and an Apple Developer account to test |
 
-All three share one GitHub workflow at `.github/workflows/release.yml`.
+Each system has its own GitHub workflow in `.github/workflows/`; `release.yml` publishes them together.
 
 ## How to build
 
@@ -42,16 +42,13 @@ The result is `dist\setup.exe`. PostgreSQL and other bundled files are downloade
 
 ## Release workflow
 
-Each project keeps one GitHub Actions workflow at `.github/workflows/release.yml`,
-laid out the same way as PyCode's repo:
+The GitHub Actions workflows are in `.github/workflows/`, one per system:
 
-- every push to `main` and every pull request runs the tests and builds the installers;
-- publishing a release on GitHub (Releases > Draft a new release > Create new tag on
-  publish) or pushing a `v*` tag attaches the installers to that release;
-- one job per platform: `linux` (tests, `.deb`) and `windows` (PyInstaller programs, `setup.exe`, a silent
-  install/uninstall smoke test) in the same file, plus an informational `windows-tests` job; the `release` job
-  waits for both, signs everything with the `RELEASE_SIGNING_KEY` secret and attaches it (a macOS job would be
-  added to the same file).
+- `linux.yml` (tests, `.deb`) and `windows.yml` (PyInstaller programs, `setup.exe`, a silent install/uninstall
+  smoke test, plus an informational `windows-tests` job) run on every push to `main` and every pull request;
+- `release.yml` runs when a release is published on GitHub (Releases > Draft a new release > Create new tag on
+  publish) or a `v*` tag is pushed: it runs both builds, waits for them, signs everything with the
+  `RELEASE_SIGNING_KEY` secret and attaches it (a macOS build would be a `macos.yml` called the same way).
 
 ## Windows track (0.24.0)
 
@@ -125,7 +122,7 @@ publisher_pro/
 | `installer/init_db.ps1` | Creates or upgrades the database |
 | `installer/api-service.xml` | Runs the API as a Windows service (using WinSW) |
 | `alembic.ini` | Database upgrade settings |
-| `.github/workflows/release.yml` | Automatic build on GitHub; attaches installers to GitHub Releases. **Every project keeps its release workflow at this path** (same structure as PyCode's repo), with one job per platform |
+| `.github/workflows/` | Automatic builds on GitHub: `linux.yml`, `windows.yml`, and `release.yml`, which runs both and attaches the installers to GitHub Releases |
 | `.gitignore`, `README.md` | Repository basics |
 
 ## Stages 1–4: working model
@@ -418,7 +415,7 @@ Steps: run all tests on Linux, fix differences, package and test upgrades. Quick
 | `installer/linux/build_deb.sh`, `postinst`, `preinst`, `postrm`, `bin/build-venv` | One universal `.deb` for Mint 21/22 and LMDE 7. It carries the app and every library as wheels for Python 3.10–3.14 and builds its Python environment offline at install time (instead of the PyInstaller programs first planned in `build/linux/*.spec`). Upgrades take a backup and migrate every company; removing it deletes everything but the backups |
 | `installer/linux/publisher-pro-api.service` | Background service (systemd) |
 | `scripts/build_linux.sh`, `fetch_wheels.sh`, `complete_wheels.py`, `third_party_notices.py` | The build: wheels per Python version (with conditions such as Pillow by version worked out per target), notices, the `.deb` |
-| `.github/workflows/release.yml` (Linux job) | Tests and builds the `.deb` on every push; signs and attaches it to GitHub Releases |
+| `.github/workflows/linux.yml` | Tests and builds the `.deb` on every push; `release.yml` signs and attaches it to GitHub Releases |
 | Tested at each stage | The full test suite on Python 3.13 and on 3.10 from the bundled wheels; a real install upgraded from the previous version with data; purge removes everything |
 
 QuickBooks migration did not stay on Windows: the file-based import (stage 12) runs on Linux. Only the live qbXML connection (stage 5) needs Windows. The Windows version (0.24.0) reuses the same code; see "Windows track" above.

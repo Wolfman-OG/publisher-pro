@@ -4,7 +4,7 @@
 #
 # Needs Python 3.12 (64-bit), Inno Setup 6 (installed with: choco install innosetup) and
 # internet access (PyPI, the PostgreSQL and WinSW downloads). GitHub Actions runs this on
-# every push (.github/workflows/release.yml, "windows" job).
+# every push (.github/workflows/windows.yml).
 param([switch]$SkipTests, [switch]$Release)
 $ErrorActionPreference = "Stop"
 $Root = Split-Path -Parent $PSScriptRoot

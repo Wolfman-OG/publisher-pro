@@ -6,6 +6,7 @@
 - Payslips and the pay run show the hours worked in the pay period.
 - Payslips no longer show year-to-date pay.
 - Uninstalling removes all company files and data but keeps the backups.
+- Build: Linux and Windows have separate GitHub workflows.
 
 ## 0.25.0 (December 30, 2026)
 

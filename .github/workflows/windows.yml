@@ -1,0 +1,90 @@
+# Windows:
+#   windows        builds setup.exe, then installs it on the runner, checks it works,
+#                  reinstalls over itself, and uninstalls it (scripts/smoke_test_windows.ps1)
+#   windows-tests  runs the test suite on Windows (reported, but doesn't stop the build)
+# Runs on every push to main and every pull request; download the result from the run's "Artifacts".
+name: Windows
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  workflow_call:      # release.yml runs it when publishing a release
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    name: Windows setup.exe
+    runs-on: windows-2022
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Inno Setup
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) { choco install innosetup -y --no-progress }
+
+      - name: Build setup.exe
+        shell: pwsh
+        run: |
+          $release = "${{ startsWith(github.ref, 'refs/tags/v') || github.event_name == 'release' }}" -eq "true"
+          if ($release) { ./scripts/build.ps1 -SkipTests -Release } else { ./scripts/build.ps1 -SkipTests }
+
+      - name: Install, use, reinstall and uninstall it
+        shell: pwsh
+        run: ./scripts/smoke_test_windows.ps1 (Get-ChildItem dist\PublisherPro-Setup-*.exe).FullName
+
+      - name: Keep setup.exe with this run
+        uses: actions/upload-artifact@v4
+        with:
+          name: publisher-pro-windows
+          path: dist/PublisherPro-Setup-*.exe
+
+      - name: Logs if something failed
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-logs
+          path: |
+            dist\logs
+            dist\client-self-test.txt
+          if-no-files-found: ignore
+
+  windows-tests:
+    name: Tests on Windows
+    runs-on: windows-2022
+    timeout-minutes: 45
+    continue-on-error: true   # reported; the Windows build above is what gets released
+    env:
+      PUBLISHER_PRO_TEST_ADMIN_URL: postgresql+psycopg://postgres:root@127.0.0.1:5432/postgres
+      QT_QPA_PLATFORM: offscreen
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Start the runner's PostgreSQL
+        shell: pwsh
+        run: |
+          $svc = Get-Service -Name "postgresql*" | Select-Object -First 1
+          Set-Service $svc.Name -StartupType Manual
+          Start-Service $svc.Name
+          "$env:PGBIN" | Out-File -FilePath $env:GITHUB_PATH -Append
+
+      - name: Install
+        run: |
+          pip install -r requirements-dev.txt
+          pip install -e .
+
+      - name: Test
+        run: pytest

@@ -61,8 +61,8 @@ server and database (asking for the Mac's password once), like the Windows insta
   Developer ID certificate, send it to Apple for notarisation, and make `dist/PublisherPro-<version>.dmg`.
 - **Tests here:** the existing test suite already runs on any system with PostgreSQL; a `macos` job would run it, plus
   the smoke test on GitHub's macOS machine.
-- **Release:** a `macos` job is added to **`.github/workflows/release.yml`** (the same place in every project), on a
-  `macos-14` runner, next to the `linux` and `windows` jobs. The `release` job then signs the .dmg into the same
+- **Release:** a **`.github/workflows/macos.yml`** is added, on a
+  `macos-14` runner, and called from `release.yml` like `linux.yml` and `windows.yml`. The `release` job then signs the .dmg into the same
   `SHA256SUMS` and attaches it with the other installers.
 
 ## Acceptance (needs a Mac)
