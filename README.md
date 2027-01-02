@@ -49,7 +49,28 @@ sudo apt install ./publisher-pro_0.26.0_amd64.deb
 ```
 
 `apt` downloads PostgreSQL and the system libraries from the Mint software
-sources. The Python libraries come inside the package. Installing:
+sources. The Python libraries come inside the package.
+
+**To install without internet**, use the complete installer for your version of
+Mint, which carries everything and downloads nothing:
+
+| Your computer | File |
+|---|---|
+| Linux Mint 21.x | `publisher-pro_<version>_offline_mint21.run` |
+| Linux Mint 22.x | `publisher-pro_<version>_offline_mint22.run` |
+| LMDE 7 | `publisher-pro_<version>_offline_lmde7.run` |
+
+Copy it to the computer (a USB drive is fine), open a terminal in its folder and
+run it, for example:
+
+```bash
+sudo sh publisher-pro_0.26.0_offline_mint22.run
+```
+
+It never removes anything from the computer; if it can't install without doing
+so, it stops and says so.
+
+Installing either way:
 
 1. creates the `publisher-pro` system account and its folders,
 2. builds a private Python environment in `/opt/publisher-pro/venv`,

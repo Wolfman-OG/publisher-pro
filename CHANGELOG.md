@@ -7,6 +7,7 @@
 - Payslips no longer show year-to-date pay.
 - Uninstalling removes all company files and data but keeps the backups.
 - Build: Linux and Windows have separate GitHub workflows.
+- New: complete installers for Linux Mint 21, 22 and LMDE 7 that install without internet.
 
 ## 0.25.0 (December 30, 2026)
 

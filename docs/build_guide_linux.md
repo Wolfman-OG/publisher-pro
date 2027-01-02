@@ -78,6 +78,13 @@ Before each release, on a spare Mint computer or virtual machine:
    `/var/lib/publisher-pro`, the `publisher-pro` account and the databases are gone, and that
    `/var/backups/publisher-pro` is still there.
 
+## Complete (no download) installers
+
+`scripts/build_offline.sh` makes one `.run` file per Mint family. It is run inside that Mint (the
+`linuxmintd/...` containers) and collects every package the `.deb` needs, so rebuild them for each release to carry
+current updates. `scripts/test_offline.sh` then installs it on a clean copy with no network, installs over itself,
+removes it and checks only the backups remain. The `offline` job in `linux.yml` does both.
+
 ## Releasing
 
 Linux has its own workflow, **`.github/workflows/linux.yml`**. It runs on every push to `main` and every pull
