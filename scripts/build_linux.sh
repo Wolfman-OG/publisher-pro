@@ -67,7 +67,7 @@ rm -rf "$PG/usr/lib/postgresql/$PG_MAJOR/lib/bitcode" "$PG/usr/lib/postgresql/$P
 # The libraries PostgreSQL needs, except the ones every Mint has (same name on 21, 22 and LMDE 7).
 SYSTEM='^(ld-linux.*|libc|libm|libdl|libpthread|librt|libresolv|libgcc_s|libstdc\+\+|libssl|libcrypto|libz|libzstd|liblz4|liblzma|libpam|libaudit|libcap|libcap-ng|libsystemd|libselinux|libpcre2-8|libgcrypt|libgpg-error|libuuid|libgssapi_krb5|libkrb5|libk5crypto|libkrb5support|libcom_err|libkeyutils|libtinfo|libreadline)\.so'
 find "$PG/usr/lib/postgresql/$PG_MAJOR" -type f \( -perm -u+x -o -name '*.so*' \) -print0 |
-    xargs -0 -n1 ldd 2>/dev/null | awk '$2 == "=>" && $3 ~ /^\// { print $3 }' | sort -u |
+    { xargs -0 -n1 ldd 2>/dev/null || true; } | awk '$2 == "=>" && $3 ~ /^\// { print $3 }' | sort -u |
     while read -r lib; do
         name=$(basename "$lib")
         echo "$name" | grep -qE "$SYSTEM" || cp -L "$lib" "$PG/libs/$name"
@@ -94,7 +94,7 @@ rm -rf "$DOCS" && mkdir -p "$DOCS"
     done
     for pkg in $QT_PACKAGES; do echo "$pkg"; done
 } | sort -u | while read -r pkg; do
-    [ -f "/usr/share/doc/$pkg/copyright" ] && cp "/usr/share/doc/$pkg/copyright" "$DOCS/$pkg.copyright"
+    if [ -f "/usr/share/doc/$pkg/copyright" ]; then cp "/usr/share/doc/$pkg/copyright" "$DOCS/$pkg.copyright"; fi
 done
 
 echo "== Building the .deb"
