@@ -81,7 +81,7 @@ jobs:
 
       - uses: actions/checkout@v4
         with:
-          ref: 164e886      # 0.26.0 before it carried its own PostgreSQL
+          ref: 164e886afe0f961102bf8ec86b5fcf60fc586007      # 0.26.0 before it carried its own PostgreSQL
           path: old
 
       - uses: actions/setup-python@v5
