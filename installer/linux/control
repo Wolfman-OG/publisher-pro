@@ -4,7 +4,7 @@ Section: misc
 Priority: optional
 Architecture: amd64
 Installed-Size: @INSTALLED_SIZE@
-Maintainer: O'niel Cole <support@example.com>
+Maintainer: O'niel Cole <oniel_cole@yahoo.com>
 Pre-Depends: passwd
 Depends: python3 (>= 3.10), python3-venv, postgresql, postgresql-client, util-linux, pkexec,
  libegl1, libgl1, libfontconfig1, libfreetype6, libdbus-1-3,
@@ -28,6 +28,5 @@ Description: Publisher Pro - desktop accounting for small businesses
  included in the package; PostgreSQL and system libraries are downloaded
  from the Mint software sources during installation.
  .
- WARNING: removing this package deletes all of its data, including the
- company database and every backup. Save a copy of a backup elsewhere first
- (Company > Backup and Restore > Save a copy) if you may need the data.
+ Removing this package deletes the company files and data. Backups in
+ /var/backups/publisher-pro are kept.
