@@ -13,8 +13,10 @@ URL = "http://127.0.0.1:8765/api"
 USER = {"username": "admin", "password": "Smoke-Test-8488"}
 
 
-def call(path, body=None, token=None, method=None):
+def call(path, body=None, token=None, method=None, company=None):
     headers = {"Content-Type": "application/json"}
+    if company:
+        headers["X-Company"] = company
     if token:
         headers["Authorization"] = f"Bearer {token}"
     req = urllib.request.Request(URL + path, json.dumps(body).encode() if body is not None else None, headers,
@@ -39,9 +41,16 @@ if sys.argv[1] == "create":
                        "lines": [{"description": "Tiles", "quantity": "2", "unit_price": "1000", "tax_code_id": std}]},
          token)
     call("/backups", token=token, method="POST")
+    # A second company has its own database: both must survive.
+    second = call("/companies", {"name": "Second Company Ltd", "country": "JM"}, token)["id"]
+    token = call("/auth/login", USER, company=second)["token"]
+    call("/customers", {"name": "Negril Villas"}, token, company=second)
 else:
     token = call("/auth/login", USER)["token"]
     assert "Half Moon Resort" in json.dumps(call("/customers", token=token)), "the customer is gone"
     assert "Half Moon Resort" in json.dumps(call("/invoices", token=token)), "the invoice is gone"
     call("/backups", token=token, method="POST")    # the bundled pg_dump works
+    second = next(c["id"] for c in call("/companies", token=token) if c["name"] == "Second Company Ltd")
+    token = call("/auth/login", USER, company=second)["token"]
+    assert "Negril Villas" in json.dumps(call("/customers", token=token, company=second)), "the second company is gone"
 print("data", sys.argv[1], "ok")
