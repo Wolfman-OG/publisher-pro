@@ -4,7 +4,7 @@ screenshots for the user guide and the stage delivery."""
 from __future__ import annotations
 
 import os
-from datetime import date
+from datetime import date, timedelta
 
 import pytest
 
@@ -22,7 +22,8 @@ def test_asset_and_loan_screens(qapp, ui_api, monkeypatch):  # noqa: F811
 
     api = ui_api
     accts = {a["code"]: a["id"] for a in api.get("/api/accounts")}
-    y = date.today().year
+    # The year of last month: depreciation runs to its end, so in January the assets are bought last year.
+    y = (date.today().replace(day=1) - timedelta(days=1)).year
     # The van and computers were bought this year (entered as usual), and a truck years ago.
     api.post("/api/journal", {"entry_date": f"{y}-01-15", "memo": "Assets brought in", "lines": [
         {"account_id": accts["1510"], "debit": "4800000"}, {"account_id": accts["1500"], "debit": "620000"},

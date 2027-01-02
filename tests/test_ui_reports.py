@@ -54,9 +54,10 @@ def test_reports_and_tools_screens(qapp, ui_api, monkeypatch, tmp_path):  # noqa
     qapp.processEvents()
     shot(win, "100_report_centre")
 
-    # Profit and loss for this month against last month.
+    # Profit and loss for last month against the month before.
     win.open_report("profit_and_loss")
     pl: ReportView = win.tabs.currentWidget()
+    pl.period.setCurrentText("Last month")    # a full month of demo figures, whatever today is
     pl.compare.setCurrentIndex(pl.compare.findData("previous_period"))
     pl.run()
     names = [r["cells"].get("name") for r in pl.report["rows"]]
@@ -91,7 +92,7 @@ def test_reports_and_tools_screens(qapp, ui_api, monkeypatch, tmp_path):  # noqa
 
     win.open_report("sales_by_item")
     sbi = win.tabs.currentWidget()
-    sbi.period.setCurrentText("This quarter")
+    sbi.period.setCurrentText("Last month")    # "This quarter" is nearly empty in early January
     sbi.run()
     assert any(r["cells"].get("code") == "CEM-42" for r in sbi.report["rows"])
     qapp.processEvents()

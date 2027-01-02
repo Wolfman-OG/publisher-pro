@@ -43,7 +43,7 @@ def test_extras_screens(qapp, ui_api, live_server, monkeypatch, tmp_path):  # no
     v.save()
     api.post("/api/vehicles", {"name": "Isuzu D-Max pickup", "plate": "PH 2093"})
     rates = MileageRatesDialog(api)
-    rates.on.setDate(date(today.year, 1, 1))
+    rates.on.setDate(date(start.year, 1, 1))   # in force for the trips, even just after New Year
     rates.cost.setValue(68)
     rates.bill.setValue(95)
     rates.save()
