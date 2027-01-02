@@ -48,37 +48,22 @@ No terminal is needed. Or, in a terminal:
 sudo apt install ./publisher-pro_0.26.0_amd64.deb
 ```
 
-`apt` downloads PostgreSQL and the system libraries from the Mint software
-sources. The Python libraries come inside the package.
-
-**To install without internet**, use the complete installer for your version of
-Mint, which carries everything and downloads nothing:
-
-| Your computer | File |
-|---|---|
-| Linux Mint 21.x | `publisher-pro_<version>_offline_mint21.run` |
-| Linux Mint 22.x | `publisher-pro_<version>_offline_mint22.run` |
-| LMDE 7 | `publisher-pro_<version>_offline_lmde7.run` |
-
-Copy it to the computer (a USB drive is fine), open a terminal in its folder and
-run it, for example:
-
-```bash
-sudo sh publisher-pro_0.26.0_offline_mint22.run
-```
-
-It never removes anything from the computer; if it can't install without doing
-so, it stops and says so.
-
-Installing either way:
+Like the Windows installer, the `.deb` carries everything it needs, including its
+own Python and PostgreSQL: **nothing is downloaded** and no internet is needed.
+Installing:
 
 1. creates the `publisher-pro` system account and its folders,
-2. builds a private Python environment in `/opt/publisher-pro/venv`,
-3. creates the `publisher_pro` database (it's backed up before every upgrade),
-4. starts the `publisher-pro-api` background service.
+2. creates the app's own database in `/var/lib/publisher-pro` (it's backed up
+   before every upgrade),
+3. starts the `publisher-pro-db` and `publisher-pro-api` background services.
 
 Then open **Publisher Pro** from the menu. The first time, a short setup asks for
 your company, its country and the administrator login.
+
+**Upgrading from 0.25.0 or earlier:** those versions kept the companies in the
+computer's PostgreSQL. Installing over them backs up every company, copies it
+into the app's own database and checks the record counts. The old copy is left
+where it was until you remove Publisher Pro.
 
 **Upgrading from Accounting App (0.22.0 or earlier):** install the Publisher Pro
 `.deb` the same way. It first makes a safety copy of every company database
@@ -90,12 +75,11 @@ Your companies, users, licence and settings carry over.
 
 | Task | Command |
 | --- | --- |
-| Service status | `systemctl status publisher-pro-api` |
+| Service status | `systemctl status publisher-pro-api publisher-pro-db` |
 | Service log | `journalctl -u publisher-pro-api` or `/var/log/publisher-pro/api.log` |
 | Database version | `sudo -u publisher-pro publisher-pro-server check` |
 | Share with other computers | On this computer: Company > **Network Sharing…**. On the others: login screen > **Connect to another computer…** |
 | Forgotten password | Login screen > **Forgot password?** (asks for this computer's administrator password) |
-| Repair after a Mint upgrade | `sudo dpkg-reconfigure publisher-pro` |
 | Upgrade | Help > **Check for Updates**, or install the newer `.deb` the same way. A backup is made first |
 | Remove | Mint menu: right-click **Publisher Pro** > **Uninstall** |
 

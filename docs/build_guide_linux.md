@@ -8,62 +8,43 @@ the main build guide (`docs/Publisher_Pro_build_guide.md`); Windows and macOS ha
 
 ## What users get
 
-One file, `publisher-pro_<version>_amd64.deb`, for every supported system:
-
-| System | Python it uses |
-| --- | --- |
-| Linux Mint 21.x | 3.10 |
-| Linux Mint 22.x | 3.12 |
-| LMDE 7 | 3.13 |
-
-Users double-click it (or install it with the Software Manager). No terminal is needed for anything: installing,
-updating, a forgotten password, network sharing or removing it.
+One file, `publisher-pro_<version>_amd64.deb`, for Linux Mint 21.x, 22.x and LMDE 7. Like the Windows installer it
+carries its own Python, PostgreSQL 17 and any libraries a Mint desktop may lack, so installing it downloads nothing.
+Users double-click it. No terminal is needed for installing, updating, a forgotten password, network sharing or
+removing it. PostgreSQL and Python fixes reach users through new releases, so release when either has a security fix.
 
 ## What the .deb does
 
 | When | What happens | Where |
 | --- | --- | --- |
 | Before installing | If the old *Accounting App* is there, its data, database and settings are moved across (with a safety copy first) | `installer/linux/preinst` |
-| Installing | apt installs what's needed from Mint's own repositories (Python, PostgreSQL, pkexec); the app's own libraries come inside the .deb as wheels for each Python version, so nothing is downloaded from PyPI on the user's computer | `installer/linux/control` |
-| After installing | Builds the program's Python environment in `/opt/publisher-pro/venv` from the bundled wheels (`bin/build-venv`); creates the `publisher-pro` system account, folders and database; on an upgrade, backs up every company first; runs database upgrades; starts the `publisher-pro-api` service; adds the menu entry | `installer/linux/postinst` |
-| Running | The API server runs as a systemd service; the desktop app is a menu entry (`publisher-pro`) | `publisher-pro-api.service`, `publisher-pro.desktop` |
+| Installing | Unpacks everything into `/opt/publisher-pro`; nothing is downloaded | `installer/linux/control` |
+| After installing | Creates the `publisher-pro` account, folders and the app's own database cluster; moves companies over from the system's PostgreSQL (versions up to 0.25.0); backs up every company before an upgrade; runs database upgrades; starts the services | `installer/linux/postinst` |
+| Running | The database and the API server run as systemd services; the desktop app is a menu entry (`publisher-pro`) | `publisher-pro-db.service`, `publisher-pro-api.service`, `publisher-pro.desktop` |
 | Admin tasks from the app | Forgotten password and network sharing ask for the computer's password through pkexec | `com.publisherpro.policy`, `bin/reset-password`, `bin/network-sharing` |
-| Removing | Stops the service and deletes **everything**: databases, backups, settings, logs, the account, the firewall rule | `installer/linux/prerm`, `postrm` |
+| Removing | Stops the services and deletes the databases, settings, logs, the account and the firewall rule. **Backups are kept** | `installer/linux/prerm`, `postrm` |
 
 | Folder | Holds |
 | --- | --- |
-| `/opt/publisher-pro` | The program, its wheels and its Python environment |
+| `/opt/publisher-pro` | The program, its Python, PostgreSQL and libraries |
 | `/etc/publisher-pro/server.conf` | Server settings |
-| `/var/lib/publisher-pro` | Data (TLS keys, email keys, attachments) |
+| `/var/lib/publisher-pro` | Data (the database in `pgdata`, TLS keys, email keys, attachments) |
 | `/var/backups/publisher-pro` | Backups |
 | `/var/log/publisher-pro` | Logs |
 
 ## Building it on your computer
 
-Needs Linux Mint (or Ubuntu/Debian), Python 3.10 or later with pip and venv, `dpkg-deb`, and internet access to PyPI
-(to fetch the wheels). The tests also need PostgreSQL.
+Needs Docker and internet access. The package is put together inside Ubuntu 22.04 (the base of Mint 21), with
+PostgreSQL from apt.postgresql.org and a standalone Python fetched by `uv`:
 
 ```bash
-sudo apt install python3-pip python3-venv postgresql
 cd publisher-pro
-python3 -m venv .venv && . .venv/bin/activate
-pip install -r requirements-dev.txt -e .
-
-# tests (uses a PostgreSQL account that may create databases)
-export PUBLISHER_PRO_TEST_ADMIN_URL="postgresql+psycopg:///postgres?host=/var/run/postgresql"
-sudo -u postgres createuser -s "$USER"      # once, so your account can create test databases
-python -m pytest
-
-# the .deb (add SKIP_TESTS=1 to skip the tests)
 bash scripts/build_linux.sh
 ```
 
-The result is `dist/publisher-pro_<version>_amd64.deb` (about 165 MB, because it carries every library for every
-supported Python version).
-
-`scripts/build_linux.sh` runs the tests, builds the app's wheel, fetches the library wheels for Python 3.10 to 3.14
-(`scripts/fetch_wheels.sh`, `scripts/complete_wheels.py`), writes the third-party notices, and packs the .deb
-(`installer/linux/build_deb.sh`).
+The result is `dist/publisher-pro_<version>_amd64.deb`. Run the tests separately with `pytest` (they need a
+PostgreSQL account that may create databases). On GitHub, `linux.yml` builds the package and tries it on each Mint
+with the network off (`scripts/test_linux_deb.sh`), including an upgrade from the old kind of install.
 
 ## Testing a build
 
@@ -77,13 +58,6 @@ Before each release, on a spare Mint computer or virtual machine:
 4. **Removal:** remove it with `sudo apt purge publisher-pro` (or Synaptic) and check that `/opt/publisher-pro`,
    `/var/lib/publisher-pro`, the `publisher-pro` account and the databases are gone, and that
    `/var/backups/publisher-pro` is still there.
-
-## Complete (no download) installers
-
-`scripts/build_offline.sh` makes one `.run` file per Mint family. It is run inside that Mint (the
-`linuxmintd/...` containers) and collects every package the `.deb` needs, so rebuild them for each release to carry
-current updates. `scripts/test_offline.sh` then installs it on a clean copy with no network, installs over itself,
-removes it and checks only the backups remain. The `offline` job in `linux.yml` does both.
 
 ## Releasing
 
