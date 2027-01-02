@@ -56,3 +56,41 @@ jobs:
         with:
           name: publisher-pro-linux
           path: dist/*.deb
+
+  # The complete installers: everything inside, nothing downloaded. One per Mint
+  # family, built on that Mint and tried on a clean copy of it with no network.
+  offline:
+    name: Offline installer (${{ matrix.label }})
+    needs: linux
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {label: mint21, family: Linux Mint 21.x, image: linuxmintd/mint21.3-amd64}
+          - {label: mint22, family: Linux Mint 22.x, image: linuxmintd/mint22-amd64}
+          - {label: lmde7, family: LMDE 7, image: linuxmintd/lmde7-amd64}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: publisher-pro-linux
+          path: dist
+
+      - name: Build
+        run: >-
+          docker run --rm -v "$PWD:/src" -w /src ${{ matrix.image }}
+          sh -c 'scripts/build_offline.sh ${{ matrix.label }} "${{ matrix.family }}" dist/publisher-pro_*_amd64.deb'
+
+      - name: Install, upgrade and remove on a clean system with no network
+        run: >-
+          docker run --rm --network none -v "$PWD:/src:ro" ${{ matrix.image }}
+          sh -c 'sh /src/scripts/test_offline.sh /src/dist/*_offline_${{ matrix.label }}.run'
+
+      - name: Keep the installer with this run
+        uses: actions/upload-artifact@v4
+        with:
+          name: publisher-pro-offline-${{ matrix.label }}
+          path: dist/*.run
