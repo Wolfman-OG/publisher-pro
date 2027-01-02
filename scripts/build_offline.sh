@@ -27,6 +27,19 @@ apt-get -o Dir::State::status="$work/status" -o Dir::Cache::archives="$work/repo
     -o APT::Sandbox::User=root install -y -q --download-only --no-install-recommends \
     "$work/publisher-pro.deb" zenity
 rm -rf "$work/repo/partial" "$work/repo/lock"
+
+# Updating a package (Python, say) forces its companions (python3.x-dev, -dbg, ...)
+# to update with it, or be removed. Carry the companions this Mint knows about, so a
+# computer that has them gets them updated. They are only installed where needed.
+for deb in "$work"/repo/*.deb; do
+    src=$(dpkg-deb -f "$deb" Source | cut -d' ' -f1)
+    echo "${src:-$(dpkg-deb -f "$deb" Package)}"
+done | sort -u > "$work/sources"
+dpkg-query -W -f='${Package} ${source:Package}\n' \
+    | awk 'NR == FNR { want[$1] = 1; next } want[$2] { print $1 }' "$work/sources" - > "$work/companions"
+(cd "$work/repo" && while read -r pkg; do
+    ls "$pkg"_*.deb >/dev/null 2>&1 || apt-get -o APT::Sandbox::User=root download -q "$pkg" || true
+done < "$work/companions")
 cp "$DEB" "$work/repo/"
 (cd "$work/repo" && dpkg-scanpackages -m . /dev/null > Packages)
 

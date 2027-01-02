@@ -35,7 +35,10 @@ offline_apt() {
         -o APT::Install-Recommends=false "$@"
 }
 offline_apt -qq update
-offline_apt install -y --reinstall publisher-pro zenity
+# --no-remove: never take anything off the computer to make room.
+offline_apt install -y --no-remove --reinstall publisher-pro zenity || fail "Nothing was installed. \
+This computer's software doesn't match this installer. Install the updates in Update Manager and try again, \
+or install the ordinary .deb, which downloads what it needs."
 say "Done. Open \"Publisher Pro\" from the menu."
 exit 0
 __PACKAGES__
