@@ -4,7 +4,7 @@ How the Linux Mint version is built, packaged, tested and released. The stage pl
 the main build guide (`docs/Publisher_Pro_build_guide.md`); Windows and macOS have their own guides
 (`docs/build_guide_windows.md`, `docs/build_guide_macos.md`).
 
-**Status:** built and released since 0.1.0 (the first platform). Current version: 0.25.0.
+**Status:** built and released since 0.1.0 (the first platform). Current version: 0.26.0.
 
 ## What users get
 
@@ -82,7 +82,7 @@ Before each release, on a spare Mint computer or virtual machine:
 
 Linux has its own workflow, **`.github/workflows/linux.yml`**. It runs on every push to `main` and every pull
 request: it installs Python 3.10 (the oldest supported), runs the tests and builds the .deb, kept with the run as
-`publisher-pro-linux`. When you tag a version (`git tag v0.25.0 && git push --tags`) or publish a GitHub Release, the
+`publisher-pro-linux`. When you tag a version (`git tag v0.26.0 && git push --tags`) or publish a GitHub Release, the
 `release` job in **`release.yml`** signs `SHA256SUMS` with the `RELEASE_SIGNING_KEY` secret and attaches the .deb, so the app's
 **Help > Check for Updates** offers it.
 

@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.26.0 (January 2, 2027)
 
 - New: **File > Preferences…** for the theme (light, dark or the computer's), text size, list spacing, row shading, grid lines and opening maximised.
 - Payslips and the pay run show the hours worked in the pay period.

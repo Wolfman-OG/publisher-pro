@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "publisher-pro"
-version = "0.25.0"
+version = "0.26.0"
 description = "Publisher Pro: desktop accounting for small businesses in the Caribbean"
 readme = "README.md"
 requires-python = ">=3.10"

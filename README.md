@@ -45,7 +45,7 @@ Double-click `publisher-pro_<version>_amd64.deb` and choose **Install Package**.
 No terminal is needed. Or, in a terminal:
 
 ```bash
-sudo apt install ./publisher-pro_0.25.0_amd64.deb
+sudo apt install ./publisher-pro_0.26.0_amd64.deb
 ```
 
 `apt` downloads PostgreSQL and the system libraries from the Mint software
@@ -138,7 +138,7 @@ gh secret set RELEASE_SIGNING_KEY < ~/publisher-pro-keys/release.key
 ```
 
 **Each release:** set the version in `pyproject.toml` and `shared/__init__.py`, push,
-then tag it: `git tag v0.25.0 && git push --tags`. Or use Releases >
+then tag it: `git tag v0.26.0 && git push --tags`. Or use Releases >
 Draft a new release on GitHub. The app finds updates in the
 `Wolfman-OG/publisher-pro` repository (set in `shared/release.py`).
 

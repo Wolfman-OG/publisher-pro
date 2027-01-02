@@ -32,7 +32,7 @@ curl -H "Authorization: Bearer $KEY" http://127.0.0.1:8765/api/addons/whoami
 ```
 
 ```json
-{"app": "Publisher Pro", "app_version": "0.25.0", "api_version": "1",
+{"app": "Publisher Pro", "app_version": "0.26.0", "api_version": "1",
  "company": {"id": "main", "name": "Montego Bay Supplies Ltd", "country": "JM", "currency": "JMD"},
  "user": "addon.1a2b3c4d", "addon": "Web shop", "key": "pp_1a2b3c4d",
  "permissions": ["estimates.edit", "invoices.post", "lists.edit", "payments.post", "read", "reports.view"]}
