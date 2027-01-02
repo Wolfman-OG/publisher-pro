@@ -4,6 +4,8 @@
 set -e
 
 
+cd /     # commands run as other accounts must start somewhere they can read
+
 APP_DIR=/opt/publisher-pro
 APP_USER=publisher-pro
 DB_NAME=publisher_pro
@@ -11,6 +13,13 @@ BACKUP_DIR=/var/backups/publisher-pro
 LOG_DIR=/var/log/publisher-pro
 DATA_DIR=/var/lib/publisher-pro
 SERVICE=publisher-pro-api.service
+DB_SERVICE=publisher-pro-db.service
+PGBIN=$APP_DIR/pgsql/usr/lib/postgresql/17/bin
+PGDATA=$DATA_DIR/pgdata
+SOCKET=/run/publisher-pro-db
+CONF=/etc/publisher-pro/server.conf
+# Present once the app's own database holds the data.
+OWN_DB_MARK=$DATA_DIR/.own-database
 
 say() { echo "publisher-pro: $*"; }
 
@@ -72,83 +81,170 @@ take_over_migrated_files() {
     say "Your Accounting App companies are now in Publisher Pro."
 }
 
-postgres_ready() { as_postgres psql -XtAc 'SELECT 1' >/dev/null 2>&1; }
+as_app() { runuser -u "$APP_USER" -- "$@"; }
 
-start_postgres() {
-    postgres_ready && return 0
-    say "Starting PostgreSQL..."
-    if [ -z "$(pg_lsclusters -h 2>/dev/null)" ]; then
-        # No database cluster exists yet: create one with the newest version.
-        PGVER=$(ls /usr/lib/postgresql | sort -V | tail -n 1)
-        pg_createcluster "$PGVER" main >/dev/null
+# The app's own PostgreSQL: its programs, on its own socket.
+own_sql() { as_app "$PGBIN/psql" -h "$SOCKET" -U dbadmin -d postgres -XtAc "$1"; }
+
+init_database() {
+    if [ -f "$OWN_DB_MARK" ] && [ -f "$PGDATA/PG_VERSION" ]; then
+        return 0
     fi
-    if systemd_running; then
-        systemctl start postgresql || true
-    fi
-    if ! postgres_ready; then
-        # No systemd (containers) or the unit didn't start every cluster.
-        pg_lsclusters -h | while read -r ver name port status rest; do
-            [ "$status" = online ] || pg_ctlcluster "$ver" "$name" start || true
-        done
-    fi
-    i=0
-    while ! postgres_ready; do
-        i=$((i + 1))
-        [ $i -gt 30 ] && fail "PostgreSQL did not start. Check: sudo systemctl status postgresql"
-        sleep 1
-    done
+    say "Setting up the app's database..."
+    stop_database
+    rm -rf "$PGDATA"     # left by an installation that didn't finish: nothing of yours is in it yet
+    as_app "$PGBIN/initdb" -D "$PGDATA" -U dbadmin --encoding=UTF8 --locale=C.UTF-8 \
+        --auth=peer >/dev/null || fail "Could not create the database."
+    cat >> "$PGDATA/postgresql.conf" <<CONF_END
+
+# Publisher Pro: only this computer, through its own socket.
+listen_addresses = ''
+unix_socket_directories = '$SOCKET'
+jit = off
+CONF_END
+    # Peer sign-in: the service account is both the app's role and the database administrator.
+    printf 'local all all peer map=app\n' > "$PGDATA/pg_hba.conf"
+    printf 'app %s dbadmin\napp %s %s\n' "$APP_USER" "$APP_USER" "$APP_USER" > "$PGDATA/pg_ident.conf"
 }
 
-create_database() {
-    if [ "$(as_postgres psql -XtAc "SELECT 1 FROM pg_roles WHERE rolname='$APP_USER'")" != 1 ]; then
-        say "Creating database account $APP_USER"
-        as_postgres psql -Xq -c "CREATE ROLE \"$APP_USER\" LOGIN"
+stop_database() {
+    if systemd_running; then
+        systemctl stop "$DB_SERVICE" >/dev/null 2>&1 || true
+    else
+        as_app "$PGBIN/pg_ctl" -D "$PGDATA" -m fast -w stop >/dev/null 2>&1 || true
     fi
-    # Needed to create the databases for extra companies (File > New Company).
-    as_postgres psql -Xq -c "ALTER ROLE \"$APP_USER\" CREATEDB"
-    if [ "$(as_postgres psql -XtAc "SELECT 1 FROM pg_database WHERE datname='$DB_NAME'")" != 1 ]; then
-        say "Creating database $DB_NAME"
-        as_postgres createdb --owner="$APP_USER" --encoding=UTF8 \
-            --template=template0 --locale=C.UTF-8 "$DB_NAME"
+}
+
+start_database() {
+    mkdir -p "$SOCKET" && chown "$APP_USER:$APP_USER" "$SOCKET" && chmod 755 "$SOCKET"
+    if systemd_running; then
+        systemctl daemon-reload
+        systemctl enable "$DB_SERVICE" >/dev/null 2>&1
+        systemctl restart "$DB_SERVICE" || fail "The database did not start. See: journalctl -u $DB_SERVICE"
+    else
+        stop_database
+        as_app "$PGBIN/pg_ctl" -D "$PGDATA" -l "$LOG_DIR/database.log" -w start >/dev/null \
+            || fail "The database did not start. See $LOG_DIR/database.log"
+    fi
+    i=0
+    while ! "$PGBIN/pg_isready" -q -h "$SOCKET"; do
+        i=$((i + 1))
+        [ $i -gt 60 ] && fail "The database did not answer. See: journalctl -u $DB_SERVICE"
+        sleep 1
+    done
+    if [ "$(own_sql "SELECT 1 FROM pg_roles WHERE rolname='$APP_USER'")" != 1 ]; then
+        own_sql "CREATE ROLE \"$APP_USER\" LOGIN CREATEDB" >/dev/null
+    fi
+}
+
+create_database() {   # NAME: an empty database owned by the app, if it isn't there
+    if [ "$(own_sql "SELECT 1 FROM pg_database WHERE datname='$1'")" != 1 ]; then
+        say "Creating database $1"
+        as_app "$PGBIN/createdb" -h "$SOCKET" -U dbadmin --owner="$APP_USER" --encoding=UTF8 \
+            --template=template0 --locale=C.UTF-8 "$1" || fail "Could not create the database $1."
     fi
 }
 
 company_databases() {
     # Every database the app owns: the first company and any added later.
-    as_postgres psql -XtAc "SELECT d.datname FROM pg_database d JOIN pg_roles r ON r.oid = d.datdba
-                            WHERE r.rolname = '$APP_USER' ORDER BY d.datname"
+    own_sql "SELECT d.datname FROM pg_database d JOIN pg_roles r ON r.oid = d.datdba
+             WHERE r.rolname = '$APP_USER' ORDER BY d.datname"
+}
+
+backup_folder() {   # DATABASE: where its backups go (each extra company has its own folder)
+    if [ "$1" = "$DB_NAME" ]; then
+        echo "$BACKUP_DIR"
+        return
+    fi
+    id=${1#${DB_NAME}_}
+    id=${id#accounting_app_}                  # companies made before the rename
+    mkdir -p "$BACKUP_DIR/$id" && chown "$APP_USER:$APP_USER" "$BACKUP_DIR/$id" && chmod 750 "$BACKUP_DIR/$id"
+    echo "$BACKUP_DIR/$id"
+}
+
+dump() {   # SOCKET DATABASE: a safety copy in the backups folder; prints the file name
+    folder=$(backup_folder "$2")
+    file="$folder/pre-upgrade-${OLD_VERSION:-accounting-app}-to-${NEW_VERSION}-$(date +%Y%m%d-%H%M%S).dump"
+    as_app "$PGBIN/pg_dump" -h "$1" --format=custom --file="$file" "$2" >&2 \
+        || fail "Backup failed, upgrade stopped. The previous data is untouched."
+    chmod 600 "$file"   # contains password hashes
+    # Keep the 10 most recent pre-upgrade backups.
+    ls -1t "$folder"/pre-upgrade-*.dump 2>/dev/null | tail -n +11 | xargs -r rm -f
+    echo "$file"
 }
 
 backup_before_upgrade() {
-    old_version="$1"
-    [ -n "$old_version" ] || return 0
-    stamp=$(date +%Y%m%d-%H%M%S)
+    [ -n "$OLD_VERSION" ] || return 0
     for db in $(company_databases); do
-        has_tables=$(runuser -u "$APP_USER" -- psql -XtAc \
+        has_tables=$(as_app "$PGBIN/psql" -h "$SOCKET" -XtAc \
             "SELECT count(*) FROM pg_tables WHERE schemaname='public'" "$db" 2>/dev/null || echo 0)
         [ "${has_tables:-0}" -gt 0 ] || continue
-        if [ "$db" = "$DB_NAME" ]; then
-            folder="$BACKUP_DIR"
-        else
-            id=${db#${DB_NAME}_}
-            id=${id#accounting_app_}                  # companies made before the rename
-            folder="$BACKUP_DIR/$id"                  # each extra company has its own folder
-            mkdir -p "$folder" && chown "$APP_USER:$APP_USER" "$folder" && chmod 750 "$folder"
-        fi
-        file="$folder/pre-upgrade-${old_version}-to-${NEW_VERSION}-$stamp.dump"
-        say "Backing up $db before upgrading: $file"
-        runuser -u "$APP_USER" -- pg_dump --format=custom --file="$file" "$db" \
-            || fail "Backup failed, upgrade stopped. The previous data is untouched."
-        chmod 600 "$file"   # contains password hashes
-        # Keep the 10 most recent pre-upgrade backups.
-        ls -1t "$folder"/pre-upgrade-*.dump 2>/dev/null | tail -n +11 | xargs -r rm -f
+        say "Backing up $db before upgrading"
+        dump "$SOCKET" "$db" >/dev/null
     done
+}
+
+# ---- moving from the system's PostgreSQL (versions up to 0.25) ------------------
+
+ROWS="SELECT coalesce(sum((xpath('/row/c/text()', query_to_xml(format('select count(*) as c from %I.%I',
+      schemaname, tablename), false, true, '')))[1]::text::bigint), 0) FROM pg_tables WHERE schemaname = 'public'"
+
+old_postgres_ready() { as_postgres psql -XtAc 'SELECT 1' >/dev/null 2>&1; }
+
+start_old_postgres() {
+    old_postgres_ready && return 0
+    say "Starting the old database server..."
+    if systemd_running; then
+        systemctl start postgresql >/dev/null 2>&1 || true
+    fi
+    if ! old_postgres_ready && command -v pg_lsclusters >/dev/null 2>&1; then
+        pg_lsclusters -h | while read -r ver name port status rest; do
+            [ "$status" = online ] || pg_ctlcluster "$ver" "$name" start || true
+        done
+    fi
+    i=0
+    while ! old_postgres_ready; do
+        i=$((i + 1))
+        [ $i -gt 30 ] && return 1
+        sleep 1
+    done
+}
+
+move_old_data() {
+    # Only an upgrade has data elsewhere, and only once.
+    [ -f "$OWN_DB_MARK" ] && return 0
+    [ -n "$OLD_VERSION" ] || [ -f "$DATA_DIR/.migrated-from-accounting-app" ] || return 0
+    command -v pg_lsclusters >/dev/null 2>&1 && getent passwd postgres >/dev/null || return 0
+    [ -n "$(pg_lsclusters -h 2>/dev/null)" ] || return 0
+    start_old_postgres || fail "Your companies are in the old database server, which did not start. \
+Nothing has been changed in it. Check: sudo systemctl status postgresql"
+    dbs=$(as_postgres psql -XtAc "SELECT d.datname FROM pg_database d JOIN pg_roles r ON r.oid = d.datdba
+                                  WHERE r.rolname = '$APP_USER' ORDER BY d.datname") \
+        || fail "Could not read the old database server."
+    for db in $dbs; do
+        say "Moving $db into the app's own database"
+        file=$(dump /var/run/postgresql "$db") || exit 1
+        create_database "$db"
+        as_app "$PGBIN/pg_restore" -h "$SOCKET" -d "$db" --no-owner --exit-on-error --single-transaction "$file" \
+            || fail "Could not move $db. It is still in the old database server, and in $file"
+        before=$(as_app psql -h /var/run/postgresql -XtAc "$ROWS" "$db")
+        after=$(as_app "$PGBIN/psql" -h "$SOCKET" -XtAc "$ROWS" "$db")
+        [ "$before" = "$after" ] || fail "$db did not copy completely ($after of $before records). \
+It is still in the old database server, and in $file"
+        say "Moved $db ($after records)"
+        MOVED=yes
+    done
+}
+
+use_own_database() {   # point the settings at the app's own database
+    sed -i "s|host=/var/run/postgresql|host=$SOCKET|" "$CONF"
+    grep -q '^bin *=' "$CONF" || sed -i "/^\[database\]/a bin = $PGBIN" "$CONF"
 }
 
 migrate_database() {
     say "Upgrading database tables..."
     runuser -u "$APP_USER" -- env PUBLISHER_PRO_CONFIG=/etc/publisher-pro/server.conf \
-        "$APP_DIR/venv/bin/publisher-pro-server" migrate \
+        "$APP_DIR/python/bin/publisher-pro-server" migrate \
         || fail "Database upgrade failed. A backup was made in $BACKUP_DIR."
 }
 
@@ -160,7 +256,7 @@ start_service() {
         say "Service $SERVICE is running."
     else
         say "systemd is not running; start the API with:"
-        say "  runuser -u $APP_USER -- $APP_DIR/venv/bin/publisher-pro-server serve"
+        say "  runuser -u $APP_USER -- $APP_DIR/python/bin/publisher-pro-server serve"
     fi
 }
 
@@ -182,11 +278,16 @@ case "$1" in
     configure|reconfigure)
         NEW_VERSION=$(cat "$APP_DIR/VERSION")
         OLD_VERSION="$2"
+        MOVED=no
         create_user_and_folders
-        "$APP_DIR/bin/build-venv" || fail "Could not prepare the Python environment."
-        start_postgres
-        create_database
-        backup_before_upgrade "$OLD_VERSION"
+        rm -rf "$APP_DIR/venv" "$APP_DIR/venv.old" "$APP_DIR/wheels"    # made by earlier versions
+        init_database
+        start_database
+        move_old_data
+        create_database "$DB_NAME"
+        use_own_database
+        [ "$MOVED" = yes ] || backup_before_upgrade
+        touch "$OWN_DB_MARK" && chown "$APP_USER:$APP_USER" "$OWN_DB_MARK"
         migrate_database
         start_service
         if command -v update-desktop-database >/dev/null 2>&1; then

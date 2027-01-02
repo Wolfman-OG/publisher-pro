@@ -2,4 +2,4 @@
 # Admin command for the API server (installed as /usr/bin/publisher-pro-server).
 # Database commands must run as the service account, for example:
 #   sudo -u publisher-pro publisher-pro-server check
-exec /opt/publisher-pro/venv/bin/publisher-pro-server "$@"
+exec /opt/publisher-pro/python/bin/publisher-pro-server "$@"

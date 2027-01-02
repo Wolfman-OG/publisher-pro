@@ -11,6 +11,17 @@ case "$1" in
         ;;
 esac
 
+# The app's own database server stops only when the app is removed; after an
+# upgrade postinst restarts it with the new programs.
+if [ "$1" = remove ]; then
+    if [ -d /run/systemd/system ]; then
+        systemctl disable --now publisher-pro-db.service >/dev/null 2>&1 || true
+    else
+        runuser -u publisher-pro -- /opt/publisher-pro/pgsql/usr/lib/postgresql/17/bin/pg_ctl \
+            -D /var/lib/publisher-pro/pgdata -m fast -w stop >/dev/null 2>&1 || true
+    fi
+fi
+
 if [ "$1" = remove ]; then
     echo "publisher-pro: removing the app and all its data (databases, logs, settings). Backups are kept."
 fi

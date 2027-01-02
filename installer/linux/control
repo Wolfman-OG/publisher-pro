@@ -5,16 +5,14 @@ Priority: optional
 Architecture: amd64
 Installed-Size: @INSTALLED_SIZE@
 Maintainer: O'niel Cole <oniel_cole@yahoo.com>
-Pre-Depends: passwd
-Depends: python3 (>= 3.10), python3-venv, postgresql, postgresql-client, util-linux, pkexec,
+Pre-Depends: libc6 (>= 2.35), libstdc++6, libssl3t64 | libssl3, util-linux, tzdata,
  libegl1, libgl1, libfontconfig1, libfreetype6, libdbus-1-3,
  libglib2.0-0t64 | libglib2.0-0,
- libx11-6, libx11-xcb1, libxkbcommon0, libxkbcommon-x11-0,
- libxcb1, libxcb-cursor0, libxcb-icccm4, libxcb-image0, libxcb-keysyms1,
- libxcb-randr0, libxcb-render0, libxcb-render-util0, libxcb-shape0, libxcb-shm0,
- libxcb-sync1, libxcb-util1, libxcb-xfixes0, libxcb-xinerama0, libxcb-xkb1,
+ libx11-6, libx11-xcb1, libxkbcommon0,
+ libxcb1, libxcb-randr0, libxcb-render0, libxcb-shape0, libxcb-shm0,
+ libxcb-sync1, libxcb-xfixes0,
  libwayland-client0, libwayland-cursor0, libwayland-egl1
-Recommends: zenity
+Recommends: pkexec, zenity
 Description: Publisher Pro - desktop accounting for small businesses
  Estimates, invoices, payments, payroll and a full general ledger for
  Jamaica, Trinidad and Tobago, Barbados and Guyana, with a local PostgreSQL
@@ -24,9 +22,8 @@ Description: Publisher Pro - desktop accounting for small businesses
  where Accounting App is installed moves the companies, backups and settings
  across, then removes Accounting App.
  .
- Works on Linux Mint 21.x, 22.x and LMDE 7 (64-bit). Python libraries are
- included in the package; PostgreSQL and system libraries are downloaded
- from the Mint software sources during installation.
+ Works on Linux Mint 21.x, 22.x and LMDE 7 (64-bit). Everything it needs is
+ included (its own Python and PostgreSQL): nothing is downloaded.
  .
  Removing this package deletes the company files and data. Backups in
  /var/backups/publisher-pro are kept.

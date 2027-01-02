@@ -1,17 +1,5 @@
 #!/bin/sh
 # Starts the desktop app (installed as /usr/bin/publisher-pro).
-VENV=/opt/publisher-pro/venv
-
-if ! "$VENV/bin/python" -c 'import client' >/dev/null 2>&1; then
-    MSG="Publisher Pro needs repairing (the system Python may have changed).
-
-Open a terminal and run:
-    sudo dpkg-reconfigure publisher-pro"
-    if command -v zenity >/dev/null 2>&1 && [ -n "${DISPLAY:-}${WAYLAND_DISPLAY:-}" ]; then
-        zenity --error --title="Publisher Pro" --text="$MSG" 2>/dev/null
-    fi
-    echo "$MSG" >&2
-    exit 1
-fi
-
-exec "$VENV/bin/publisher-pro" "$@"
+# The libraries some Mint desktops lack come with the app.
+export LD_LIBRARY_PATH="/opt/publisher-pro/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+exec /opt/publisher-pro/python/bin/publisher-pro "$@"

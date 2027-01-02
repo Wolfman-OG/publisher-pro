@@ -8,4 +8,4 @@ if [ "$(id -u)" -ne 0 ]; then
 fi
 case "$1" in on|off) ;; *) echo "Use: network-sharing on|off" >&2; exit 2 ;; esac
 exec env PUBLISHER_PRO_CONFIG=/etc/publisher-pro/server.conf \
-    /opt/publisher-pro/venv/bin/publisher-pro-server network "$1"
+    /opt/publisher-pro/python/bin/publisher-pro-server network "$1"

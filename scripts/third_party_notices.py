@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 NOTES = {
     "pyside6-essentials": "Qt for Python is used under the GNU LGPL v3. It is loaded as separate, replaceable "
-                          "libraries from /opt/publisher-pro/venv; you may replace them with a compatible "
+                          "libraries from /opt/publisher-pro/python; you may replace them with a compatible "
                           "version. Source: https://code.qt.io/cgit/pyside/pyside-setup.git",
     "shiboken6": "Used under the GNU LGPL v3 (see Qt for Python above).",
     "psycopg": "Used under the GNU LGPL v3, as a separate, replaceable library. Source: https://github.com/psycopg/psycopg",

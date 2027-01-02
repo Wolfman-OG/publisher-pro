@@ -48,8 +48,8 @@ jobs:
       - name: Test
         run: pytest
 
-      - name: Build .deb
-        run: SKIP_TESTS=1 scripts/build_linux.sh
+      - name: Build the self-contained .deb
+        run: scripts/build_linux.sh
 
       - name: Keep the .deb with this run
         uses: actions/upload-artifact@v4
@@ -57,10 +57,10 @@ jobs:
           name: publisher-pro-linux
           path: dist/*.deb
 
-  # The complete installers: everything inside, nothing downloaded. One per Mint
-  # family, built on that Mint and tried on a clean copy of it with no network.
-  offline:
-    name: Offline installer (${{ matrix.label }})
+  # The .deb on clean copies of each Mint with the network off: a new install, and an
+  # upgrade from the last version that used the system's PostgreSQL.
+  install:
+    name: Install test (${{ matrix.label }})
     needs: linux
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -68,9 +68,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {label: mint21, family: Linux Mint 21.x, image: linuxmintd/mint21.3-amd64}
-          - {label: mint22, family: Linux Mint 22.x, image: linuxmintd/mint22-amd64}
-          - {label: lmde7, family: LMDE 7, image: linuxmintd/lmde7-amd64}
+          - {label: mint21, image: linuxmintd/mint21.3-amd64}
+          - {label: mint22, image: linuxmintd/mint22-amd64}
+          - {label: lmde7, image: linuxmintd/lmde7-amd64}
     steps:
       - uses: actions/checkout@v4
 
@@ -79,18 +79,36 @@ jobs:
           name: publisher-pro-linux
           path: dist
 
-      - name: Build
-        run: >-
-          docker run --rm -v "$PWD:/src" -w /src ${{ matrix.image }}
-          sh -c 'scripts/build_offline.sh ${{ matrix.label }} "${{ matrix.family }}" dist/publisher-pro_*_amd64.deb'
+      - uses: actions/checkout@v4
+        with:
+          ref: 164e886      # 0.26.0 before it carried its own PostgreSQL
+          path: old
 
-      - name: Install, upgrade and remove on a clean system with no network
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build the old .deb
+        run: |
+          pip install -q packaging
+          cd old && SKIP_TESTS=1 scripts/build_linux.sh
+
+      - name: New install, no network
         run: >-
           docker run --rm --network none -v "$PWD:/src:ro" ${{ matrix.image }}
-          sh -c 'sh /src/scripts/test_offline.sh /src/dist/*_offline_${{ matrix.label }}.run'
+          sh -c 'sh /src/scripts/test_linux_deb.sh fresh /src/dist/*.deb'
 
-      - name: Keep the installer with this run
-        uses: actions/upload-artifact@v4
-        with:
-          name: publisher-pro-offline-${{ matrix.label }}
-          path: dist/*.run
+      - name: Set up a computer with the old version and some data
+        run: |
+          docker run --name old -v "$PWD:/src:ro" ${{ matrix.image }} sh -ec '
+            export DEBIAN_FRONTEND=noninteractive
+            apt-get update -q
+            apt-get install -y -q /src/old/dist/*.deb
+            runuser -u publisher-pro -- publisher-pro-server serve > /tmp/server.log 2>&1 &
+            /opt/publisher-pro/venv/bin/python /src/scripts/linux_test_data.py create'
+          docker commit old with-old-version
+
+      - name: Upgrade it, no network
+        run: >-
+          docker run --rm --network none -v "$PWD:/src:ro" with-old-version
+          sh -c 'sh /src/scripts/test_linux_deb.sh upgrade /src/dist/*.deb'

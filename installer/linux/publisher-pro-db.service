@@ -1,0 +1,25 @@
+[Unit]
+Description=Publisher Pro database (its own PostgreSQL)
+After=local-fs.target
+
+[Service]
+Type=simple
+User=publisher-pro
+Group=publisher-pro
+ExecStart=/opt/publisher-pro/pgsql/usr/lib/postgresql/17/bin/postgres -D /var/lib/publisher-pro/pgdata
+ExecReload=/bin/kill -HUP $MAINPID
+# SIGINT: disconnect clients and shut down cleanly.
+KillSignal=SIGINT
+KillMode=mixed
+TimeoutStopSec=120
+Restart=on-failure
+RestartSec=5
+RuntimeDirectory=publisher-pro-db
+RuntimeDirectoryPreserve=yes
+
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+
+[Install]
+WantedBy=multi-user.target

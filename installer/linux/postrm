@@ -63,6 +63,7 @@ delete_files() {
     rm -rf /opt/publisher-pro \
            /var/lib/publisher-pro \
            /var/log/publisher-pro \
+           /run/publisher-pro-db \
            /etc/publisher-pro
     # Each person's app settings, logs and print cache.
     for home in /root /home/*; do
